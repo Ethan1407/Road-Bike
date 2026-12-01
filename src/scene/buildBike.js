@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { getCarbonTextures } from './textures.js';
-import { sweep, shaped, lerp, metalMaterial, PART_BUILDERS, buildShifters, tireOuterR, mergeByMaterial } from './parts.js';
+import { sweep, shaped, lerp, metalMaterial, PART_BUILDERS, buildShifters, buildShoes, tireOuterR, mergeByMaterial, CRANK_PHI, CRANK_LEN } from './parts.js';
 import { reducedMotion } from './setupScene.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -61,7 +61,8 @@ function applyLook(mats, look) {
     metalness: metallic * 0.6,                 // 金屬漆：底色帶金屬反射，上面再一層 clearcoat
     iridescence: !raw && color.pearl ? 0.45 : 0, // 珍珠漆：轉動時微微虹彩
     iridescenceIOR: 1.35,
-    iridescenceThicknessRange: [180, 420],
+    iridescenceThicknessMinimum: 180,
+    iridescenceThicknessMaximum: 420,
     map: raw ? tex.map : null,
     normalMap: raw ? tex.normal : null,
     roughnessMap: raw ? tex.roughness : null,
@@ -121,7 +122,7 @@ function buildProceduralFrame(bike, size, mats) {
   const htB = p.htBot.clone().addScaledVector(p.steer, 0.012);
   add(sweep([htA, htA.clone().lerp(htB, 0.5), htB], {
     profile: aero ? 'aero' : 'round',
-    depth: aero ? [0.058, 0.074] : [0.046, 0.058],
+    depth: s.tri ? [0.07, 0.092] : aero ? [0.058, 0.074] : [0.046, 0.058],
     width: aero ? [0.040, 0.050] : [0.044, 0.056],
     seg: 24, flare: { start: [1.08, 0.2], end: [1.14, 0.25] }, // 下端外擴銜接叉肩
   }));
@@ -148,9 +149,9 @@ function buildProceduralFrame(bike, size, mats) {
 
   // ---- 座管（空力車沿後輪微彎）----
   const stTop = p.seatJ.clone().addScaledVector(p.seatDir, 0.01);
-  add(sweep(shaped(V(0, 0), stTop, aero ? [[0.32, -0.012], [0.7, -0.004]] : [[0.5, -0.002]]), {
+  add(sweep(shaped(V(0, 0), stTop, s.tri ? [[0.3, -0.022], [0.68, -0.01]] : aero ? [[0.32, -0.012], [0.7, -0.004]] : [[0.5, -0.002]]), {
     profile: aero ? 'aero' : 'round',
-    depth: aero ? [0.05, 0.042, 0.04] : [0.042, 0.036, 0.034],
+    depth: s.tri ? [0.062, 0.05, 0.044] : aero ? [0.05, 0.042, 0.04] : [0.042, 0.036, 0.034],
     width: aero ? [0.036, 0.028, 0.03] : [0.04, 0.034, 0.033],
     seg: 56, flare: { start: [1.45, 0.16], end: [1.18, 0.1] },
   }));
@@ -225,10 +226,27 @@ function buildProceduralFrame(bike, size, mats) {
       ? shaped(a, tip, [[0.12, 0], [0.4, 0.005], [0.68, -0.004], [0.88, 0.002]])
       : shaped(a, tip, [[0.12, 0], [0.55, -0.004], [0.85, 0.002]]);
     pts.forEach((q, i) => { if (i > 0 && i < pts.length - 1) q.z = side * (i === 1 ? 0.03 : lerp(0.042, 0.054, (i - 1) / (pts.length - 2))); });
-    add(sweep(pts, { profile: aero ? 'aero' : 'round', depth: aero ? [0.05, 0.034, 0.022] : [0.042, 0.028, 0.02], width: [0.03, 0.02, 0.014], seg: 56, flare: { start: [1.3, 0.16], end: [1.25, 0.1] } }));
+    add(sweep(pts, { profile: aero ? 'aero' : 'round', depth: s.tri ? [0.064, 0.046, 0.03] : aero ? [0.05, 0.034, 0.022] : [0.042, 0.028, 0.02], width: [0.03, 0.02, 0.014], seg: 56, flare: { start: [1.3, 0.16], end: [1.25, 0.1] } }));
     const tipBox = new THREE.Mesh(new RoundedBoxGeometry(0.026, 0.028, 0.01, 3, 0.0045), mats.frame);
     tipBox.position.copy(tip); tipBox.castShadow = true;
     frame.add(tipBox);
+  }
+
+  // ---- 三鐵：上管前段的補給盒（bento box）、五通上方的整合收納盒 ----
+  if (s.tri) {
+    const up = V(-ttDir.y, ttDir.x);
+    const b0 = ttA.clone().addScaledVector(ttDir, 0.05).addScaledVector(up, ttw * 0.62);
+    add(sweep([b0, b0.clone().addScaledVector(ttDir, 0.07).addScaledVector(up, 0.004), b0.clone().addScaledVector(ttDir, 0.15)], {
+      profile: 'flat', depth: [0.034, 0.04, 0.03], width: [0.04, 0.046, 0.04], seg: 24, flare: { start: [0.85, 0.2], end: [0.85, 0.2] },
+    }));
+  }
+  if (s.storage) {
+    const dtDirN = dtA.clone().sub(dtB).normalize();
+    const back = V(-dtDirN.y, dtDirN.x); // 下管後上方（朝座管）
+    const k0 = dtB.clone().addScaledVector(dtDirN, 0.09).addScaledVector(back, dtw * 0.5);
+    add(sweep([k0, k0.clone().addScaledVector(dtDirN, 0.11).addScaledVector(back, 0.02), k0.clone().addScaledVector(dtDirN, 0.24).addScaledVector(back, 0.004)], {
+      profile: 'aero', depth: [0.05, 0.07, 0.04], width: [0.05, 0.056, 0.044], seg: 32, flare: { start: [0.9, 0.2], end: [0.9, 0.25] },
+    }));
   }
 
   // ---- 轉向管上的墊圈＋上蓋（配色副色）----
@@ -305,14 +323,13 @@ async function buildModelFrame(bike, size, mats) {
 }
 
 /* =====================================================================
- * 聚焦：被選零件保持原色，其他部分降低彩度並淡化（shader 注入，所有材質共用一個動畫值）
+ * 聚焦：被選零件保持原色，其他部分降低彩度並淡化（shader 注入；每台車一個動畫值 focus）
  * ===================================================================== */
-export const FOCUS = { value: 0 }; // 0 = 正常、1 = 聚焦中（由 main.js 補間）
-function enableDim(mat) {
+function enableDim(mat, focus) {
   if (mat.userData.dim) return;
   mat.userData.dim = { value: 0 };
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uFocus = FOCUS;
+    sh.uniforms.uFocus = focus;
     sh.uniforms.uDim = mat.userData.dim;
     sh.fragmentShader = 'uniform float uFocus;\nuniform float uDim;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
       float kDim = uFocus * uDim;
@@ -321,6 +338,44 @@ function enableDim(mat) {
   };
   mat.customProgramCacheKey = () => 'bikelab-dim';
   mat.needsUpdate = true;
+}
+
+/* =====================================================================
+ * 拆裝動畫：舊零件往外拆下並淡出 → 新零件從同方向裝上 → 六角扳手在固定點鎖螺絲
+ * ===================================================================== */
+const SWAP = { out: 520, in: 620, screw: 700 }; // ms（刻意放慢）
+const ease = (k) => 1 - Math.pow(1 - k, 3);
+function tween(ms, fn) {
+  return new Promise((res) => {
+    if (reducedMotion) { fn(1); res(); return; }
+    const t0 = performance.now();
+    const step = (now) => { const k = Math.min(1, (now - t0) / ms); fn(k); k < 1 ? requestAnimationFrame(step) : res(); };
+    requestAnimationFrame(step);
+  });
+}
+function setOpacity(root, a) {
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    for (const m of [].concat(o.material)) {
+      if (m.userData.baseOpacity === undefined) m.userData.baseOpacity = m.opacity;
+      const want = a < 0.999;
+      if (m.transparent !== want) { m.transparent = want; m.needsUpdate = true; }
+      m.opacity = m.userData.baseOpacity * a;
+      m.depthWrite = !want || a > 0.6;
+    }
+    o.castShadow = a > 0.5;
+  });
+}
+/** 六角扳手（L 形）：在固定點旋轉 2 圈後消失 */
+function hexKey() {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshPhysicalMaterial({ color: '#c9a227', metalness: 0.9, roughness: 0.3 });
+  const long = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, 0.07, 6), mat);
+  long.position.y = 0.035;
+  const short = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, 0.022, 6), mat);
+  short.rotation.z = Math.PI / 2; short.position.set(0.011, 0.07, 0);
+  g.add(long, short);
+  return g;
 }
 
 /* =====================================================================
@@ -345,49 +400,74 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
   if (!built) built = buildProceduralFrame(bike, size, mats);
   applyLook(mats, look); // 車架建好後再套（漸層需要頂點）
 
+  // group（世界）→ bikeG（隨胎高上下）→ frame / partsRoot；shoesRoot 固定在地面
   const group = new THREE.Group();
   group.name = bike.id;
+  const bikeG = new THREE.Group();
+  group.add(bikeG);
   const p = built.points;
   // BB 為原點 → 世界座標：兩輪貼地、軸距中點在 x=0（模型車架已自行對齊，零件仍用同一偏移近似）
   const offset = V(-(p.rear.x + p.front.x) / 2, WHEEL_R - p.drop, 0);
   if (!fromModel) built.frame.position.copy(offset);
-  group.add(built.frame);
+  bikeG.add(built.frame);
 
   const partsRoot = new THREE.Group();
   partsRoot.name = 'parts';
   partsRoot.position.copy(offset);
-  group.add(partsRoot);
+  bikeG.add(partsRoot);
+  const shoesRoot = new THREE.Group();
+  shoesRoot.name = 'shoes-root';
+  group.add(shoesRoot);
+  const focus = { value: 0 };
+
+  // 每類零件：拆下方向（partsRoot 座標）與鎖螺絲的位置
+  const crankEnd = V(CRANK_LEN * Math.cos(CRANK_PHI), CRANK_LEN * Math.sin(CRANK_PHI), 0.1);
+  const SWAP_DIR = {
+    wheels: [V(0, 0, 0.42), () => p.front.clone().add(V(0, 0, 0.07))],
+    tires: [V(0, 0.05, 0.36), () => p.front.clone().add(V(0, 0.33, 0))],
+    groupset: [V(0, -0.04, 0.3), () => V(0, 0, 0.06)],
+    cockpit: [V(0.12, 0.14, 0), () => p.htTop.clone().addScaledVector(p.steer, -0.05).add(V(0.02, 0, 0))],
+    saddle: [p.seatDir.clone().multiplyScalar(0.2), () => p.postTop.clone().add(V(0, -0.02, 0.025))],
+    pedals: [V(0, 0, 0.22), () => crankEnd],
+    shifters: [V(0.08, 0.1, 0), null],
+    shoes: [V(0, 0.12, 0), null],
+  };
 
   const slots = {}, visuals = {};
-  /** 換零件動畫：以零件自身中心為軸，0.3 秒從 0.85 放大回 1（easeOutBack） */
-  function pop(slot) {
-    if (reducedMotion) return;
-    const box = new THREE.Box3().setFromObject(slot);
-    if (box.isEmpty()) return;
-    const c = box.getCenter(V(0, 0, 0)).sub(partsRoot.getWorldPosition(V(0, 0, 0)));
-    slot.position.copy(c);
-    slot.children.forEach((ch) => ch.position.sub(c));
-    const t0 = performance.now();
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / 300), b = 1.70158;
-      const e = 1 + (b + 1) * Math.pow(k - 1, 3) + b * Math.pow(k - 1, 2);
-      slot.scale.setScalar(0.85 + 0.15 * e);
-      if (k < 1) requestAnimationFrame(step);
-    };
-    slot.scale.setScalar(0.85);
-    requestAnimationFrame(step);
+  let swapChain = Promise.resolve();
+  async function swapIn(name, wrap, old) {
+    const [dir, boltAt] = SWAP_DIR[name] ?? [V(0, 0.1, 0), null];
+    if (old) {
+      await tween(SWAP.out, (k) => { const e = ease(k); old.position.copy(dir).multiplyScalar(e); setOpacity(old, 1 - e); });
+      disposeTree(old); old.removeFromParent();
+    }
+    wrap.visible = true;
+    await tween(SWAP.in, (k) => { const e = ease(k); wrap.position.copy(dir).multiplyScalar(1 - e); setOpacity(wrap, Math.min(1, e * 1.4)); });
+    wrap.position.set(0, 0, 0);
+    setOpacity(wrap, 1);
+    if (!boltAt || reducedMotion) return;
+    const key = hexKey();
+    key.position.copy(boltAt());
+    (name === 'shoes' ? shoesRoot : partsRoot).add(key);
+    await tween(SWAP.screw, (k) => { key.rotation.y = k * Math.PI * 4; key.position.y = boltAt().y + 0.01 * (1 - k); key.scale.setScalar(k < 0.15 ? k / 0.15 : k > 0.85 ? (1 - k) / 0.15 : 1); });
+    disposeTree(key); key.removeFromParent();
   }
   function mount(name, slot, animate) {
-    if (slots[name]) { disposeTree(slots[name]); slots[name].removeFromParent(); }
+    const parent = name === 'shoes' ? shoesRoot : partsRoot;
+    const old = slots[name];
     const wrap = new THREE.Group();
     wrap.name = name;
     wrap.add(slot);
     wrap.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-    partsRoot.add(wrap);
+    parent.add(wrap);
     slots[name] = wrap;
-    if (animate) pop(wrap);
+    if (animate && !reducedMotion) {
+      wrap.visible = false;
+      // 依序播放，避免同時換多個零件（例如套件連動變把）時動畫重疊
+      swapChain = swapChain.then(() => swapIn(name, wrap, old));
+    } else if (old) { disposeTree(old); old.removeFromParent(); }
   }
-  /** 只替換該分類的 mesh；煞變把同時依賴套件與把手 → 兩者任一改變就重建 */
+  /** 只替換該分類的 mesh；煞變把同時依賴套件與把手 → 兩者任一改變就重建；卡鞋跟著卡踏系統 */
   function setPart(category, part, animate = false) {
     const builder = PART_BUILDERS[category];
     if (!builder || !part) return;
@@ -397,34 +477,35 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     if ((category === 'groupset' || category === 'cockpit') && visuals.groupset && visuals.cockpit) {
       mount('shifters', mergeByMaterial(buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
     }
-    if (category === 'tires') group.position.y = tireOuterR(part.visual.width) - WHEEL_R; // 胎高改變 → 整車貼地
+    if (category === 'pedals') mount('shoes', mergeByMaterial(buildShoes(part.visual)), animate);
+    if (category === 'tires') bikeG.position.y = tireOuterR(part.visual.width) - WHEEL_R; // 胎高改變 → 整車貼地
+    applyFocus();
   }
-  Object.entries(build).forEach(([cat, part]) => setPart(cat, part));
 
   // ---- 聚焦與點選 ----
   let focusCat = null;
-  const slotOf = (o) => { while (o && o.parent !== partsRoot && o !== built.frame) o = o.parent; return o; };
-  const catOf = (slot) => (!slot ? null : slot === built.frame ? 'frame' : slot.name === 'shifters' ? 'groupset' : slot.name);
+  const slotOf = (o) => { while (o && o.parent !== partsRoot && o.parent !== shoesRoot && o !== built.frame) o = o.parent; return o; };
+  const CAT_OF_SLOT = { shifters: 'groupset', shoes: 'pedals' };
+  const catOf = (slot) => (!slot ? null : slot === built.frame ? 'frame' : CAT_OF_SLOT[slot.name] ?? slot.name);
   function applyFocus() {
     group.traverse((o) => {
       if (!o.isMesh) return;
-      for (const m of [].concat(o.material)) { enableDim(m); m.userData.dim.value = focusCat && catOf(slotOf(o)) !== focusCat ? 1 : 0; }
+      for (const m of [].concat(o.material)) { enableDim(m, focus); m.userData.dim.value = focusCat && catOf(slotOf(o)) !== focusCat ? 1 : 0; }
     });
   }
-  const _setPart = setPart;
-  const setPartFocused = (c, part, animate) => { _setPart(c, part, animate); applyFocus(); };
-  applyFocus();
+  Object.entries(build).forEach(([cat, part]) => setPart(cat, part));
 
   return {
     group,
     points: p,
     fromModel,
     slots,
-    setPart: setPartFocused,
+    focus,
+    setPart,
     setFocus(cat) { focusCat = cat; applyFocus(); },
     /** 射線點到哪一類零件（wheels / tires / groupset / cockpit / saddle / pedals / frame），沒點到回傳 null */
     pick(raycaster) {
-      for (const hit of raycaster.intersectObject(group, true)) { const c = catOf(slotOf(hit.object)); if (c) return c; }
+      for (const hit of raycaster.intersectObject(group, true)) { if (!hit.object.visible) continue; const c = catOf(slotOf(hit.object)); if (c) return c; }
       return null;
     },
     setLook: (l) => applyLook(mats, l),
