@@ -11,21 +11,29 @@ npm run build    # 輸出到 dist/
 ## 操作
 
 - 左鍵拖曳旋轉；右鍵或 Shift＋拖曳平移（水平 / 垂直）；滾輪朝游標位置縮放；「重設視角」回到預設角度。
-- 點擊 3D 上的零件（輪組、套件、把手、輪胎、坐墊、卡踏）→ 右側直接打開該分類，其他部分降低彩度；按 Esc、再點一次或點聚焦標籤上的 × 取消。
-- 左右欄可用頂端的箭頭整欄收合，總結卡點標題列可收合，偏好會記住。
+- 點擊 3D 上的零件（輪組、套件、把手、輪胎、坐墊、卡踏或地上的卡鞋）→ 右側直接打開該分類，其他部分降低彩度；按 Esc、再點一次或點聚焦標籤上的 × 取消。點車架 → 左側打開車款清單。
+- 換零件時會播放拆裝動畫（舊零件拆下 → 新零件裝上 → 六角扳手鎖螺絲）；系統設定「減少動態效果」時直接替換。
+- 地上的卡鞋扣片跟著卡踏系統變（SPD-SL 黃色、Look Keo 灰色、Speedplay 四孔）。
+- 左右欄可用頂端的箭頭整欄收合，總結卡（在左欄）點標題列可收合，偏好會記住。
+- 車款搜尋框：輸入型號篩選；資料庫沒有的型號可按「產生 3D 車架」，程式依名稱判斷類型（空力 / 爬坡 / 耐力 / 全能 / 三鐵）推估外型、幾何與價格，會標示「程式推估」，不是原廠資料。
+
+## 車款比較（compare.html）
+
+導覽列「車款比較」：左右各選一台車（按中間的「＋ 選擇車款」，選好後按鈕移到車子上方變成「更換車款」），中間的零件欄共用，編輯目前選取（橘色標示）的那台；點哪一側的 3D 或上方分頁就切換。下方表格比較價格、重量、指標與幾何，網址可分享。
 
 ## 自己調整資料（不用改程式）
 
 | 想改什麼 | 檔案 | 欄位 |
 |---|---|---|
 | 車架組價格 / 重量 | `src/data/bikes.json` | `basePrice`（NT$）、`frameWeight`（g） |
-| 零件價格 / 重量 | `src/data/parts.json` | `price`、`weight`；輪胎改 `sizes[].weight`（依寬度） |
+| 零件價格 / 重量 | `src/data/parts.json` | `price`、`weight`、`priceRef`（價格來源說明）；輪胎 `price` 為前後一對、重量改 `sizes[].weight`（依寬度） |
 | 指標（空力/舒適/爬坡） | 車款 `stats`（0–10）、零件 `effect`（-3～+3）、輪胎寬度 `tireWidths[].effect` | 結果會限制在 0–10 |
 | 配色 | 車款 `colors[]` | `primary`、`secondary`（hex）、`pattern`：`solid` 單色 / `fade` 漸層、`metallic` 0–1、`pearl` 珍珠虹彩 |
 | 預設組合 | 車款 `defaultBuild`、`defaultTireWidth` | 值為 parts.json 的 `id` |
 | 尺寸與適合身高 | 車款 `sizes[]` | `geometry`（mm、度）、`rider`（身高 / 跨下長 cm） |
 | 輪胎間隙 | 車款 `tireClearance` | 超過的寬度會自動停用 |
 | 相容性規則 | parts.json `rules[]` | 見下方 |
+| 自訂車款原型 | `src/data/templates.json` | 各類型的關鍵字、幾何、外型、價格、預設組合 |
 | 換尺寸的重量調整 | `src/state.js` | `SIZE_STEP_G`（預設每號 ±40g） |
 | 品牌 Logo | `src/config.js` | `SHOW_BRAND_LOGOS = true`，並把 `public/logos/<品牌小寫>.svg`（或 .png）放進去 |
 
@@ -35,7 +43,7 @@ npm run build    # 輸出到 dist/
 
 ```json
 { "id": "aeroad-cockpit", "type": "disallow",
-  "when": { "bike": ["aeroad-cfr"] },        // 或 "part": ["某零件 id"]
+  "when": { "bike": ["aeroad-cfr"] },        // 或 "part": ["零件 id"]、"kind": ["road" | "tri"]
   "disallow": ["split"],
   "reason": "顯示在停用選項下的說明" }
 ```
@@ -43,12 +51,13 @@ npm run build    # 輸出到 dist/
 
 ## 新增一台車
 
-1. 在 `bikes.json` 的 `bikes` 陣列複製一台車改：`id`（小寫英數加 `-`，會出現在分享網址）、`brand`、`model`、`type`、價格重量、`sizes`、`defaultSize`。
+1. 在 `bikes.json` 的 `bikes` 陣列複製一台車改：`id`（小寫英數加 `-`，會出現在分享網址）、`brand`、`model`、`type`、價格重量、`sizes`、`defaultSize`；三鐵 / 計時車加 `"kind": "tri"`（只能裝休息把）。
 2. 外型用 `shape` 調整：
    - `tubeProfile`：`round` 圓管 / `aero` 水滴 / `flat` 方圓
    - `downTubeWidth`、`topTubeWidth`（mm）
    - `droppedSeatstay` + `seatstayDrop`（0–1，後上叉接在座管的高度比例）
    - `seatTubeCutout`（座管後方開孔）、`wavyForks`（波浪前叉 / 後下叉）、`asymmetric`（傳動側後下叉加粗）、`integratedCockpit`
+   - 三鐵：`tri`（上管補給盒、更深的管型）、`storage`（五通上方收納盒）
 3. 有 `.glb` 模型就放進 `public/models/`，把路徑填在 `modelFile`；沒有就填 `null`，會用程式生成車架。
 
 ## 新增零件
