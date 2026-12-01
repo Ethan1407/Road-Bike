@@ -204,3 +204,23 @@ export function getRimDecal(label, light = true) {
   cache.set(key, tex);
   return tex;
 }
+
+/* ---------- 臂托海綿墊：霧面黑＋細格紋（壓紋） ---------- */
+export const FOAM_TILE_M = 0.012; // 一格約 3mm
+export function getFoamTextures() {
+  if (cache.has('foam')) return cache.get('foam');
+  const S = 128, h = new Float32Array(S * S), color = new Uint8ClampedArray(S * S * 4);
+  const cell = S / 4;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const gx = Math.abs(((x % cell) / cell) - 0.5), gy = Math.abs(((y % cell) / cell) - 0.5);
+    const v = Math.min(1, Math.min(0.5 - gx, 0.5 - gy) * 9);   // 格線處凹下
+    const i = y * S + x, j = i * 4;
+    h[i] = v;
+    const g = 22 + 8 * v + (Math.random() - 0.5) * 6;
+    color[j] = color[j + 1] = color[j + 2] = g; color[j + 3] = 255;
+  }
+  const mk = (d) => toCanvas(d, S);
+  const tex = { map: makeTex(mk(color), true), normal: makeTex(mk(heightToNormal(h, S, 2.2)), false) };
+  cache.set('foam', tex);
+  return tex;
+}

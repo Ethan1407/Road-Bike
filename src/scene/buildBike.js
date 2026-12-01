@@ -545,7 +545,7 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
   p.mods = visuals;      // 零件 builder 透過 p.mods 讀取改裝選項（曲柄長度、大盤、功率計、導輪、座管、把寬…）
   p.look = look;
   // 改裝分類 → 需要跟著重建的零件插槽
-  const REBUILD = { crank: ['groupset', 'pedals'], chainring: ['groupset'], powermeter: ['groupset'], pulley: ['groupset'], rotor: ['groupset'], seatpost: ['saddle'], cockpit: [], barwidth: ['cockpit'], stem: ['cockpit'], bartape: ['cockpit'], tapethick: ['cockpit'] };
+  const REBUILD = { crank: ['groupset', 'pedals'], chainring: ['groupset'], powermeter: ['groupset'], pulley: ['groupset'], rotor: ['groupset'], seatpost: ['saddle'], cockpit: [], barwidth: ['cockpit'], stem: ['cockpit'], riser: ['cockpit'], bartape: ['cockpit'], tapethick: ['cockpit'] };
   const parts = {}; // category → 目前的零件物件（重建時用）
   let swapChain = Promise.resolve(), batch = null;
   /** 一次換裝：同一批零件（例如套件＋連動的煞變把）同時拆、同時裝，最後才出現工具 */
@@ -609,7 +609,7 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
       mount('shifters', mergeByMaterial(buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
     }
     // 車燈：前燈在把手、尾燈在座管 → 換車燈、把手、座管都要重建
-    if (['lights', 'cockpit', 'seatpost', 'barwidth', 'stem'].includes(category) && visuals.lights && visuals.cockpit) {
+    if (['lights', 'cockpit', 'seatpost', 'barwidth', 'stem', 'riser'].includes(category) && visuals.lights && visuals.cockpit) {
       mount('lights', mergeByMaterial(buildLights(p, visuals.lights, visuals.cockpit, bike)), animate);
       applyLights();
     }
