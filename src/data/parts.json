@@ -23,6 +23,10 @@
     {
       "id": "pedals",
       "name": "卡踏"
+    },
+    {
+      "id": "computer",
+      "name": "車表"
     }
   ],
   "parts": [
@@ -327,6 +331,32 @@
         "climbing": -1
       },
       "priceRef": "碳纖維休息把市價估算"
+    },
+    {
+      "id": "tt-bar-hyd",
+      "category": "cockpit",
+      "name": "三鐵休息把＋前置水袋（含碼表座）",
+      "price": 38500,
+      "weight": 1130,
+      "approx": true,
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
+        "padStack": 70,
+        "extLength": 340,
+        "reach": 0,
+        "drop": 0,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "hydration": true
+      },
+      "effect": {
+        "aero": 3,
+        "comfort": -1,
+        "climbing": -1
+      },
+      "priceRef": "休息把估算＋前置水袋系統市價約 NT$3,000–4,000（估算）"
     },
     {
       "id": "gp5000",
@@ -684,6 +714,190 @@
         "climbing": 0
       },
       "priceRef": "美國售價約 US$1,100 換算，台灣無公開定價"
+    },
+    {
+      "id": "no-computer",
+      "category": "computer",
+      "name": "不含車表",
+      "price": 0,
+      "weight": 0,
+      "approx": true,
+      "visual": {
+        "brand": "none"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      }
+    },
+    {
+      "id": "edge-1050",
+      "category": "computer",
+      "name": "Garmin Edge 1050",
+      "price": 22990,
+      "weight": 160,
+      "approx": true,
+      "priceRef": "Garmin 台灣官網／momo／PChome NT$22,990",
+      "visual": {
+        "brand": "garmin",
+        "w": 60,
+        "h": 112,
+        "d": 18,
+        "screen": 3.5,
+        "color": "#1a1a1a",
+        "accent": "#2c2c2c",
+        "buttons": "side"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      }
+    },
+    {
+      "id": "edge-850",
+      "category": "computer",
+      "name": "Garmin Edge 850",
+      "price": 16990,
+      "weight": 120,
+      "approx": true,
+      "priceRef": "PChome 單機版 NT$16,990",
+      "visual": {
+        "brand": "garmin",
+        "w": 52,
+        "h": 85,
+        "d": 17,
+        "screen": 2.7,
+        "color": "#1a1a1a",
+        "accent": "#2c2c2c",
+        "buttons": "side"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      }
+    },
+    {
+      "id": "edge-550",
+      "category": "computer",
+      "name": "Garmin Edge 550",
+      "price": 13990,
+      "weight": 100,
+      "approx": true,
+      "priceRef": "台灣通路 NT$13,990",
+      "visual": {
+        "brand": "garmin",
+        "w": 52,
+        "h": 85,
+        "d": 18,
+        "screen": 2.7,
+        "color": "#1a1a1a",
+        "accent": "#2c2c2c",
+        "buttons": "front"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      }
+    },
+    {
+      "id": "karoo-3",
+      "category": "computer",
+      "name": "Hammerhead Karoo 3",
+      "price": 17800,
+      "weight": 132,
+      "approx": true,
+      "priceRef": "台灣比較文章約 NT$15,000–17,800（取高值）",
+      "visual": {
+        "brand": "hammerhead",
+        "w": 58,
+        "h": 98,
+        "d": 15,
+        "screen": 3.2,
+        "color": "#232325",
+        "accent": "#e8312d",
+        "buttons": "bottom"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      }
+    },
+    {
+      "id": "roam-v2",
+      "category": "computer",
+      "name": "Wahoo ELEMNT ROAM V2",
+      "price": 13000,
+      "weight": 93,
+      "approx": true,
+      "priceRef": "台灣車行 NT$12,500–13,900",
+      "visual": {
+        "brand": "wahoo",
+        "w": 55,
+        "h": 91,
+        "d": 20,
+        "screen": 2.7,
+        "color": "#151515",
+        "accent": "#ffffff",
+        "buttons": "frontbottom"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      }
+    },
+    {
+      "id": "bolt-v3",
+      "category": "computer",
+      "name": "Wahoo ELEMNT BOLT V3",
+      "price": 14000,
+      "weight": 70,
+      "approx": true,
+      "priceRef": "合利單車 NT$14,000",
+      "visual": {
+        "brand": "wahoo",
+        "w": 51,
+        "h": 77,
+        "d": 19,
+        "screen": 2.2,
+        "color": "#151515",
+        "accent": "#ffffff",
+        "buttons": "frontbottom"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      }
+    },
+    {
+      "id": "bryton-s810",
+      "category": "computer",
+      "name": "Bryton Rider S810",
+      "price": 10500,
+      "weight": 110,
+      "approx": true,
+      "priceRef": "台灣品牌，未查到台幣售價；歐洲建議售價 €299.95 換算估計",
+      "visual": {
+        "brand": "bryton",
+        "w": 60,
+        "h": 100,
+        "d": 18,
+        "screen": 3.5,
+        "color": "#1a1a1a",
+        "accent": "#c9a227",
+        "buttons": "side"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      }
     }
   ],
   "rules": [
@@ -731,7 +945,8 @@
         ]
       },
       "disallow": [
-        "tt-bar"
+        "tt-bar",
+        "tt-bar-hyd"
       ],
       "reason": "休息把只適用三鐵 / 計時車架"
     },

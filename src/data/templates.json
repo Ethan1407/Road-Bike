@@ -12,7 +12,7 @@
       "defaultSize": "M",
       "shape": { "tubeProfile": "aero", "downTubeWidth": 62, "topTubeWidth": 39, "seatstayDrop": 0.4, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": true, "asymmetric": false, "tri": true, "storage": true },
       "stats": { "aero": 10, "comfort": 3, "climbing": 3 },
-      "defaultBuild": { "groupset": "ultegra", "wheels": "disc", "cockpit": "tt-bar", "tires": "gp5000", "saddle": "tri-saddle", "pedals": "pd-r8000" }
+      "defaultBuild": { "groupset": "ultegra", "wheels": "disc", "cockpit": "tt-bar", "tires": "gp5000", "saddle": "tri-saddle", "pedals": "pd-r8000", "computer": "no-computer" }
     },
     {
       "id": "aero",
@@ -23,7 +23,7 @@
       "defaultSize": "M",
       "shape": { "tubeProfile": "aero", "downTubeWidth": 58, "topTubeWidth": 36, "seatstayDrop": 0.6, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": true, "asymmetric": false },
       "stats": { "aero": 9, "comfort": 4, "climbing": 5 },
-      "defaultBuild": { "groupset": "ultegra", "wheels": "c65", "cockpit": "integrated", "tires": "gp5000", "saddle": "short", "pedals": "pd-r8000" }
+      "defaultBuild": { "groupset": "ultegra", "wheels": "c65", "cockpit": "integrated", "tires": "gp5000", "saddle": "short", "pedals": "pd-r8000", "computer": "no-computer" }
     },
     {
       "id": "endurance",
@@ -34,7 +34,7 @@
       "defaultSize": "M",
       "shape": { "tubeProfile": "round", "downTubeWidth": 54, "topTubeWidth": 34, "seatstayDrop": 0.68, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": false, "asymmetric": false },
       "stats": { "aero": 4, "comfort": 8, "climbing": 6 },
-      "defaultBuild": { "groupset": "105di2", "wheels": "c35", "cockpit": "split", "tires": "pro-one", "saddle": "standard", "pedals": "pd-r8000" }
+      "defaultBuild": { "groupset": "105di2", "wheels": "c35", "cockpit": "split", "tires": "pro-one", "saddle": "standard", "pedals": "pd-r8000", "computer": "no-computer" }
     },
     {
       "id": "climbing",
@@ -45,7 +45,7 @@
       "defaultSize": "M",
       "shape": { "tubeProfile": "round", "downTubeWidth": 50, "topTubeWidth": 32, "seatstayDrop": 0.68, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": false, "asymmetric": false },
       "stats": { "aero": 5, "comfort": 5, "climbing": 9 },
-      "defaultBuild": { "groupset": "duraace", "wheels": "c35", "cockpit": "integrated", "tires": "corsa-pro", "saddle": "short", "pedals": "pd-r9100" }
+      "defaultBuild": { "groupset": "duraace", "wheels": "c35", "cockpit": "integrated", "tires": "corsa-pro", "saddle": "short", "pedals": "pd-r9100", "computer": "no-computer" }
     },
     {
       "id": "allround",
@@ -56,7 +56,7 @@
       "defaultSize": "M",
       "shape": { "tubeProfile": "flat", "downTubeWidth": 54, "topTubeWidth": 34, "seatstayDrop": 0.66, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": false, "asymmetric": false },
       "stats": { "aero": 7, "comfort": 5, "climbing": 7 },
-      "defaultBuild": { "groupset": "ultegra", "wheels": "c50", "cockpit": "split", "tires": "gp5000", "saddle": "short", "pedals": "pd-r8000" }
+      "defaultBuild": { "groupset": "ultegra", "wheels": "c50", "cockpit": "split", "tires": "gp5000", "saddle": "short", "pedals": "pd-r8000", "computer": "no-computer" }
     }
   ],
   "palettes": [

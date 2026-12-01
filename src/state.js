@@ -130,14 +130,15 @@ export function recommendSize(bike, height, inseam) {
   return { sizes: [a.label], between: false };
 }
 
-/* ---------- 網址分享：#bikeId/尺寸/套件/輪組/把手/輪胎-寬度/坐墊/卡踏/配色+塗裝 ---------- */
+/* ---------- 網址分享：#bikeId/尺寸/套件/輪組/把手/輪胎-寬度/坐墊/卡踏/配色+塗裝/車表 ---------- */
 const FINISH_CODE = { paint: 'p', 'raw-gloss': 'g', 'raw-matte': 'm' };
 const ORDER = ['groupset', 'wheels', 'cockpit', 'tires', 'saddle', 'pedals'];
 
 export function encodeHash(s) {
   if (!s.bikeId) return '';
   const parts = ORDER.map((c) => (c === 'tires' ? `${s.build.tires}-${s.tireWidth}` : s.build[c]));
-  return '#' + [s.bikeId, s.sizeLabel, ...parts, `${s.colorIndex}${FINISH_CODE[s.finishId] ?? 'p'}`].map(encodeURIComponent).join('/');
+  // 車表放在最後（後來新增的分類，舊連結沒有這一段也能解析）
+  return '#' + [s.bikeId, s.sizeLabel, ...parts, `${s.colorIndex}${FINISH_CODE[s.finishId] ?? 'p'}`, s.build.computer ?? 'no-computer'].map(encodeURIComponent).join('/');
 }
 
 /** 解析失敗或不合法的欄位一律忽略（回傳 null 或只含合法欄位的 patch） */
@@ -156,6 +157,8 @@ export function decodeHash(hash) {
     const part = partById(id);
     if (part?.category === cat && !blockReason(bike, patch.build, cat, id)) patch.build[cat] = id;
   });
+  const comp = partById(seg[3 + ORDER.length]);
+  if (comp?.category === 'computer') patch.build.computer = comp.id;
   const look = seg[2 + ORDER.length]?.match(/^(\d+)([pgm])?$/);
   if (look) {
     if (bike.colors[+look[1]]) patch.colorIndex = +look[1];
