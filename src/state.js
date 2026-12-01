@@ -12,6 +12,7 @@ export function createStore(init = {}) {
     build: {},         // { groupset, wheels, cockpit, tires, saddle, pedals } → part id
     tireWidth: 28,     // 輪胎寬度（c）
     saved: [],         // 組合比較（最多 2 組）
+    lightsOn: false,   // 車燈開關（不存進網址）
     ...init,
   };
   const listeners = new Set();
@@ -47,7 +48,7 @@ export function bikePatch(id, prevWidth = 28) {
   const b = bikeById(id);
   let tireWidth = b.defaultTireWidth ?? prevWidth;
   while (widthBlockReason(b, tireWidth) && tireWidth > 25) tireWidth -= tireWidth === 30 ? 2 : 3;
-  return { bikeId: id, sizeLabel: b.defaultSize, colorIndex: 0, finishId: 'paint', build: { ...b.defaultBuild }, tireWidth };
+  return { bikeId: id, sizeLabel: b.defaultSize, colorIndex: 0, finishId: 'paint', build: autoFix(b, defaultBuild(b)), tireWidth };
 }
 export const partById = (id) => partsData.parts.find((x) => x.id === id);
 export const sizeOf = (bike, label) => bike.sizes.find((s) => s.label === label) ?? bike.sizes.find((s) => s.label === bike.defaultSize);
@@ -71,12 +72,29 @@ export function blockReason(bike, build, category, candidateId) {
     const whenBike = r.when.bike?.includes(bike.id);
     const whenPart = r.when.part?.some((id) => ids.includes(id));
     const whenKind = r.when.kind?.includes(bike.kind ?? 'road'); // kind：road（預設）| tri
-    if (!(whenBike || whenPart || whenKind)) continue;
+    const whenShape = r.when.shape?.some((k) => bike.shape?.[k]);  // 車架特徵，例如 isp、beam
+    if (!(whenBike || whenPart || whenKind || whenShape)) continue;
+    if (r.soft && r.when.part?.includes(candidateId)) continue;    // 軟規則：選觸發零件時不擋，改由 autoFix 自動換掉受影響的零件
     const involved = r.disallow.includes(candidateId) || r.when.part?.includes(candidateId);
     if (involved && r.disallow.some((id) => ids.includes(id))) return reasonText(r);
   }
   return null;
 }
+/** 每個分類的預設零件（parts.json 標 default: true 的，否則第一個） */
+export const defaultPart = (cat) => (partsData.parts.find((x) => x.category === cat && x.default) ?? partsData.parts.find((x) => x.category === cat))?.id;
+export const defaultBuild = (bike) => ({ ...Object.fromEntries(partsData.categories.map((c) => [c.id, defaultPart(c.id)])), ...bike.defaultBuild });
+
+/** 換零件後，把因規則失效的其他零件自動換成第一個可用的選項（例如換 SRAM 套件 → 飛輪自動改成 10-33） */
+export function autoFix(bike, build) {
+  const next = { ...build };
+  for (const c of partsData.categories) {
+    if (!next[c.id] || !blockReason(bike, next, c.id, next[c.id])) continue;
+    const ok = partsData.parts.find((x) => x.category === c.id && !blockReason(bike, next, c.id, x.id));
+    if (ok) next[c.id] = ok.id;
+  }
+  return next;
+}
+
 export function widthBlockReason(bike, width) {
   const r = partsData.rules.find((x) => x.type === 'tireClearance');
   return r && width > bike.tireClearance ? reasonText(r, { max: bike.tireClearance }) : null;
@@ -99,7 +117,7 @@ export function computeSummary(s = mainStore.get()) {
   const price = bike.basePrice + items.reduce((a, x) => a + x.price, 0);
   const weight = frameWeight + items.reduce((a, x) => a + x.weight, 0);
 
-  const stats = { ...bike.stats };
+  const stats = { efficiency: 5, ...bike.stats }; // 效率：傳動與滾動阻力（陶瓷培林、大導輪、打蠟鏈條、內胎）
   const widthFx = partsData.tireWidths.find((w) => w.width === s.tireWidth)?.effect ?? {};
   for (const fx of [...items.map((x) => x.part?.effect ?? {}), widthFx]) {
     for (const k of Object.keys(stats)) stats[k] += fx[k] ?? 0;
@@ -133,12 +151,15 @@ export function recommendSize(bike, height, inseam) {
 /* ---------- 網址分享：#bikeId/尺寸/套件/輪組/把手/輪胎-寬度/坐墊/卡踏/配色+塗裝/車表 ---------- */
 const FINISH_CODE = { paint: 'p', 'raw-gloss': 'g', 'raw-matte': 'm' };
 const ORDER = ['groupset', 'wheels', 'cockpit', 'tires', 'saddle', 'pedals'];
+const EXTRA = () => partsData.categories.map((c) => c.id).filter((c) => !ORDER.includes(c) && c !== 'computer');
 
 export function encodeHash(s) {
   if (!s.bikeId) return '';
   const parts = ORDER.map((c) => (c === 'tires' ? `${s.build.tires}-${s.tireWidth}` : s.build[c]));
   // 車表放在最後（後來新增的分類，舊連結沒有這一段也能解析）
-  return '#' + [s.bikeId, s.sizeLabel, ...parts, `${s.colorIndex}${FINISH_CODE[s.finishId] ?? 'p'}`, s.build.computer ?? 'no-computer'].map(encodeURIComponent).join('/');
+  // 車表與改裝分類接在最後（後來新增的，舊連結沒有這幾段也能解析）
+  const extra = EXTRA().map((c) => s.build[c] ?? defaultPart(c));
+  return '#' + [s.bikeId, s.sizeLabel, ...parts, `${s.colorIndex}${FINISH_CODE[s.finishId] ?? 'p'}`, s.build.computer ?? 'no-computer', ...extra].map(encodeURIComponent).join('/');
 }
 
 /** 解析失敗或不合法的欄位一律忽略（回傳 null 或只含合法欄位的 patch） */
@@ -146,7 +167,7 @@ export function decodeHash(hash) {
   const seg = hash.replace(/^#/, '').split('/').map(decodeURIComponent);
   const bike = bikeById(seg[0]);
   if (!bike) return null;
-  const patch = { bikeId: bike.id, sizeLabel: bike.sizes.some((z) => z.label === seg[1]) ? seg[1] : bike.defaultSize, build: { ...bike.defaultBuild }, tireWidth: bike.defaultTireWidth ?? 28, colorIndex: 0, finishId: 'paint' };
+  const patch = { bikeId: bike.id, sizeLabel: bike.sizes.some((z) => z.label === seg[1]) ? seg[1] : bike.defaultSize, build: defaultBuild(bike), tireWidth: bike.defaultTireWidth ?? 28, colorIndex: 0, finishId: 'paint' };
   ORDER.forEach((cat, i) => {
     let id = seg[2 + i];
     if (!id) return;
@@ -159,6 +180,8 @@ export function decodeHash(hash) {
   });
   const comp = partById(seg[3 + ORDER.length]);
   if (comp?.category === 'computer') patch.build.computer = comp.id;
+  EXTRA().forEach((cat, i) => { const pt = partById(seg[4 + ORDER.length + i]); if (pt?.category === cat) patch.build[cat] = pt.id; });
+  patch.build = autoFix(bike, patch.build);
   const look = seg[2 + ORDER.length]?.match(/^(\d+)([pgm])?$/);
   if (look) {
     if (bike.colors[+look[1]]) patch.colorIndex = +look[1];
