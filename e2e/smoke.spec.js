@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+// 軟體算圖（SwiftShader）在無 GPU 環境會印效能提示，那不是錯誤
+const ignorable = (t) => /GPU stall|GL Driver Message|WebGL: too many errors/i.test(t);
+
+test('首頁載入後沒有 console error', async ({ page }) => {
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error' && !ignorable(m.text())) errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/');
+  await expect(page.locator('canvas')).toBeVisible();
+  await expect(page.locator('.sum-price-num')).toContainText('NT$');
+  await page.waitForTimeout(1500);
+  expect(errors).toEqual([]);
+});
+
+test('點選一台車後，網址 hash 與總價會更新', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.sum-price-num')).toContainText('NT$');
+  await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/^#[a-z0-9-]+\//);
+  const before = await page.evaluate(() => location.hash);
+  const price = () => page.locator('.sum-price-num').innerText();
+  await page.waitForTimeout(800);
+  const priceBefore = await price();
+  const id = await page.locator('.bike-card:not(.active)').first().getAttribute('data-id');
+  const card = page.locator(`.bike-card[data-id="${id}"]`);
+  const model = await card.locator('.bike-model').innerText();
+  await card.click();
+  await expect.poll(() => page.evaluate(() => location.hash)).toMatch(new RegExp(`^#${id}/`));
+  expect(await page.evaluate(() => location.hash)).not.toBe(before);
+  await expect(page.locator('.sum-model')).toHaveText(model);
+  // 總價有 0.5 秒補間動畫，等數字穩定後應該和換車前不同
+  await expect.poll(async () => { const a = await price(); await page.waitForTimeout(300); return a === (await price()) && a !== priceBefore; }, { timeout: 5000 }).toBe(true);
+});
