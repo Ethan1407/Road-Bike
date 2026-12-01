@@ -1105,7 +1105,7 @@
       "defaultBuild": {
         "groupset": "duraace",
         "wheels": "disc",
-        "cockpit": "tt-bar",
+        "cockpit": "tt-mantis",
         "tires": "gp5000",
         "saddle": "tri-saddle",
         "pedals": "pd-r9100",
@@ -1192,7 +1192,7 @@
       "defaultBuild": {
         "groupset": "red-axs",
         "wheels": "disc",
-        "cockpit": "tt-bar",
+        "cockpit": "tt-integrated",
         "tires": "corsa-pro",
         "saddle": "tri-saddle",
         "pedals": "rally-pm",
@@ -1273,7 +1273,7 @@
       "defaultBuild": {
         "groupset": "duraace",
         "wheels": "disc",
-        "cockpit": "tt-bar",
+        "cockpit": "tt-ski",
         "tires": "gp5000",
         "saddle": "tri-saddle",
         "pedals": "pd-r9100",
@@ -1354,7 +1354,7 @@
       "defaultBuild": {
         "groupset": "ultegra",
         "wheels": "disc",
-        "cockpit": "tt-bar",
+        "cockpit": "tt-sbend",
         "tires": "pzero",
         "saddle": "tri-saddle",
         "pedals": "pd-r8000",
@@ -1687,7 +1687,7 @@
       "defaultBuild": {
         "groupset": "duraace",
         "wheels": "disc",
-        "cockpit": "tt-bar",
+        "cockpit": "tt-mono",
         "tires": "gp5000",
         "saddle": "tri-saddle",
         "pedals": "pd-r9100",

@@ -81,6 +81,11 @@
       "group": "fit"
     },
     {
+      "id": "riser",
+      "name": "休息把堆高",
+      "group": "fit"
+    },
+    {
       "id": "bartape",
       "name": "把帶顏色",
       "group": "fit"
@@ -397,53 +402,272 @@
     {
       "id": "tt-bar",
       "category": "cockpit",
-      "name": "三鐵休息把（基座把＋延伸把）",
-      "price": 35000,
-      "weight": 950,
+      "name": "直管延伸把（入門款）",
+      "price": 18000,
+      "weight": 900,
       "approx": true,
+      "priceRef": "休息把市價估算",
       "visual": {
         "type": "tt",
         "stemLength": 90,
         "barWidth": 400,
-        "padStack": 70,
-        "extLength": 340,
+        "color": "#151515",
+        "tape": "#1A1A1A",
         "reach": 0,
         "drop": 0,
+        "extensionShape": "straight",
+        "padType": "flat",
+        "riserHeight": 60,
+        "extLength": 330,
+        "padWidth": 160
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "圓鋁管延伸把＋平板手墊（含底座與夾具）"
+    },
+    {
+      "id": "tt-sbend",
+      "category": "cockpit",
+      "name": "S 彎延伸把",
+      "price": 26000,
+      "weight": 850,
+      "approx": true,
+      "priceRef": "休息把市價估算",
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
         "color": "#151515",
-        "tape": "#1A1A1A"
+        "tape": "#1A1A1A",
+        "reach": 0,
+        "drop": 0,
+        "extensionShape": "s-bend",
+        "padType": "cup",
+        "riserHeight": 70,
+        "extLength": 340,
+        "padWidth": 160
       },
       "effect": {
         "aero": 3,
-        "comfort": -2,
-        "climbing": -1
+        "comfort": -1,
+        "climbing": -1,
+        "efficiency": 0
       },
-      "priceRef": "碳纖維休息把市價估算"
+      "spec": "碳纖維扁橢圓管：先略下彎再上翹，末端水平握把"
+    },
+    {
+      "id": "tt-ski",
+      "category": "cockpit",
+      "name": "滑雪彎延伸把（Ski / J-bend）",
+      "price": 26000,
+      "weight": 860,
+      "approx": true,
+      "priceRef": "休息把市價估算",
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "reach": 0,
+        "drop": 0,
+        "extensionShape": "ski",
+        "padType": "cup",
+        "riserHeight": 70,
+        "extLength": 340,
+        "padWidth": 160
+      },
+      "effect": {
+        "aero": 3,
+        "comfort": -1,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "前段上翹約 30°，末端向內收，像滑雪杖握把"
+    },
+    {
+      "id": "tt-mantis",
+      "category": "cockpit",
+      "name": "高手位延伸把（高前臂）",
+      "price": 38000,
+      "weight": 950,
+      "approx": true,
+      "priceRef": "休息把市價估算",
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "reach": 0,
+        "drop": 0,
+        "extensionShape": "mantis",
+        "padType": "cup",
+        "riserHeight": 90,
+        "extensionAngle": 20,
+        "extLength": 330,
+        "padWidth": 150
+      },
+      "effect": {
+        "aero": 4,
+        "comfort": -2,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "延伸把上傾 20°、手墊墊高 90mm，雙手高於手肘（近年主流空力姿勢）"
+    },
+    {
+      "id": "tt-mono",
+      "category": "cockpit",
+      "name": "一體成型臂托延伸把",
+      "price": 48000,
+      "weight": 780,
+      "approx": true,
+      "priceRef": "休息把市價估算",
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "reach": 0,
+        "drop": 0,
+        "extensionShape": "monocoque",
+        "padType": "deep-cup",
+        "riserHeight": 70,
+        "extLength": 350,
+        "padWidth": 150
+      },
+      "effect": {
+        "aero": 4,
+        "comfort": -1,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "臂托與延伸把同一個碳纖維件：深 U 臂托往前延伸成湯匙形，前端上折成握把；左右分離可調間距"
+    },
+    {
+      "id": "tt-integrated",
+      "category": "cockpit",
+      "name": "整合式基座把＋短延伸把",
+      "price": 42000,
+      "weight": 980,
+      "approx": true,
+      "priceRef": "休息把市價估算",
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "reach": 0,
+        "drop": 0,
+        "extensionShape": "ski",
+        "base": "integrated",
+        "padType": "cup",
+        "riserHeight": 20,
+        "extLength": 250,
+        "padWidth": 170
+      },
+      "effect": {
+        "aero": 3,
+        "comfort": -1,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "寬扁翼型基座把＋牛角煞把位置，臂托直接鎖在基座把上，短滑雪彎延伸把＋碼表橋"
+    },
+    {
+      "id": "tt-wrap",
+      "category": "cockpit",
+      "name": "全包覆式臂托（3D 列印客製）",
+      "price": 90000,
+      "weight": 900,
+      "approx": true,
+      "priceRef": "休息把市價估算",
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "reach": 0,
+        "drop": 0,
+        "extensionShape": "wrap",
+        "padType": "wrap",
+        "riserHeight": 70,
+        "extLength": 360,
+        "padWidth": 140
+      },
+      "effect": {
+        "aero": 5,
+        "comfort": -3,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "從手肘到手腕整段包覆前臂（側邊約 2/3 高），外殼與延伸把融合成一體，風阻最低"
     },
     {
       "id": "tt-bar-hyd",
       "category": "cockpit",
-      "name": "三鐵休息把＋前置水袋（含碼表座）",
-      "price": 38500,
-      "weight": 1130,
+      "name": "整合式基座把＋前置水袋（含碼表座）",
+      "price": 45500,
+      "weight": 1160,
       "approx": true,
+      "priceRef": "休息把市價估算",
       "visual": {
         "type": "tt",
         "stemLength": 90,
         "barWidth": 400,
-        "padStack": 70,
-        "extLength": 340,
-        "reach": 0,
-        "drop": 0,
         "color": "#151515",
         "tape": "#1A1A1A",
+        "reach": 0,
+        "drop": 0,
+        "extensionShape": "ski",
+        "base": "integrated",
+        "padType": "cup",
+        "riserHeight": 20,
+        "extLength": 250,
+        "padWidth": 170,
         "hydration": true
       },
       "effect": {
         "aero": 3,
         "comfort": -1,
-        "climbing": -1
+        "climbing": -1,
+        "efficiency": 0
       },
-      "priceRef": "休息把估算＋前置水袋系統市價約 NT$3,000–4,000（估算）"
+      "spec": "第 6 款的基座把造型，延伸把中間裝前置水袋與碼表座"
+    },
+    {
+      "id": "clip-on",
+      "category": "cockpit",
+      "name": "分離式彎把＋夾式短延伸把",
+      "price": 12500,
+      "weight": 940,
+      "approx": true,
+      "priceRef": "夾式延伸把市價估算",
+      "visual": {
+        "type": "split",
+        "stemLength": 110,
+        "barWidth": 420,
+        "reach": 80,
+        "drop": 125,
+        "color": "#1C1C1C",
+        "tape": "#1A1A1A",
+        "clip": true
+      },
+      "effect": {
+        "aero": 1,
+        "comfort": -1,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "夾在公路彎把上的短延伸把；僅限非 UCI 比賽／三鐵使用"
     },
     {
       "id": "gp5000",
@@ -1931,6 +2155,63 @@
         "efficiency": 0
       },
       "spec": "前燈裝在把手下方、尾燈在座管；可在 3D 畫面右上角開關"
+    },
+    {
+      "id": "riser-0",
+      "category": "riser",
+      "name": "0mm（依休息把）",
+      "price": 0,
+      "weight": 0,
+      "approx": true,
+      "visual": {
+        "height": 0
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "default": true,
+      "spec": "沿用休息把標配墊高"
+    },
+    {
+      "id": "riser-40",
+      "category": "riser",
+      "name": "+40mm",
+      "price": 1800,
+      "weight": 40,
+      "approx": true,
+      "priceRef": "堆高墊片市價估算",
+      "visual": {
+        "height": 40
+      },
+      "effect": {
+        "aero": -1,
+        "comfort": 1,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "手墊再抬高 40mm，騎姿較放鬆"
+    },
+    {
+      "id": "riser-80",
+      "category": "riser",
+      "name": "+80mm",
+      "price": 2800,
+      "weight": 75,
+      "approx": true,
+      "priceRef": "堆高墊片市價估算",
+      "visual": {
+        "height": 80
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 1,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "抬高 80mm，搭配高手位能把頭藏得更低"
     }
   ],
   "rules": [
@@ -1948,7 +2229,8 @@
         ]
       },
       "disallow": [
-        "split"
+        "split",
+        "clip-on"
       ],
       "reason": "Aeroad CFR 的 D 形轉向管需搭配專用一體式空力把"
     },
@@ -1965,7 +2247,8 @@
         ]
       },
       "disallow": [
-        "split"
+        "split",
+        "clip-on"
       ],
       "reason": "此車架為專用轉向管與內走線，只能搭配原廠一體式把手"
     },
@@ -1979,6 +2262,12 @@
       },
       "disallow": [
         "tt-bar",
+        "tt-sbend",
+        "tt-ski",
+        "tt-mantis",
+        "tt-mono",
+        "tt-integrated",
+        "tt-wrap",
         "tt-bar-hyd"
       ],
       "reason": "休息把只適用三鐵 / 計時車架"
@@ -1993,7 +2282,8 @@
       },
       "disallow": [
         "split",
-        "integrated"
+        "integrated",
+        "clip-on"
       ],
       "reason": "三鐵車架的龍頭與走線為專用設計，需搭配休息把"
     },
@@ -2116,6 +2406,26 @@
         "bt-1"
       ],
       "reason": "沒有座管、下管為整合收納盒，車架上沒有水壺架鎖點（可用坐墊後方壺架）"
+    },
+    {
+      "id": "riser-tt-only",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "kind": [
+          "road"
+        ],
+        "part": [
+          "split",
+          "integrated",
+          "clip-on"
+        ]
+      },
+      "disallow": [
+        "riser-40",
+        "riser-80"
+      ],
+      "reason": "堆高只適用三鐵休息把"
     }
   ],
   "tireWidths": [
