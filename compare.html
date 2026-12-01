@@ -11,6 +11,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
+  <!-- Vercel Web Analytics（官方 HTML 寫法；只在正式網址載入，本機開發沒有 /_vercel 路徑） -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+      const s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s);
+    }
+  </script>
 </head>
 <body class="page-compare">
   <header class="nav">
@@ -36,9 +43,9 @@
     <aside class="cmp-mid" aria-label="共用零件選擇">
       <div class="cmp-tabs" role="tablist" aria-label="正在編輯哪一台"></div>
       <div class="cmp-mid-scroll">
+        <section class="cmp-diff"></section>
         <div class="cmp-empty-hint">先在左右兩側各選一台車，就能在這裡替目前選取的那台換零件。</div>
         <div id="cmp-parts"></div>
-        <section class="cmp-diff"></section>
       </div>
     </aside>
 
@@ -62,6 +69,7 @@
 
   <footer class="footer">
     <p>價格與規格為參考值，實際以各品牌官方公告為準。本站與各品牌無任何合作關係，品牌名稱與商標屬各品牌所有。</p>
+    <p class="copyright">© <span class="cp-year">2026</span> Ethan1407. All rights reserved.</p>
   </footer>
   <script type="module" src="/src/compare.js"></script>
 </body>

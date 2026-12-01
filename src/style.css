@@ -632,3 +632,4 @@ body[data-model-approx] .size-approx { display: block; }
 .pr-fx .bad { color: #b33a12; background: rgba(255,90,31,.12); }
 .pr-fx.muted { color: var(--muted); }
 .chip-fx { margin-left: 4px; font-size: 9.5px; opacity: .75; }
+.footer .copyright { margin-left: auto; white-space: nowrap; }

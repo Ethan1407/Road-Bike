@@ -85,6 +85,7 @@ if (q.get('parts')) { const b = { ...getState().build }; q.get('parts').split(',
 
 // ---- 網址分享：狀態 → hash（replaceState 不產生歷史紀錄）；手動貼上連結 → 套用 ----
 subscribe((s) => { const h = encodeHash(s); if (h && h !== location.hash) history.replaceState(null, '', h); });
+{ const h0 = encodeHash(getState()); if (h0 && h0 !== location.hash) history.replaceState(null, '', h0); } // 首次載入也寫入，分享連結立即可用
 addEventListener('hashchange', () => { const p = decodeHash(location.hash); if (p) setState(p); });
 document.querySelector('.share-btn')?.addEventListener('click', async (e) => {
   const btn = e.currentTarget;
