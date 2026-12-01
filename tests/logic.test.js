@@ -3,7 +3,7 @@ import { DATA, bikeById, partById } from '../src/logic/data.js';
 import { blockReason, widthBlockReason, autoFix, bikePatch, defaultBuild } from '../src/logic/rules.js';
 import { computeSummary, partWeight, SIZE_STEP_G } from '../src/logic/summary.js';
 import { recommendSize } from '../src/logic/sizing.js';
-import { encodeHash, decodeHash } from '../src/logic/hash.js';
+import { encodeHash, encodeHashLegacy, decodeHash } from '../src/logic/hash.js';
 
 const bike = (id) => bikeById(id);
 const state = (id, patch = {}) => ({ ...bikePatch(id), ...patch });
@@ -121,6 +121,26 @@ describe('網址 hash 解析', () => {
     expect(d.colorIndex).toBe(1);
     expect(d.finishId).toBe('raw-gloss');
     expect(d.build).toEqual(s.build);
+  });
+  it('新格式只記錄和預設不同的欄位；預設組合只有車款與尺寸', () => {
+    const def = state('dogma-f');
+    expect(encodeHash(def)).toBe(`#dogma-f/${def.sizeLabel}`);
+    const h = encodeHash({ ...def, build: { ...def.build, wheels: 'c65' }, tireWidth: 25 });
+    expect(h).toBe(`#dogma-f/${def.sizeLabel}?w=c65&t=${def.build.tires}-25`);
+    expect(h.split('/').length).toBeLessThanOrEqual(2);
+  });
+  it('舊格式（27 段）的完整連結仍可讀取，且與新格式解析結果相同', () => {
+    const s = state('dogma-f', { colorIndex: 2, finishId: 'raw-matte' });
+    s.build = autoFix(bike('dogma-f'), { ...s.build, wheels: 'c35', crank: 'crank-165' });
+    expect(decodeHash(encodeHashLegacy(s))).toEqual(decodeHash(encodeHash(s)));
+  });
+  it('新格式的參數也走白名單（不存在的零件、錯誤分類、惡意字串都忽略）', () => {
+    const d = decodeHash('#tarmac-sl8/56?w=gp5000&g=<script>&t=nope-28&k=99x&crank=crank-165');
+    const def = state('tarmac-sl8');
+    expect(d.build.wheels).toBe(def.build.wheels);
+    expect(d.build.groupset).toBe(def.build.groupset);
+    expect(d.build.crank).toBe('crank-165');
+    expect(d.colorIndex).toBe(0);
   });
   it('缺少欄位 → 用車款預設值補齊', () => {
     const d = decodeHash('#tarmac-sl8');

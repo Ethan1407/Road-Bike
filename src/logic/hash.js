@@ -1,13 +1,14 @@
 // 網址分享 hash 編碼 / 解析（純邏輯；hash 是使用者輸入，一律白名單驗證）
 import { DATA, bikeById, partById } from './data.js';
-import { blockReason, widthBlockReason, defaultBuild, defaultPart, autoFix } from './rules.js';
+import { blockReason, widthBlockReason, defaultBuild, defaultPart, autoFix, bikePatch } from './rules.js';
 
 /* ---------- 網址分享：#bikeId/尺寸/套件/輪組/把手/輪胎-寬度/坐墊/卡踏/配色+塗裝/車表 ---------- */
 const FINISH_CODE = { paint: 'p', 'raw-gloss': 'g', 'raw-matte': 'm' };
 const ORDER = ['groupset', 'wheels', 'cockpit', 'tires', 'saddle', 'pedals'];
 const EXTRA = () => DATA.categories.map((c) => c.id).filter((c) => !ORDER.includes(c) && c !== 'computer');
 
-export function encodeHash(s) {
+/** 舊格式（每個欄位都寫，27 段）：保留給相容測試與舊連結 */
+export function encodeHashLegacy(s) {
   if (!s.bikeId) return '';
   const parts = ORDER.map((c) => (c === 'tires' ? `${s.build.tires}-${s.tireWidth}` : s.build[c]));
   // 車表放在最後（後來新增的分類，舊連結沒有這一段也能解析）
@@ -17,7 +18,7 @@ export function encodeHash(s) {
 }
 
 /** 解析失敗或不合法的欄位一律忽略（回傳 null 或只含合法欄位的 patch） */
-export function decodeHash(hash) {
+function decodeHashLegacy(hash) {
   if (typeof hash !== 'string' || hash.length > 2000) return null;
   // 壞掉的 % 編碼（例如 %E0%A4%A）會讓 decodeURIComponent 丟錯 → 該段視為空白
   const seg = hash.replace(/^#/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return ''; } });
@@ -44,4 +45,70 @@ export function decodeHash(hash) {
     patch.finishId = Object.keys(FINISH_CODE).find((k) => FINISH_CODE[k] === (look[2] ?? 'p'));
   }
   return patch;
+}
+
+/* ---------- 新格式：#車款/尺寸?只寫和預設不同的欄位 ----------
+ * 例：#dogma-f/540?w=c60&t=gp5000-28&k=1g
+ * 短鍵：g 套件、w 輪組、c 把手、t 輪胎-寬度、s 坐墊、p 卡踏、k 配色+塗裝、pc 車表；改裝分類直接用分類 id 當鍵
+ */
+const SHORT = { groupset: 'g', wheels: 'w', cockpit: 'c', saddle: 's', pedals: 'p', computer: 'pc' };
+const keyOf = (cat) => SHORT[cat] ?? cat;
+
+export function encodeHash(s) {
+  if (!s?.bikeId) return '';
+  const def = bikePatch(s.bikeId);
+  if (!def) return '';
+  const q = [];
+  for (const c of DATA.categories) {
+    if (c.id === 'tires') {
+      if (s.build.tires !== def.build.tires || s.tireWidth !== def.tireWidth) q.push(['t', `${s.build.tires}-${s.tireWidth}`]);
+    } else if (s.build[c.id] && s.build[c.id] !== def.build[c.id]) q.push([keyOf(c.id), s.build[c.id]]);
+  }
+  const look = `${s.colorIndex}${FINISH_CODE[s.finishId] ?? 'p'}`;
+  if (look !== '0p') q.push(['k', look]);
+  const query = q.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+  return `#${encodeURIComponent(s.bikeId)}/${encodeURIComponent(s.sizeLabel)}${query ? '?' + query : ''}`;
+}
+
+/** 解析失敗或不合法的欄位一律忽略（回傳 null 或只含合法欄位的 patch）；新舊格式都能讀 */
+export function decodeHash(hash) {
+  if (typeof hash !== 'string' || hash.length > 2000) return null;
+  const raw = hash.replace(/^#/, '');
+  const [path, query = ''] = raw.split('?');
+  if (!query && path.split('/').length > 2) return decodeHashLegacy(hash);   // 舊格式
+  const dec = (x) => { try { return decodeURIComponent(x); } catch { return ''; } };     // 壞掉的 % 編碼視為空白
+  const [bikeId, sizeLabel] = path.split('/').map(dec);
+  const bike = bikeById(bikeId);
+  if (!bike) return null;
+  const base = bikePatch(bike.id);
+  const patch = { ...base, sizeLabel: bike.sizes.some((z) => z.label === sizeLabel) ? sizeLabel : bike.defaultSize, build: { ...base.build } };
+  let params;
+  try { params = new URLSearchParams(query); } catch { params = new URLSearchParams(); }
+  for (const c of DATA.categories) {
+    let id = params.get(keyOf(c.id));
+    if (!id) continue;
+    if (c.id === 'tires') {
+      const m = id.match(/^(.*)-(\d+)$/);
+      if (!m) continue;
+      id = m[1];
+      const w = +m[2];
+      if (DATA.tireWidths.some((x) => x.width === w) && !widthBlockReason(bike, w)) patch.tireWidth = w;
+    }
+    const part = partById(id);
+    if (part?.category === c.id && !blockReason(bike, patch.build, c.id, id)) patch.build[c.id] = id;
+  }
+  patch.build = autoFix(bike, patch.build);
+  const look = params.get('k')?.match(/^(\d{1,2})([pgm])$/);
+  if (look) {
+    if (bike.colors[+look[1]]) patch.colorIndex = +look[1];
+    patch.finishId = Object.keys(FINISH_CODE).find((k) => FINISH_CODE[k] === look[2]);
+  }
+  return patch;
+}
+
+/** 從 hash 取出車款 id（給載入器先下載該車款資料用）；格式不對回傳 null */
+export function hashBikeId(hash) {
+  if (typeof hash !== 'string' || hash.length > 2000) return null;
+  const first = hash.replace(/^#/, '').split(/[/?]/)[0];
+  try { return decodeURIComponent(first) || null; } catch { return null; }
 }

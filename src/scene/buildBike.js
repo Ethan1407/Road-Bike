@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { getCarbonTextures } from './textures.js';
 import { sweep, shaped, lerp, metalMaterial, PART_BUILDERS, buildShifters, buildShoes, buildComputer, buildLights, tireOuterR, mergeByMaterial, CRANK_PHI, CRANK_LEN, BEAD_R } from './parts.js';
-import { reducedMotion } from './setupScene.js';
+import { reducedMotion, requestRender } from './setupScene.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const MM = 0.001;
@@ -414,9 +414,9 @@ function enableDim(mat, focus) {
  * ===================================================================== */
 const SWAP = { out: 520, in: 620, screw: 700 }; // ms（刻意放慢）
 const ease = (k) => 1 - Math.pow(1 - k, 3);
-function tween(ms, fn) {
+export function tween(ms, fn) {
   return new Promise((res) => {
-    if (reducedMotion) { fn(1); res(); return; }
+    if (reducedMotion) { fn(1); requestRender(true); res(); return; }
     const t0 = performance.now();
     // 用 performance.now()（rAF 的時間戳在部分環境與 performance.now 不同步，可能讓動畫卡住）
     // rAF 為主；另以 setTimeout 備援（背景分頁或無頭瀏覽器 rAF 可能暫停，動畫不能因此卡住）
@@ -426,13 +426,14 @@ function tween(ms, fn) {
       if (done) return;
       const k = Math.min(1, Math.max(0, (performance.now() - t0) / ms));
       fn(k);
+      requestRender(true); // 動畫中持續算圖（含陰影）
       if (k >= 1) { done = true; res(); return; }
       raf = requestAnimationFrame(step); to = setTimeout(step, 50);
     };
     raf = requestAnimationFrame(step); to = setTimeout(step, 50);
   });
 }
-function setOpacity(root, a) {
+export function setOpacity(root, a) {
   root.traverse((o) => {
     if (!o.isMesh) return;
     for (const m of [].concat(o.material)) {
@@ -486,9 +487,78 @@ function floorPump(base, valve) {
  * 對外 API
  * ===================================================================== */
 const disposeTree = (root) => root.traverse((o) => {
-  if (o.geometry) o.geometry.dispose();
-  if (o.material) [].concat(o.material).forEach((m) => m.dispose()); // 快取貼圖（textures.js）不在此釋放
+  if (o.geometry && !o.geometry.userData.cached) o.geometry.dispose(); // 快取中的 geometry 留給下次重用
+  if (o.material) [].concat(o.material).forEach((m) => m.dispose());  // 快取貼圖（textures.js）不在此釋放
 });
+
+/* =====================================================================
+ * Geometry 快取：每個插槽（車架、輪組、套件…）生成過一次就把合併後的 geometry 存起來，
+ * 下次同一台車、同尺寸、同零件組合時直接重用（只複製材質，避免聚焦淡化／動畫互相影響）。
+ * 含燈光或 Sprite 的插槽（車燈）不快取。LRU：超過上限時釋放最久沒用的。
+ * ===================================================================== */
+const GEO_CACHE = new Map();
+const GEO_CACHE_MAX = 160;
+const _inv = new THREE.Matrix4();
+function snapshot(root, roleOf = () => null) {
+  let ok = true;
+  root.traverse((o) => { if (o.isSprite || o.isLight) ok = false; });
+  if (!ok) return null;
+  root.updateMatrixWorld(true);
+  _inv.copy(root.matrixWorld).invert();
+  const entries = [];
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.geometry.userData.cached = true;
+    const role = roleOf(o.material);
+    entries.push({
+      geometry: o.geometry, role, material: role ? null : o.material.clone(), // 未經聚焦／淡化修改的原始材質
+      matrix: o.matrixWorld.clone().premultiply(_inv), castShadow: o.castShadow, userData: { ...o.userData },
+      instanced: o.isInstancedMesh ? { count: o.count, array: o.instanceMatrix.array.slice() } : null,
+    });
+  });
+  return entries;
+}
+function instantiate(entries, roleMats = {}, ownGeo = () => false) {
+  const g = new THREE.Group();
+  for (const e of entries) {
+    const mat = e.role ? roleMats[e.role] : e.material.clone();
+    // 車架烤漆的漸層寫在頂點色：每個實例用自己的 color attribute（共用位置／法線／UV）
+    let geo = e.geometry;
+    if (ownGeo(e)) { geo = new THREE.BufferGeometry(); geo.index = e.geometry.index; for (const [k, a] of Object.entries(e.geometry.attributes)) if (k !== 'color') geo.setAttribute(k, a); geo.userData.shared = true; }
+    const m = e.instanced ? new THREE.InstancedMesh(geo, mat, e.instanced.count) : new THREE.Mesh(geo, mat);
+    if (e.instanced) m.instanceMatrix.array.set(e.instanced.array);
+    e.matrix.decompose(m.position, m.quaternion, m.scale);
+    m.castShadow = e.castShadow;
+    Object.assign(m.userData, e.userData);
+    g.add(m);
+  }
+  return g;
+}
+function cacheGet(key) {
+  const e = GEO_CACHE.get(key);
+  if (e) { GEO_CACHE.delete(key); GEO_CACHE.set(key, e); }   // LRU：移到最新
+  return e;
+}
+function cachePut(key, entries) {
+  GEO_CACHE.set(key, entries);
+  while (GEO_CACHE.size > GEO_CACHE_MAX) {
+    const [oldKey, old] = GEO_CACHE.entries().next().value;
+    GEO_CACHE.delete(oldKey);
+    old.forEach((e) => { e.geometry.userData.cached = false; e.geometry.dispose(); e.material?.dispose(); });
+  }
+}
+/** 零件插槽：有快取就重用，沒有就生成並存起來 */
+function cachedSlot(key, make) {
+  const hit = cacheGet(key);
+  if (hit) return instantiate(hit);
+  const root = mergeByMaterial(make());
+  const entries = snapshot(root);
+  if (entries) cachePut(key, entries);
+  return root;
+}
+/** 讓出主執行緒：長時間的生成拆成多個短任務，畫面不會卡住 */
+const yieldMain = () => new Promise((r) => (globalThis.scheduler?.yield ? globalThis.scheduler.yield().then(r) : setTimeout(r, 0)));
+export const geometryCacheSize = () => GEO_CACHE.size;
 
 /** @param build { category: part物件 } */
 export async function buildBike(bike, sizeLabel, look, build = {}) {
@@ -501,7 +571,21 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     catch (e) { console.warn(`[BikeLab] 無法載入 ${bike.modelFile}，改用程式生成車架`, e.message); }
   }
   const fromModel = !!built;
-  if (!built) built = buildProceduralFrame(bike, size, mats);
+  if (!built) {
+    const fkey = `frame|${bike.id}|${size.label}`;
+    const hit = cacheGet(fkey);
+    if (hit) {
+      const frame = instantiate(hit, { frame: mats.frame, accent: mats.accent }, (e) => e.role === 'frame');
+      frame.name = 'frame';
+      mats.paintMeshes = frame.children.filter((m) => m.material === mats.frame);
+      built = { frame, points: computePoints(size) };
+    } else {
+      built = buildProceduralFrame(bike, size, mats);
+      const entries = snapshot(built.frame, (m) => (m === mats.frame ? 'frame' : m === mats.accent ? 'accent' : null));
+      if (entries) cachePut(fkey, entries);
+    }
+    await yieldMain();
+  }
   applyLook(mats, look); // 車架建好後再套（漸層需要頂點）
 
   // group（世界）→ bikeG（隨胎高上下）→ frame / partsRoot；shoesRoot 固定在地面
@@ -547,6 +631,19 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
   // 改裝分類 → 需要跟著重建的零件插槽
   const REBUILD = { crank: ['groupset', 'pedals'], chainring: ['groupset'], powermeter: ['groupset'], pulley: ['groupset'], rotor: ['groupset'], seatpost: ['saddle'], cockpit: [], barwidth: ['cockpit'], stem: ['cockpit'], riser: ['cockpit'], bartape: ['cockpit'], tapethick: ['cockpit'] };
   const parts = {}; // category → 目前的零件物件（重建時用）
+  // 快取 key：車款＋尺寸＋插槽＋所有會影響該插槽外觀的零件
+  const SLOT_DEPS = {
+    groupset: ['groupset', 'crank', 'chainring', 'powermeter', 'pulley', 'rotor'], pedals: ['pedals', 'crank'],
+    cockpit: ['cockpit', 'barwidth', 'stem', 'riser', 'bartape', 'tapethick'], saddle: ['saddle', 'seatpost'],
+    shifters: ['groupset', 'cockpit', 'barwidth', 'stem', 'riser'], computer: ['computer', 'cockpit', 'barwidth', 'stem', 'riser'],
+    tires: ['tires'], shoes: ['pedals'],
+  };
+  const slotKey = (name) => {
+    const ids = (SLOT_DEPS[name] ?? [name]).map((c) => (c === 'tires' ? `${parts.tires?.id}-${visuals.tires?.width}` : parts[c]?.id)).join(',');
+    const tape = name === 'cockpit' && visuals.bartape?.color === 'frame' ? `|${p.look?.color?.primary}${p.look?.finish?.id}` : '';
+    return `${bike.id}|${size.label}|${name}|${ids}${tape}`;
+  };
+  const slotBuild = (name, make) => cachedSlot(slotKey(name), make);
   let swapChain = Promise.resolve(), batch = null;
   /** 一次換裝：同一批零件（例如套件＋連動的煞變把）同時拆、同時裝，最後才出現工具 */
   async function runSwap(items, tool) {
@@ -597,16 +694,19 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     else if (old) { disposeTree(old); old.removeFromParent(); }
   }
   /** 只替換該分類的 mesh；煞變把同時依賴套件與把手 → 兩者任一改變就重建（同一批動畫）；卡鞋跟著卡踏系統 */
-  function setPart(category, part, animate = false) {
+  function setPart(category, part, animate = false, init = false) {
     const builder = PART_BUILDERS[category];
     if (!part) return;
     if (fromModel) built.modelSlots[category === 'tires' ? 'wheels' : category]?.forEach((m) => { m.visible = false; });
     visuals[category] = part.visual;
     parts[category] = part;
     batch = animate ? [] : null;
-    if (builder) mount(category, mergeByMaterial(builder(p, part.visual, bike)), animate);
+    if (category === 'tires') bikeG.position.y = tireOuterR(part.visual.width) - WHEEL_R; // 胎高改變 → 整車貼地
+    if (category === 'pedals' && init) mount('shoes', slotBuild('shoes', () => buildShoes(part.visual)), false);
+    if (builder) mount(category, slotBuild(category, () => builder(p, part.visual, bike)), animate);
+    if (init) { requestRender(true); return; }              // 初次建置：附屬插槽最後一次建好
     if ((category === 'groupset' || category === 'cockpit') && visuals.groupset && visuals.cockpit) {
-      mount('shifters', mergeByMaterial(buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
+      mount('shifters', slotBuild('shifters', () => buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
     }
     // 車燈：前燈在把手、尾燈在座管 → 換車燈、把手、座管都要重建
     if (['lights', 'cockpit', 'seatpost', 'barwidth', 'stem', 'riser'].includes(category) && visuals.lights && visuals.cockpit) {
@@ -615,17 +715,16 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     }
     // 車表裝在把手上：換車表或換把手都要重建
     if ((category === 'computer' || category === 'cockpit') && visuals.computer && visuals.cockpit) {
-      mount('computer', mergeByMaterial(buildComputer(p, visuals.computer, visuals.cockpit)), animate);
+      mount('computer', slotBuild('computer', () => buildComputer(p, visuals.computer, visuals.cockpit)), animate);
     }
-    if (category === 'pedals') mount('shoes', mergeByMaterial(buildShoes(part.visual)), animate);
+    if (category === 'pedals') mount('shoes', slotBuild('shoes', () => buildShoes(part.visual)), animate);
     // 改裝選項：重建受影響的插槽（例如換曲柄長度 → 曲柄組與卡踏）
     for (const dep of REBUILD[category] ?? []) {
       if (!parts[dep] || !PART_BUILDERS[dep]) continue;
-      mount(dep, mergeByMaterial(PART_BUILDERS[dep](p, parts[dep].visual, bike)), animate);
-      if (dep === 'cockpit' && visuals.groupset) mount('shifters', mergeByMaterial(buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
-      if (dep === 'cockpit' && visuals.computer) mount('computer', mergeByMaterial(buildComputer(p, visuals.computer, visuals.cockpit)), animate);
+      mount(dep, slotBuild(dep, () => PART_BUILDERS[dep](p, parts[dep].visual, bike)), animate);
+      if (dep === 'cockpit' && visuals.groupset) mount('shifters', slotBuild('shifters', () => buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
+      if (dep === 'cockpit' && visuals.computer) mount('computer', slotBuild('computer', () => buildComputer(p, visuals.computer, visuals.cockpit)), animate);
     }
-    if (category === 'tires') bikeG.position.y = tireOuterR(part.visual.width) - WHEEL_R; // 胎高改變 → 整車貼地
     if (batch?.length) {
       const items = batch;
       const tool = category === 'tires' ? 'pump' : SWAP_DIR[category]?.[1]?.() ?? null;
@@ -633,6 +732,7 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     }
     batch = null;
     applyFocus();
+    requestRender(true);
   }
 
   // ---- 車燈開關：前燈暖白、尾燈紅，發光材質＋光暈＋點光源 ----
@@ -656,7 +756,17 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
       for (const m of [].concat(o.material)) { enableDim(m, focus); m.userData.dim.value = focusCat && catOf(slotOf(o)) !== focusCat ? 1 : 0; }
     });
   }
-  Object.entries(build).forEach(([cat, part]) => setPart(cat, part));
+  // 初次建置：先記下所有零件（改裝選項會影響其他插槽），再每個插槽只建一次，中間讓出主執行緒
+  for (const [cat, part] of Object.entries(build)) { if (part) { visuals[cat] = part.visual; parts[cat] = part; } }
+  for (const [cat, part] of Object.entries(build)) {
+    if (!part || (!PART_BUILDERS[cat] && cat !== 'tires')) { if (part) setPart(cat, part, false, true); continue; }
+    setPart(cat, part, false, true);
+    await yieldMain();
+  }
+  if (visuals.groupset && visuals.cockpit) mount('shifters', slotBuild('shifters', () => buildShifters(p, visuals.groupset, visuals.cockpit)), false);
+  if (visuals.computer && visuals.cockpit) mount('computer', slotBuild('computer', () => buildComputer(p, visuals.computer, visuals.cockpit)), false);
+  if (visuals.lights && visuals.cockpit) { mount('lights', mergeByMaterial(buildLights(p, visuals.lights, visuals.cockpit, bike)), false); applyLights(); }
+  applyFocus();
 
   return {
     group,
@@ -665,8 +775,8 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     slots,
     focus,
     setPart,
-    setFocus(cat) { focusCat = cat; applyFocus(); },
-    setLights(on) { lightsOn = !!on; applyLights(); },
+    setFocus(cat) { focusCat = cat; applyFocus(); requestRender(); },
+    setLights(on) { lightsOn = !!on; applyLights(); requestRender(); },
     /** 射線點到哪一類零件（wheels / tires / groupset / cockpit / saddle / pedals / frame），沒點到回傳 null */
     pick(raycaster) {
       for (const hit of raycaster.intersectObject(group, true)) { if (!hit.object.visible) continue; const c = catOf(slotOf(hit.object)); if (c) return c; }
@@ -674,9 +784,10 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     },
     setLook(l) {
       applyLook(mats, l);
+      requestRender();
       p.look = l;
       if (visuals.bartape?.color === 'frame' && parts.cockpit) setPart('cockpit', parts.cockpit, false); // 把帶跟車架同色
     },
-    dispose() { disposeTree(group); group.removeFromParent(); },
+    dispose() { disposeTree(group); group.removeFromParent(); requestRender(true); },
   };
 }

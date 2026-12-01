@@ -38,18 +38,26 @@ function createStudioEnv() {
 }
 
 export const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = window.matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 820;
+
+/* ---------- 按需算圖（render on demand） ----------
+ * 每個檢視器平常不跑迴圈；有變動（拖曳、自動旋轉、動畫、換零件、縮放視窗）時 wake()，閒置 1 秒後停止。
+ * 其他模組只要呼叫 requestRender()：所有檢視器都會被喚醒；shadows=true 時陰影貼圖也重算（相機移動不需要）。 */
+const views = new Set();
+export function requestRender(shadows = false) { views.forEach((v) => v.wake(shadows)); }
 
 /**
  * 座標系：x = 車長方向（+x 朝車頭），y = 上，z = 側向。單位：公尺。地面 y = 0。
  */
 export function setupScene(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2)); // 手機最多 1.5
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap; // r18x 起 PCF 即柔和陰影（搭配 shadow.radius）
+  renderer.shadowMap.autoUpdate = false;        // 陰影只在場景改變時重算（見 wake(shadows)）
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -104,6 +112,8 @@ export function setupScene(container) {
   controls.autoRotate = !reducedMotion;
   controls.autoRotateSpeed = 0.6;
   controls.addEventListener('start', () => { controls.autoRotate = false; });
+  // 自動旋轉只在剛開啟的 15 秒內（之後停止，閒置就不再算圖、省電）
+  if (controls.autoRotate) setTimeout(() => { controls.autoRotate = false; }, 15000);
   controls.update();
 
   // 尺寸跟隨容器
@@ -120,23 +130,39 @@ export function setupScene(container) {
   new ResizeObserver(resize).observe(container);
   resize();
 
-  // 每幀回呼（給動畫用）
+  // ---- 按需算圖迴圈 ----
   const frameCallbacks = new Set();
   const timer = new THREE.Timer();
-  renderer.setAnimationLoop((t) => {
+  let running = false, lastActive = 0, frames = 0;
+  const IDLE_MS = 1000;
+  function loop(t) {
     timer.update(t);
     const dt = timer.getDelta();
     frameCallbacks.forEach((fn) => fn(dt));
-    controls.update();
+    if (controls.update() || controls.autoRotate) lastActive = performance.now(); // 慣性滑動、自動旋轉都算活動
     renderer.render(scene, camera);
-  });
-
+    frames++;
+    if (performance.now() - lastActive > IDLE_MS) { running = false; renderer.setAnimationLoop(null); }
+  }
+  const view = {
+    wake(shadows = false) {
+      lastActive = performance.now();
+      if (shadows) renderer.shadowMap.needsUpdate = true;
+      if (!running) { running = true; renderer.setAnimationLoop(loop); }
+    },
+  };
+  views.add(view);
+  controls.addEventListener('change', () => view.wake());
+  controls.addEventListener('start', () => view.wake());
+  new ResizeObserver(() => view.wake(true)).observe(container);
+  view.wake(true);
   const home = { pos: camera.position.clone(), target: controls.target.clone() };
   const resetView = () => {
     const p0 = camera.position.clone(), t0 = controls.target.clone(), s = performance.now();
     const step = (now) => {
       const k = reducedMotion ? 1 : Math.min(1, (now - s) / 450), e = 1 - Math.pow(1 - k, 3);
       camera.position.lerpVectors(p0, home.pos, e); controls.target.lerpVectors(t0, home.target, e);
+      view.wake();
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -149,5 +175,9 @@ export function setupScene(container) {
     renderer,
     controls,
     onFrame: (fn) => { frameCallbacks.add(fn); return () => frameCallbacks.delete(fn); },
+    wake: (shadows) => view.wake(shadows),
+    get running() { return running; },
+    get frames() { return frames; },
+    dispose() { views.delete(view); renderer.setAnimationLoop(null); },
   };
 }
