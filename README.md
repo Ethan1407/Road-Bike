@@ -33,6 +33,8 @@ npm run build    # 輸出到 dist/
 | 煞車 / 輪胎 | ★ 碟盤尺寸、☆ 內胎（丁基／TPU／無內胎） |
 | 配件 | ★ 水壺架與水壺、★ 車燈（3D 畫面右上角可開關）、★ 車表 |
 
+- 三鐵休息把 8 款＋公路車夾式延伸把（`cockpit` 分類），外觀由 `visual` 決定：`extensionShape`（straight | s-bend | ski | mantis | monocoque | wrap）、`base`（standard | integrated）、`riserHeight`、`extensionAngle`、`padType`（flat | cup | deep-cup | wrap）、`padWidth`、`hydration`；另有「休息把堆高」0／40／80mm。
+- 零件選項會直接標出換上後各指標的變化（綠＝變好、橘＝變差），以換上後的實際總結計算。
 - 新指標「效率」：陶瓷培林、大導輪、打蠟鏈條、TPU／無內胎會加分。
 - 「原廠」選項標 `default: true`，價格 0；改裝零件價格皆為估算（approx）。
 - 軟規則（`"soft": true`）：選觸發零件時不擋，而是自動把受影響的零件換成可用選項，例如換 SRAM 套件 → 飛輪自動改回原廠、雙邊功率計 → 曲柄自動改成 170mm。
