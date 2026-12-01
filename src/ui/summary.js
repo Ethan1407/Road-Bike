@@ -33,13 +33,14 @@ const GEO_DIAGRAM = `
   <text x="97" y="70" class="g-label">Stack</text><text x="104" y="29" class="g-label">Reach</text>
 </svg>`;
 
-export function initSummary(root) {
+export function initSummary(root, { onOverview } = {}) {
   root.innerHTML = `
     <button class="sum-top" aria-expanded="true" aria-controls="sum-body">
       <span class="sum-head"><span class="sum-brand"></span><span class="sum-model"></span></span>
       <span class="sum-price"><span class="sum-label">總價</span><span class="sum-price-num mono">—</span></span>
       <span class="sum-chevron" aria-hidden="true"></span>
     </button>
+    <button class="sum-overview">查看總覽・分享圖卡</button>
     <div class="sum-body" id="sum-body">
     <div class="sum-grid mono">
       <div><span class="sum-label">整車重量</span><b class="sum-weight">—</b></div>
@@ -55,7 +56,7 @@ export function initSummary(root) {
     <div class="sum-stats">${Object.entries(STAT_LABELS).map(([k, l]) => `
       <div class="stat" data-stat="${k}"><span class="stat-label">${l}</span><span class="stat-bar"><i></i></span><span class="stat-val mono">0</span></div>`).join('')}
     </div>
-    <details class="sum-spec"><summary>價格明細</summary><table class="price-table mono"></table></details>
+    <details class="sum-spec"><summary>價格明細</summary><ul class="price-list"></ul></details>
     <div class="cmp-bar">
       <button class="cmp-add">＋ 加入比較</button>
       <div class="cmp-chips"></div>
@@ -75,6 +76,7 @@ export function initSummary(root) {
   try { saved = localStorage.getItem('bikelab-summary-collapsed'); } catch {}
   setCollapsed(saved === '1');
   top.addEventListener('click', () => setCollapsed(!root.classList.contains('collapsed')));
+  root.querySelector('.sum-overview').addEventListener('click', () => onOverview?.());
 
   const priceEl = root.querySelector('.sum-price-num');
   const weightEl = root.querySelector('.sum-weight');
@@ -109,7 +111,7 @@ export function initSummary(root) {
       row.querySelector('i').style.width = `${v * 10}%`;
       row.querySelector('.stat-val').textContent = v;
     }
-    root.querySelector('.price-table').innerHTML = priceRows(sum, s);
+    root.querySelector('.price-list').innerHTML = priceRows(sum, s);
 
     const full = s.saved.length >= MAX_SAVED;
     const add = root.querySelector('.cmp-add');
@@ -127,15 +129,18 @@ export function initSummary(root) {
 const snapshot = (s) => ({ bikeId: s.bikeId, sizeLabel: s.sizeLabel, build: { ...s.build }, tireWidth: s.tireWidth, colorIndex: s.colorIndex, finishId: s.finishId });
 
 /** 價格明細：車架組＋每項零件（名稱、重量、價格）＋合計 */
-function priceRows(sum, s) {
-  const rows = [[`車架組`, `${sum.bike.model} · ${sum.size.label}（車架＋前叉＋座管）`, sum.frameWeight, sum.bike.basePrice]];
+export function priceRows(sum, s) {
+  const frameRef = sum.bike.priceRef ?? (sum.bike.custom ? '程式推估價格' : '');
+  const rows = [{ cat: '車架組', name: `${sum.bike.model} · ${sum.size.label}（車架＋前叉＋座管）`, w: sum.frameWeight, p: sum.bike.basePrice, ref: frameRef }];
   for (const x of sum.items) {
-    const name = x.part ? x.part.name + (x.category.id === 'tires' ? ` · ${s.tireWidth}c × 2` : '') : '—';
-    rows.push([x.category.name, name, x.weight, x.price]);
+    rows.push({ cat: x.category.name, name: x.part ? x.part.name + (x.category.id === 'tires' ? ` · ${s.tireWidth}c × 2` : '') : '—', w: x.weight, p: x.price, ref: x.part?.priceRef ?? '' });
   }
-  return `<thead><tr><th>項目</th><th>內容</th><th>重量</th><th>價格</th></tr></thead><tbody>` +
-    rows.map(([k, n, w, p]) => `<tr><th>${k}</th><td>${n}</td><td>${w ? w + ' g' : '—'}</td><td>${p ? NT(p) : 'NT$ 0'}</td></tr>`).join('') +
-    `</tbody><tfoot><tr><th colspan="2">合計</th><td>${kg(sum.weight)}</td><td>${NT(sum.price)}</td></tr></tfoot>`;
+  // 窄欄用兩行排版：第一行「項目 … 價格」，第二行「品名 · 重量」，來源收在最下面一行小字
+  return rows.map((r) => `<li>
+      <div class="pl-top"><span class="pl-cat">${r.cat}</span><span class="pl-price mono">${r.p ? NT(r.p) : 'NT$ 0'}</span></div>
+      <div class="pl-name"><span>${r.name}</span><span class="pl-w mono">${r.w ? r.w + ' g' : '—'}</span></div>
+      ${r.ref ? `<div class="price-ref" title="${r.ref}">${r.ref}</div>` : ''}</li>`).join('') +
+    `<li class="pl-total"><span>合計</span><span class="mono">${kg(sum.weight)}</span><span class="mono">${NT(sum.price)}</span></li>`;
 }
 
 /* =====================================================================

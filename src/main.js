@@ -5,6 +5,8 @@ import { initBikePicker, initViewerMeta } from './ui/bikePicker.js';
 import { initSizePicker } from './ui/sizePicker.js';
 import { initPartsPanel } from './ui/partsPanel.js';
 import { initSummary } from './ui/summary.js';
+import { createOverview } from './ui/overview.js';
+import * as THREE from 'three';
 
 restoreCustomBikes();
 const CAT_NAMES = Object.fromEntries(DATA.categories.map((c) => [c.id, c.name]));
@@ -38,7 +40,25 @@ const picker = initBikePicker(document.getElementById('bike-picker'), pickBike);
 initViewerMeta(document.getElementById('viewer-meta'), DATA);
 initSizePicker(document.getElementById('size-picker'));
 const panel = initPartsPanel(document.getElementById('parts-panel'));
-initSummary(document.getElementById('summary'));
+/** 3D 截圖（總覽與分享圖卡用）：暫時改成固定的側面視角與尺寸，畫一張後還原 */
+function capture() {
+  const { renderer, scene, camera, controls } = view;
+  const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio();
+  const saved = { pos: camera.position.clone(), aspect: camera.aspect, fov: camera.fov, focus: view.current?.focus.value };
+  if (view.current) view.current.focus.value = 0;
+  renderer.setPixelRatio(1);
+  renderer.setSize(1600, 1000, false);
+  camera.aspect = 1.6; camera.fov = 26;
+  camera.position.set(0.2, 0.62, 3.05); camera.lookAt(0, 0.47, 0); camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/png');
+  renderer.setPixelRatio(pr); renderer.setSize(size.x, size.y, false);
+  camera.aspect = saved.aspect; camera.fov = saved.fov; camera.position.copy(saved.pos); camera.lookAt(controls.target); camera.updateProjectionMatrix();
+  if (view.current && saved.focus !== undefined) view.current.focus.value = saved.focus;
+  return url;
+}
+const overview = createOverview({ capture });
+initSummary(document.getElementById('summary'), { onOverview: () => overview.open() });
 
 // 開發用：?bike=<id>&finish=<id>&parts=<id,id>&color=<n>&cam=x,y,z[,tx,ty]&still（截圖/除錯）
 const q = new URLSearchParams(location.search);
@@ -49,7 +69,7 @@ if (fromHash) setState(fromHash);
 else pickBike(bikeById(q.get('bike')) ? q.get('bike') : DATA.bikes[0].id);
 if (q.get('finish')) setState({ finishId: q.get('finish') });
 if (q.get('color')) setState({ colorIndex: +q.get('color'), finishId: 'paint' });
-if (q.get('click')) setTimeout(() => q.get('click').split(',').forEach((sel) => document.querySelector(sel)?.click()), 1200);
+if (q.get('click')) setTimeout(() => q.get('click').split(',').forEach((sel) => document.querySelector(sel)?.click()), +(q.get('clickdelay') ?? 1200));
 if (q.get('parts')) { const b = { ...getState().build }; q.get('parts').split(',').forEach((id) => { const pt = partById(id); if (pt) b[pt.category] = id; }); setState({ build: b }); }
 
 // ---- 網址分享：狀態 → hash（replaceState 不產生歷史紀錄）；手動貼上連結 → 套用 ----

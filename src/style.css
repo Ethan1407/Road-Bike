@@ -554,3 +554,61 @@ body[data-model-approx] .size-approx { display: block; }
   .cmp-mini .sum-stats { display: none; }
 }
 .cmp-side.empty .cmp-side-head { bottom: 0; }
+.price-ref { display: block; margin-top: 2px; font-size: 10px; color: var(--muted); line-height: 1.4; }
+/* 車種分頁：先選公路車或三鐵 */
+.kind-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; background: var(--line); gap: 3px; }
+.kind-tab { all: unset; cursor: pointer; text-align: center; padding: 8px 6px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); transition: background .15s, color .15s; }
+.kind-tab:hover { color: var(--text); }
+.kind-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12), inset 0 -2px 0 var(--accent); }
+.kind-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kind-hint { all: unset; cursor: pointer; font-size: 12px; color: var(--accent); padding: 4px 2px; }
+.kind-hint:hover { text-decoration: underline; }
+/* 價格明細（窄欄兩行排版） */
+.price-list { list-style: none; display: flex; flex-direction: column; font-size: 12px; }
+.price-list li { padding: 7px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pl-top, .pl-name { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pl-cat { font-size: 11px; color: var(--muted); }
+.pl-price { font-weight: 600; white-space: nowrap; }
+.pl-name span:first-child { min-width: 0; line-height: 1.4; }
+.pl-w { flex: none; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.price-list .price-ref { margin-top: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.price-list .pl-total { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 0; padding-top: 9px; font-weight: 700; font-size: 13px; }
+.price-list .pl-total span:first-child { margin-right: auto; }
+/* 左欄較窄：重量、尺寸一列，Stack / Reach 獨立一列 */
+.col-left .sum-grid { grid-template-columns: 1fr 1fr; }
+.col-left .sum-grid > div:last-child { grid-column: 1 / -1; }
+/* 標題列本身不攔截滑鼠（讓 3D 可拖曳），但按鈕與選單要能點（all: unset 會把 pointer-events 重設成繼承的 none） */
+.cmp-side-head .cmp-pick, .cmp-side-head select, .cmp-side-head .cmp-title { pointer-events: auto; }
+/* ---------- 總覽按鈕與總覽視窗 ---------- */
+.sum-overview { all: unset; cursor: pointer; text-align: center; font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 8px; background: var(--text); color: var(--bg); }
+.sum-overview:hover { background: var(--accent); }
+.sum-overview:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ov-dialog { border: 0; padding: 0; border-radius: 14px; width: min(980px, calc(100vw - 32px)); max-height: calc(100vh - 48px); background: var(--bg); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.25); margin: auto; }
+.ov-dialog::backdrop { background: rgba(26,26,26,.45); backdrop-filter: blur(2px); }
+.ov-wrap { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 22px; }
+.ov-actions { display: flex; align-items: center; gap: 8px; }
+.ov-top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.ov-shot { background: var(--surface); border-radius: 12px; overflow: hidden; }
+.ov-shot img { display: block; width: 100%; height: auto; }
+.ov-info { display: flex; flex-direction: column; gap: 8px; }
+.ov-model { font-weight: 800; font-stretch: 115%; font-size: 26px; letter-spacing: -0.02em; }
+.ov-price { font-size: 28px; font-weight: 600; margin: 4px 0; }
+.ov-ref { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 12px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ov-ref dt { color: var(--muted); }
+.ov-ref dd { text-align: right; }
+.ov-rec h3, .ov-parts h3, .ov-card h3 { font-weight: 800; font-stretch: 112%; font-size: 16px; margin-bottom: 8px; }
+.ov-rec-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 10px; background: var(--line); gap: 3px; max-width: 420px; }
+.ov-rec-hint { font-size: 12px; margin: 8px 0; }
+.ov-rec-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ov-rec-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.ov-rec-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; }
+.ov-rec-main .mono { font-size: 11px; color: var(--muted); }
+.ov-rec-main em { font-style: normal; font-weight: 600; }
+.ov-rec-main .good, .ov-ref .good { color: #2f7d4f; }
+.ov-rec-main .bad { color: var(--accent); }
+.ov-rec-list li.muted { background: transparent; border-style: dashed; font-size: 13px; }
+.ov-card-body { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.ov-card-img { width: min(320px, 100%); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.15); }
+.ov-card-btns { display: flex; flex-direction: column; gap: 8px; }
+.ov-card[hidden] { display: none; }
+@media (max-width: 760px) { .ov-top { grid-template-columns: 1fr; } .ov-wrap { padding: 16px; } }

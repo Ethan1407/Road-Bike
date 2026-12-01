@@ -124,6 +124,7 @@ dlg.querySelector('.pick-body').append(list.el);
 function openPicker(i) {
   pickFor = i;
   dlg.querySelector('.pick-for').textContent = LETTER[i];
+  list.syncKind();
   list.render();
   dlg.showModal();
   list.el.querySelector('input').focus();

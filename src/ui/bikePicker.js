@@ -21,11 +21,8 @@ export function brandEl(brand) {
 }
 
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const GROUPS = [
-  { id: 'road', name: '公路車', test: (b) => !b.custom && (b.kind ?? 'road') === 'road' },
-  { id: 'tri', name: '三鐵 / 計時', test: (b) => !b.custom && b.kind === 'tri' },
-  { id: 'custom', name: '自訂（程式推估）', test: (b) => b.custom },
-];
+const KINDS = [{ id: 'road', name: '公路車' }, { id: 'tri', name: '三鐵 / 計時' }];
+const kindOf = (b) => b.kind ?? 'road';
 
 /**
  * 車款清單＋搜尋框（設定頁左欄、比較頁選車視窗共用）
@@ -35,11 +32,14 @@ export function createBikeList({ onPick, activeId = () => null }) {
   const el = document.createElement('div');
   el.className = 'bike-browser';
   el.innerHTML = `
+    <div class="kind-tabs" role="tablist" aria-label="車種">${KINDS.map((k) => `<button role="tab" class="kind-tab" data-kind="${k.id}">${k.name}</button>`).join('')}</div>
     <label class="bike-search"><span class="sr-only">搜尋或輸入車架型號</span>
       <input type="search" placeholder="搜尋或輸入型號，例：Giant Propel" autocomplete="off" enterkeyhint="go"></label>
     <div class="bike-groups"></div>`;
   const input = el.querySelector('input');
   const groups = el.querySelector('.bike-groups');
+  // 先選車種（公路車 / 三鐵），預設為目前車款的車種
+  let kind = kindOf(bikeById(activeId()) ?? {});
 
   const card = (b) => `<button class="bike-card ${b.id === activeId() ? 'active' : ''}" data-id="${esc(b.id)}">
       <span class="brand">${esc(b.brand)}</span>
@@ -47,13 +47,18 @@ export function createBikeList({ onPick, activeId = () => null }) {
       <span class="bike-meta"><span>${esc(b.type)}</span><span class="mono">車架組 ${fmtNT(b.basePrice)}</span></span></button>`;
 
   function render() {
+    el.querySelectorAll('.kind-tab').forEach((t) => { const on = t.dataset.kind === kind; t.classList.toggle('active', on); t.setAttribute('aria-selected', String(on)); });
+    input.placeholder = kind === 'tri' ? '搜尋或輸入型號，例：Felt IA' : '搜尋或輸入型號，例：Giant Propel';
     const q = input.value.trim().toLowerCase();
     const hit = (b) => !q || `${b.brand} ${b.model} ${b.type}`.toLowerCase().includes(q);
     const exact = DATA.bikes.some((b) => `${b.brand} ${b.model}`.toLowerCase() === q || b.model.toLowerCase() === q);
-    let html = GROUPS.map((g) => {
-      const list = DATA.bikes.filter((b) => g.test(b) && hit(b));
-      return list.length ? `<div class="bike-group"><div class="bike-group-title">${g.name}<span>${list.length}</span></div><div class="bike-list">${list.map(card).join('')}</div></div>` : '';
-    }).join('');
+    const inKind = DATA.bikes.filter((b) => kindOf(b) === kind && hit(b)).sort((a, b) => b.basePrice - a.basePrice); // 車架組價格由高到低
+    let html = [['原廠車款', inKind.filter((b) => !b.custom)], ['自訂（程式推估）', inKind.filter((b) => b.custom)]]
+      .map(([name, list]) => list.length ? `<div class="bike-group"><div class="bike-group-title">${name}<span>${list.length}</span></div><div class="bike-list">${list.map(card).join('')}</div></div>` : '').join('');
+    // 另一個車種有符合的 → 提示切換
+    const other = KINDS.find((k) => k.id !== kind);
+    const otherHits = q ? DATA.bikes.filter((b) => kindOf(b) === other.id && hit(b)).length : 0;
+    if (otherHits) html += `<button class="kind-hint" data-kind="${other.id}">「${other.name}」有 ${otherHits} 台符合 →</button>`;
     if (q && !exact) {
       const a = archetypeFor(input.value);
       html += `<button class="bike-gen" data-gen>
@@ -63,6 +68,10 @@ export function createBikeList({ onPick, activeId = () => null }) {
     groups.innerHTML = html || '<p class="muted">找不到車款</p>';
     if (SHOW_BRAND_LOGOS) groups.querySelectorAll('.bike-card .brand').forEach((sp) => sp.replaceWith(brandEl(sp.textContent)));
   }
+  el.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-kind]');
+    if (k) { kind = k.dataset.kind; render(); }
+  });
   input.addEventListener('input', render);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') groups.querySelector('[data-gen], .bike-card')?.click(); });
   groups.addEventListener('click', (e) => {
@@ -70,11 +79,13 @@ export function createBikeList({ onPick, activeId = () => null }) {
     if (c) { onPick(c.dataset.id); return; }
     if (e.target.closest('[data-gen]')) {
       const b = addCustomBike(input.value);
-      if (b) { input.value = ''; onPick(b.id); render(); }
+      if (b) { input.value = ''; kind = kindOf(b); onPick(b.id); render(); }
     }
   });
+  /** 外部（例如換車後）同步車種分頁 */
+  const syncKind = () => { const b = bikeById(activeId()); if (b) kind = kindOf(b); };
   render();
-  return { el, render };
+  return { el, render, syncKind };
 }
 
 export function initBikePicker(root, onPick, store = mainStore) {
@@ -90,6 +101,7 @@ export function initBikePicker(root, onPick, store = mainStore) {
 
   const sync = (s, prev) => {
     if (prev && s.bikeId === prev.bikeId) return;
+    list.syncKind();
     list.render();
     const b = bikeById(s.bikeId);
     sec.querySelector('.acc-current').textContent = b ? `${b.brand} ${b.model}` : '';

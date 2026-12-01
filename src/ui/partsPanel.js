@@ -13,6 +13,7 @@ function specLine(part) {
     case 'tires': return `${v.tread === 'slick' ? '光頭' : '細紋'}胎面 · ${v.sidewall === 'tan' ? '黃皮' : '黑色'}胎側 · ${part.sizes.map((s) => s.width).join('/')}c · 價格為前後一對`;
     case 'saddle': return `長 ${v.length}mm · 寬 ${v.width}mm`;
     case 'pedals': return v.style === 'none' ? '整車售價通常不含卡踏' : `${{ shimano: 'SPD-SL 系統（黃色扣片）', look: 'Look Keo 系統（灰色扣片）', speedplay: 'Speedplay 四孔扣片' }[v.style]}${v.pod ? ' · 內建功率計' : ''}`;
+    case 'computer': return v.brand === 'none' ? '整車通常不含車表' : `${v.screen} 吋螢幕 · ${{ side: '側邊按鍵', front: '正面按鍵', bottom: '下方按鍵', frontbottom: '正面＋下方按鍵' }[v.buttons] ?? ''} · 前伸式車表座`;
     default: return '';
   }
 }
@@ -59,7 +60,7 @@ export function initPartsPanel(root, store = mainStore) {
         }).join('') + (widthBlockReason(bike, 30) ? `<span class="width-note">${widthBlockReason(bike, 30)}</span>` : '');
       }
 
-      sec.querySelector('.acc-body').innerHTML = DATA.parts.filter((p) => p.category === cat).map((part) => {
+      sec.querySelector('.acc-body').innerHTML = DATA.parts.filter((p) => p.category === cat).sort((a, b) => b.price - a.price).map((part) => { // 最貴的排最上面
         const selected = part.id === s.build[cat];
         const reason = selected ? null : blockReason(bike, s.build, cat, part.id);
         const dp = part.price - (cur?.price ?? 0);
