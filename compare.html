@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BikeLab — 車款比較</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="page-compare">
+  <header class="nav">
+    <a class="logo" href="./">Bike<span>Lab</span></a>
+    <nav class="nav-links">
+      <a class="nav-page" href="./">單車配置</a>
+      <a class="nav-page active" href="./compare.html" aria-current="page">車款比較</a>
+      <button class="share-btn">分享比較</button>
+    </nav>
+  </header>
+
+  <main class="cmp-layout">
+    <section class="cmp-side" data-side="0" aria-label="比較車款 A">
+      <div class="cmp-viewer viewer"></div>
+      <div class="cmp-side-head">
+        <span class="cmp-letter">A</span>
+        <div class="cmp-title"></div>
+        <button class="cmp-pick">＋ 選擇車款</button>
+      </div>
+      <div class="cmp-mini"></div>
+    </section>
+
+    <aside class="cmp-mid" aria-label="共用零件選擇">
+      <div class="cmp-tabs" role="tablist" aria-label="正在編輯哪一台"></div>
+      <div class="cmp-mid-scroll">
+        <div class="cmp-empty-hint">先在左右兩側各選一台車，就能在這裡替目前選取的那台換零件。</div>
+        <div id="cmp-parts"></div>
+        <section class="cmp-diff"></section>
+      </div>
+    </aside>
+
+    <section class="cmp-side" data-side="1" aria-label="比較車款 B">
+      <div class="cmp-viewer viewer"></div>
+      <div class="cmp-side-head">
+        <span class="cmp-letter">B</span>
+        <div class="cmp-title"></div>
+        <button class="cmp-pick">＋ 選擇車款</button>
+      </div>
+      <div class="cmp-mini"></div>
+    </section>
+  </main>
+
+  <dialog class="pick-dialog">
+    <div class="pick-wrap">
+      <header class="cmp-header"><h2>選擇車款 <span class="pick-for"></span></h2><button class="cmp-close" aria-label="關閉">×</button></header>
+      <div class="pick-body"></div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <p>價格與規格為參考值，實際以各品牌官方公告為準。本站與各品牌無任何合作關係，品牌名稱與商標屬各品牌所有。</p>
+  </footer>
+  <script type="module" src="/src/compare.js"></script>
+</body>
+</html>

@@ -1,71 +1,43 @@
-import { reducedMotion } from './scene/setupScene.js';
-import { DATA, getState, setState, subscribe, bikeById, partById, widthBlockReason, encodeHash, decodeHash } from './state.js';
-import { setupScene } from './scene/setupScene.js';
-import { setMaxAnisotropy } from './scene/textures.js';
-import { buildBike, FOCUS } from './scene/buildBike.js';
+import { DATA, mainStore, getState, setState, subscribe, bikeById, partById, bikePatch, encodeHash, decodeHash } from './state.js';
+import { restoreCustomBikes } from './customBike.js';
+import { createBikeView } from './scene/bikeView.js';
 import { initBikePicker, initViewerMeta } from './ui/bikePicker.js';
 import { initSizePicker } from './ui/sizePicker.js';
-import { initPartsPanel, focusCategory } from './ui/partsPanel.js';
-import * as THREE from 'three';
+import { initPartsPanel } from './ui/partsPanel.js';
 import { initSummary } from './ui/summary.js';
 
-const viewer = document.getElementById('viewer');
-const { scene, renderer, controls, camera, resetView } = setupScene(viewer);
-setMaxAnisotropy(renderer.capabilities.getMaxAnisotropy());
+restoreCustomBikes();
+const CAT_NAMES = Object.fromEntries(DATA.categories.map((c) => [c.id, c.name]));
+const chip = document.querySelector('.focus-chip');
+const drawer = document.getElementById('drawer');
 
-const lookOf = (s) => {
-  const bike = bikeById(s.bikeId);
-  return { finish: DATA.finishes.find((f) => f.id === s.finishId) ?? DATA.finishes[0], color: bike.colors[s.colorIndex] ?? bike.colors[0] };
-};
-/** 給 3D 用的零件：輪胎把目前寬度併進 visual */
-const partFor = (cat, id, s) => {
-  const part = partById(id);
-  return cat === 'tires' && part ? { ...part, visual: { ...part.visual, width: s.tireWidth } } : part;
-};
-const resolveBuild = (s) => Object.fromEntries(Object.entries(s.build).map(([c, id]) => [c, partFor(c, id, s)]));
-
-// ---- 3D：換車款/尺寸 → 整台重建；換塗裝/配色 → 只改材質；換零件 → 只換該插槽 ----
-let current = null, token = 0;
-async function rebuild(s) {
-  const my = ++token;
-  const start = { build: s.build, tireWidth: s.tireWidth }; // build 物件每次整個替換，保留參考即為快照
-  const built = await buildBike(bikeById(s.bikeId), s.sizeLabel, lookOf(s), resolveBuild(s));
-  if (my !== token) { built.dispose(); return; }             // 被更新的請求取代
-  current?.dispose();
-  current = built;
-  const now = getState();                                    // 建置期間若有變更，補套最新狀態
-  built.setLook(lookOf(now));
-  syncParts(now, start, false);
-  scene.add(built.group);
-  if (focused) built.setFocus(focused);
-  document.body.toggleAttribute('data-model-approx', built.fromModel && now.sizeLabel !== bikeById(now.bikeId).defaultSize);
-}
-function syncParts(s, prev, animate = true) {
-  for (const [c, id] of Object.entries(s.build)) {
-    if (id !== prev.build[c] || (c === 'tires' && s.tireWidth !== prev.tireWidth)) current.setPart(c, partFor(c, id, s), animate);
-  }
-}
-
-subscribe((s, prev) => {
-  if (s.bikeId !== prev.bikeId || s.sizeLabel !== prev.sizeLabel) rebuild(s);
-  else if (current) {
-    if (s.finishId !== prev.finishId || s.colorIndex !== prev.colorIndex) current.setLook(lookOf(s));
-    syncParts(s, prev);
-  }
+// ---- 3D：點零件 → 右側打開該分類並凸顯；點車架 → 左側打開車款清單 ----
+const view = createBikeView(document.getElementById('viewer'), mainStore, {
+  onPick(cat) {
+    if (cat === 'frame') { setFocus(null); openLeft(); picker.reveal(); return; }
+    setFocus(cat && CAT_NAMES[cat] && cat !== view.focused ? cat : null);
+  },
 });
+const { renderer, controls, resetView } = view;
+function setFocus(cat) {
+  view.setFocus(cat);
+  chip.hidden = !cat;
+  if (!cat) return;
+  chip.textContent = `聚焦：${CAT_NAMES[cat]}　×`;
+  openRight();
+  drawer.classList.add('open');
+  panel.focusCategory(cat);
+}
+chip.addEventListener('click', () => setFocus(null));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && view.focused) setFocus(null); });
+document.querySelector('.view-reset').addEventListener('click', resetView);
 
 // ---- UI ----
-const pickBike = (id) => {
-  const b = bikeById(id);
-  const s = getState();
-  let tireWidth = b.defaultTireWidth ?? s.tireWidth;
-  while (widthBlockReason(b, tireWidth) && tireWidth > 25) tireWidth -= tireWidth === 30 ? 2 : 3;
-  setState({ bikeId: id, sizeLabel: b.defaultSize, colorIndex: 0, build: { ...b.defaultBuild }, tireWidth });
-};
-initBikePicker(document.getElementById('bike-picker'), DATA.bikes, pickBike);
+const pickBike = (id) => setState(bikePatch(id, getState().tireWidth));
+const picker = initBikePicker(document.getElementById('bike-picker'), pickBike);
 initViewerMeta(document.getElementById('viewer-meta'), DATA);
 initSizePicker(document.getElementById('size-picker'));
-initPartsPanel(document.getElementById('parts-panel'));
+const panel = initPartsPanel(document.getElementById('parts-panel'));
 initSummary(document.getElementById('summary'));
 
 // 開發用：?bike=<id>&finish=<id>&parts=<id,id>&color=<n>&cam=x,y,z[,tx,ty]&still（截圖/除錯）
@@ -91,7 +63,6 @@ document.querySelector('.share-btn')?.addEventListener('click', async (e) => {
 });
 
 // ---- 手機版抽屜：點把手或上下拖曳開合 ----
-const drawer = document.getElementById('drawer');
 const handle = drawer.querySelector('.drawer-handle');
 let y0 = null, dragged = false;
 handle.addEventListener('click', () => { if (!dragged) drawer.classList.toggle('open'); dragged = false; });
@@ -118,64 +89,6 @@ if (import.meta.env.DEV && q.has('perf')) {
   })();
 }
 
-// ---- 點擊 3D 零件 → 右側打開對應欄位，其他部分降低彩度 ----
-const CAT_NAMES = Object.fromEntries(DATA.categories.map((c) => [c.id, c.name]));
-const raycaster = new THREE.Raycaster();
-const ndc = new THREE.Vector2();
-const chip = document.querySelector('.focus-chip');
-let focused = null, focusAnim = 0;
-function tweenFocus(to) {
-  cancelAnimationFrame(focusAnim);
-  const from = FOCUS.value, t0 = performance.now();
-  const step = (now) => {
-    const k = reducedMotion ? 1 : Math.min(1, (now - t0) / 280);
-    FOCUS.value = from + (to - from) * k;
-    if (k < 1) focusAnim = requestAnimationFrame(step);
-  };
-  focusAnim = requestAnimationFrame(step);
-}
-function setFocus(cat) {
-  focused = cat;
-  current?.setFocus(cat);
-  tweenFocus(cat ? 1 : 0);
-  chip.hidden = !cat;
-  if (cat) {
-    chip.textContent = `聚焦：${CAT_NAMES[cat]}　×`;
-    document.body.classList.remove('r-collapsed');
-    drawer.classList.add('open');
-    focusCategory(cat);
-  }
-}
-chip.addEventListener('click', () => setFocus(null));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && focused) setFocus(null); });
-document.querySelector('.view-reset').addEventListener('click', resetView);
-
-const pickAt = (e) => {
-  if (!current) return null;
-  const r = renderer.domElement.getBoundingClientRect();
-  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-  raycaster.setFromCamera(ndc, camera);
-  return current.pick(raycaster);
-};
-let down = null;
-renderer.domElement.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now(), b: e.button }; });
-renderer.domElement.addEventListener('pointerup', (e) => {
-  if (!down || down.b !== 0) return;
-  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5 || performance.now() - down.t > 450;
-  down = null;
-  if (moved) return; // 拖曳旋轉 / 平移，不當作點擊
-  const cat = pickAt(e);
-  setFocus(cat && cat !== 'frame' && CAT_NAMES[cat] && cat !== focused ? cat : null);
-});
-// 滑過可換零件時顯示手指游標（節流，避免每次移動都做射線偵測）
-let hoverT = 0;
-renderer.domElement.addEventListener('pointermove', (e) => {
-  if (e.buttons || performance.now() - hoverT < 120) return;
-  hoverT = performance.now();
-  const cat = pickAt(e);
-  renderer.domElement.style.cursor = cat && cat !== 'frame' ? 'pointer' : '';
-});
-
 // ---- 左右欄整欄收合（記住偏好）----
 const COLLAPSE_KEY = 'bikelab-collapsed';
 let collapsed = {};
@@ -195,11 +108,8 @@ document.querySelectorAll('.col-collapse').forEach((b) => b.addEventListener('cl
   applyCollapse();
 }));
 applyCollapse();
+function openLeft() { if (collapsed.left) { collapsed.left = false; applyCollapse(); } }
+function openRight() { if (collapsed.right) { collapsed.right = false; applyCollapse(); } }
 
 // 開發用：?pickat=x,y → 在畫面座標模擬一次點擊（測試點選零件）
-if (import.meta.env.DEV && q.get('pickat')) setTimeout(() => {
-  const [x, y] = q.get('pickat').split(',').map(Number);
-  const opt = { clientX: x, clientY: y, button: 0, bubbles: true };
-  renderer.domElement.dispatchEvent(new PointerEvent('pointerdown', opt));
-  renderer.domElement.dispatchEvent(new PointerEvent('pointerup', opt));
-}, 1500);
+if (import.meta.env.DEV && q.get('pickat')) setTimeout(() => view.clickAt(...q.get('pickat').split(',').map(Number)), 1500);

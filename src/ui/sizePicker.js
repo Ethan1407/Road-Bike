@@ -1,7 +1,7 @@
-import { getState, setState, subscribe, bikeById, sizeOf, recommendSize } from '../state.js';
+import { mainStore, bikeById, sizeOf, recommendSize } from '../state.js';
 
 /** 尺寸按鈕列＋適合身高＋「幫我推薦尺寸」 */
-export function initSizePicker(root) {
+export function initSizePicker(root, store = mainStore) {
   root.innerHTML = `
     <details class="acc side-acc" open>
     <summary><span class="acc-title">尺寸</span><span class="acc-current size-current"></span></summary>
@@ -25,14 +25,14 @@ export function initSizePicker(root) {
 
   row.addEventListener('click', (e) => {
     const b = e.target.closest('[data-size]');
-    if (b) setState({ sizeLabel: b.dataset.size });
+    if (b) store.set({ sizeLabel: b.dataset.size });
   });
 
   root.querySelector('form').addEventListener('submit', (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
     const h = +f.get('h'), i = +f.get('i') || null;
-    const bike = bikeById(getState().bikeId);
+    const bike = bikeById(store.get().bikeId);
     const r = recommendSize(bike, h, i);
     recommended = r.sizes;
     out.innerHTML = r.between
@@ -40,8 +40,8 @@ export function initSizePicker(root) {
          <ul><li>選小一號（${r.sizes[0]}）→ 姿勢較競技、操控靈活</li><li>選大一號（${r.sizes[1]}）→ 姿勢較舒適、直線穩定</li></ul>`
       : `<p>建議尺寸 <b>${r.sizes[0]}</b></p>`;
     out.innerHTML += '<p class="rec-warn">僅供參考，正式購買前建議進行專業 Fitting</p>';
-    if (!recommended.includes(getState().sizeLabel)) setState({ sizeLabel: recommended[0] });
-    else render(getState());
+    if (!recommended.includes(store.get().sizeLabel)) store.set({ sizeLabel: recommended[0] });
+    else render(store.get());
   });
 
   let lastBike = null;
@@ -54,6 +54,6 @@ export function initSizePicker(root) {
     root.querySelector('.size-current').textContent = s.sizeLabel;
     fit.textContent = `建議身高 ${z.rider.heightMin}–${z.rider.heightMax} cm · 跨下長 ${z.rider.inseamMin}–${z.rider.inseamMax} cm`;
   };
-  subscribe(render);
-  render(getState());
+  store.subscribe(render);
+  render(store.get());
 }

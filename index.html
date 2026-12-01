@@ -12,17 +12,20 @@
 <body>
   <header class="nav">
     <a class="logo" href="#">Bike<span>Lab</span></a>
-    <nav class="nav-links"><span class="nav-tag">Configurator</span><button class="share-btn">分享組合</button></nav>
+    <nav class="nav-links"><a class="nav-page active" href="./" aria-current="page">單車配置</a><a class="nav-page" href="./compare.html">車款比較</a><button class="share-btn">分享組合</button></nav>
   </header>
 
   <main class="layout">
     <aside class="col-left" id="bike-picker" aria-label="車款選擇">
-      <button class="col-collapse" data-side="left" aria-label="收合左欄" aria-expanded="true"><span class="col-rail-label">車款・尺寸</span></button>
+      <button class="col-collapse" data-side="left" aria-label="收合左欄" aria-expanded="true"><span class="col-rail-label">車款・尺寸・總結</span></button>
       <h2 class="col-title">車款</h2>
       <div class="placeholder">車款卡片（階段 6）</div>
       <div id="size-picker">
         <h2 class="col-title">尺寸</h2>
         <div class="placeholder">尺寸選擇＋推薦（階段 6）</div>
+      </div>
+      <div id="summary" class="summary-card">
+        <div class="placeholder">總結卡（階段 6）</div>
       </div>
     </aside>
 
@@ -32,18 +35,15 @@
         <button class="focus-chip" hidden></button>
         <button class="view-reset" title="重設視角">⟲ 重設視角</button>
       </div>
-      <p class="viewer-hint">拖曳旋轉・右鍵或 Shift＋拖曳平移・滾輪縮放・點擊零件可直接更換</p>
+      <p class="viewer-hint">拖曳旋轉・右鍵或 Shift＋拖曳平移・滾輪縮放・點零件可更換、點車架可換車款</p>
     </section>
 
     <aside class="col-right" id="drawer" aria-label="零件與總結">
-      <button class="col-collapse" data-side="right" aria-label="收合右欄" aria-expanded="true"><span class="col-rail-label">零件・總結</span></button>
+      <button class="col-collapse" data-side="right" aria-label="收合右欄" aria-expanded="true"><span class="col-rail-label">零件</span></button>
       <button class="drawer-handle" aria-label="展開 / 收合零件面板"></button>
       <div id="parts-panel">
         <h2 class="col-title">零件</h2>
         <div class="placeholder">零件面板（階段 6）</div>
-      </div>
-      <div id="summary" class="summary-card">
-        <div class="placeholder">總結卡（階段 6）</div>
       </div>
     </aside>
   </main>

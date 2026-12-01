@@ -24,8 +24,10 @@ function tweenNumber(el, from, to, fmt) {
 /** Stack / Reach 示意圖（SVG） */
 const GEO_DIAGRAM = `
 <svg viewBox="0 0 220 120" class="geo-svg" aria-hidden="true">
-  <circle cx="40" cy="92" r="26" class="g-wheel"/><circle cx="182" cy="92" r="26" class="g-wheel"/>
-  <path d="M40 92 L92 96 L80 40 L150 34 L156 62 L92 96 M80 40 L40 92 M150 34 L182 92" class="g-frame"/>
+  <circle cx="40" cy="92" r="26" class="g-wheel"/><circle cx="170" cy="92" r="26" class="g-wheel"/>
+  <path d="M40 92 L92 96 L80 40 L150 34 M80 40 L40 92 M92 96 L155.5 58" class="g-frame"/>
+  <path d="M150 34 L156 60" class="g-frame g-head"/>
+  <path d="M156 60 Q159.5 80 170 92" class="g-frame"/>
   <circle cx="92" cy="96" r="3" class="g-dot"/><circle cx="150" cy="34" r="3" class="g-dot"/>
   <path d="M92 96 V34" class="g-dim"/><path d="M92 34 H150" class="g-dim"/>
   <text x="97" y="70" class="g-label">Stack</text><text x="104" y="29" class="g-label">Reach</text>

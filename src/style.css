@@ -8,8 +8,8 @@
   --font-head: 'Archivo', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --nav-h: 52px;
-  --left-w: 240px;
-  --right-w: 360px;
+  --left-w: 300px;
+  --right-w: 340px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -268,6 +268,7 @@ body[data-model-approx] .size-approx { display: block; }
 .geo-svg { width: 100%; max-width: 240px; align-self: center; }
 .geo-svg .g-wheel { fill: none; stroke: var(--line); stroke-width: 2; }
 .geo-svg .g-frame { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; }
+.geo-svg .g-head { stroke-width: 4.5; stroke-linecap: round; }
 .geo-svg .g-dot { fill: var(--accent); }
 .geo-svg .g-dim { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .geo-svg .g-label { font: 600 10px var(--font-mono); fill: var(--accent); }
@@ -451,8 +452,8 @@ body[data-model-approx] .size-approx { display: block; }
     position: absolute; top: 20px; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
     letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
   }
-  .col-left::before { content: '車款・尺寸'; left: 20px; }
-  .col-right::before { content: '零件・總結'; left: 46px; }
+  .col-left::before { content: '車款・尺寸・總結'; left: 20px; }
+  .col-right::before { content: '零件'; left: 46px; }
   body.l-collapsed .col-left::before, body.r-collapsed .col-right::before { content: none; }
   .col-left .side-acc:first-of-type > summary { padding-right: 2px; }
   .col-right #parts-panel .col-title { display: none; }
@@ -460,3 +461,96 @@ body[data-model-approx] .size-approx { display: block; }
   .col-left .col-collapse, .col-right .col-collapse { position: absolute; }
   .col-left .col-collapse { position: absolute; }
 }
+
+/* ---------- 導覽：頁面切換 ---------- */
+.nav-page { color: var(--muted); text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent; letter-spacing: .06em; }
+.nav-page:hover { color: var(--text); }
+.nav-page.active { color: var(--text); border-bottom-color: var(--accent); }
+.nav-page:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 車款：搜尋、分組、程式產生 ---------- */
+.bike-browser { display: flex; flex-direction: column; gap: 10px; padding-bottom: 14px; }
+.bike-search input { width: 100%; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); }
+.bike-search input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.bike-groups { display: flex; flex-direction: column; gap: 12px; max-height: 46vh; overflow-y: auto; margin-right: -6px; padding-right: 6px; }
+.bike-group-title { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.side-acc .bike-list { padding-bottom: 0; }
+.bike-gen { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1.5px dashed var(--accent); border-radius: 10px; }
+.bike-gen:hover { background: rgba(255,90,31,.06); }
+.bike-gen:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bike-gen-title { font-weight: 700; font-size: 13px; color: var(--accent); }
+.bike-gen-sub { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.custom-note { align-self: flex-start; font-size: 11px; color: var(--accent); background: rgba(255,90,31,.1); padding: 2px 8px; border-radius: 999px; }
+#bike-acc.acc-focus > summary { color: var(--accent); }
+#bike-acc.acc-focus { animation: accFlash 1.2s ease-out; }
+
+/* ---------- 零件：價格來源（只在已選的那列顯示） ---------- */
+.pr-ref { font-size: 10px; color: var(--muted); line-height: 1.4; }
+.part-row:not(.active) .pr-ref { display: none; }
+
+/* ---------- 總結卡移到左欄：跟在尺寸後面，一般排版不遮擋 ---------- */
+.col-left #summary { margin-top: 16px; max-height: none; overflow: visible; box-shadow: none; }
+.col-right { gap: 0; }
+
+/* =====================================================================
+ * 車款比較頁
+ * ===================================================================== */
+.cmp-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px minmax(0, 1fr); }
+.cmp-side { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; transition: background .2s; }
+.cmp-side.active { background: rgba(255,90,31,.035); box-shadow: inset 0 3px 0 var(--accent); }
+.cmp-viewer { flex: 1; min-height: 0; }
+.cmp-side-head { position: absolute; left: 0; right: 0; top: 0; padding: 14px 18px; display: flex; align-items: center; gap: 12px; pointer-events: none; }
+.cmp-side-head > * { pointer-events: auto; }
+.cmp-letter { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--text); color: var(--bg); font-family: var(--font-mono); font-size: 12px; font-weight: 600; flex: none; }
+.cmp-side.active .cmp-side-head .cmp-letter { background: var(--accent); }
+.cmp-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.cmp-model { font-weight: 800; font-stretch: 115%; font-size: clamp(18px, 2vw, 26px); letter-spacing: -0.02em; }
+.cmp-size { font-size: 11px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+.cmp-size select { font: inherit; font-family: var(--font-mono); font-size: 12px; color: var(--text); padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+/* 選車按鈕：空的時候在畫面正中央，選好車後移到車子上方右側 */
+.cmp-pick {
+  all: unset; cursor: pointer; position: absolute; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--text); background: var(--bg);
+  top: 14px; right: 18px; transition: top .45s cubic-bezier(.2,.8,.2,1), right .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1), padding .3s, font-size .3s;
+}
+.cmp-pick:hover { background: var(--text); color: var(--bg); }
+.cmp-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmp-side.empty .cmp-pick { top: 45%; right: 50%; transform: translate(50%, -50%); font-size: 16px; padding: 16px 28px; background: var(--accent); color: #fff; border-color: var(--accent); }
+.cmp-side.empty .cmp-side-head .cmp-letter { position: absolute; top: calc(45% - 70px); left: 50%; transform: translateX(-50%); width: 40px; height: 40px; font-size: 18px; }
+.cmp-mini { flex: none; padding: 10px 18px 14px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
+.cmp-mini:empty { display: none; }
+.cmp-mini-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
+.cmp-mini-row b { font-size: 20px; font-weight: 600; }
+.cmp-mid { border-left: 1px solid var(--line); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+.cmp-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); flex: none; }
+.cmp-tab { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); border-bottom: 2px solid transparent; }
+.cmp-tab .cmp-letter { width: 20px; height: 20px; font-size: 11px; background: var(--muted); }
+.cmp-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.cmp-tab.active .cmp-letter { background: var(--accent); }
+.cmp-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cmp-mid-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 18px 20px; display: flex; flex-direction: column; gap: 18px; }
+.cmp-empty-hint { font-size: 13px; color: var(--muted); line-height: 1.6; padding: 16px 4px; }
+.cmp-empty-hint[hidden], #cmp-parts[hidden] { display: none; }
+.cmp-diff h3 { font-weight: 800; font-stretch: 112%; font-size: 15px; margin-bottom: 6px; }
+.cmp-diff .geo-table { margin-top: 0; font-size: 11px; }
+.cmp-diff .good { color: #2f7d4f; font-weight: 600; }
+.cmp-diff .bad { color: var(--accent); font-weight: 600; }
+.cmp-diff .sum-note { margin-top: 6px; }
+.pick-dialog { border: 0; padding: 0; border-radius: 14px; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); background: var(--bg); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.25); margin: auto; }
+.pick-dialog::backdrop { background: rgba(26,26,26,.45); backdrop-filter: blur(2px); }
+.pick-wrap { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+.pick-dialog .bike-groups { max-height: 60vh; }
+.pick-dialog .bike-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+@media (max-width: 860px) {
+  .page-compare { overflow: auto; }
+  .cmp-layout { grid-template-columns: 1fr 1fr; grid-template-rows: 46vh auto; }
+  .cmp-side[data-side="0"] { grid-column: 1; grid-row: 1; }
+  .cmp-side[data-side="1"] { grid-column: 2; grid-row: 1; }
+  .cmp-mid { grid-column: 1 / -1; grid-row: 2; border: 0; border-top: 1px solid var(--line); }
+  .cmp-side-head { padding: 10px; flex-wrap: wrap; }
+  .cmp-pick { top: auto; bottom: 8px; right: 8px; font-size: 11px; padding: 5px 10px; }
+  .cmp-side.empty .cmp-pick { font-size: 13px; padding: 10px 14px; }
+  .cmp-mini .sum-stats { display: none; }
+}
+.cmp-side.empty .cmp-side-head { bottom: 0; }
