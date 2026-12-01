@@ -1,0 +1,105 @@
+{
+  "id": "tarmac-sl8",
+  "brand": "Specialized",
+  "model": "Tarmac SL8",
+  "year": 2024,
+  "type": "全能競賽",
+  "modelFile": null,
+  "basePrice": 178000,
+  "priceRef": "Specialized 台灣官網 S-Works Tarmac SL8 車架組 NT$178,000",
+  "frameWeight": 1165,
+  "tireClearance": 32,
+  "approx": true,
+  "defaultSize": "56",
+  "sizes": [
+    {
+      "label": "44",
+      "geometry": { "stack": 491, "reach": 366, "headAngle": 70.5, "seatAngle": 75.5, "seatTube": 432, "topTube": 496, "chainstay": 410, "wheelbase": 970, "bbDrop": 74, "forkRake": 47, "headTube": 100 },
+      "rider": { "heightMin": 150, "heightMax": 159, "inseamMin": 68, "inseamMax": 73 }
+    },
+    {
+      "label": "49",
+      "geometry": { "stack": 504, "reach": 375, "headAngle": 71.75, "seatAngle": 75.5, "seatTube": 445, "topTube": 508, "chainstay": 410, "wheelbase": 975, "bbDrop": 74, "forkRake": 47, "headTube": 105 },
+      "rider": { "heightMin": 160, "heightMax": 166, "inseamMin": 74, "inseamMax": 77 }
+    },
+    {
+      "label": "52",
+      "geometry": { "stack": 517, "reach": 380, "headAngle": 72.5, "seatAngle": 74, "seatTube": 466, "topTube": 531, "chainstay": 410, "wheelbase": 978, "bbDrop": 74, "forkRake": 44, "headTube": 115 },
+      "rider": { "heightMin": 167, "heightMax": 171, "inseamMin": 78, "inseamMax": 79 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 534, "reach": 384, "headAngle": 73, "seatAngle": 74, "seatTube": 487, "topTube": 541, "chainstay": 410, "wheelbase": 982, "bbDrop": 72, "forkRake": 44, "headTube": 131 },
+      "rider": { "heightMin": 172, "heightMax": 176, "inseamMin": 80, "inseamMax": 82 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 555, "reach": 395, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 510, "topTube": 563, "chainstay": 410, "wheelbase": 993, "bbDrop": 72, "forkRake": 44, "headTube": 153 },
+      "rider": { "heightMin": 177, "heightMax": 183, "inseamMin": 83, "inseamMax": 86 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 581, "reach": 402, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 533, "topTube": 577, "chainstay": 410, "wheelbase": 1006, "bbDrop": 72, "forkRake": 44, "headTube": 176 },
+      "rider": { "heightMin": 184, "heightMax": 188, "inseamMin": 87, "inseamMax": 89 }
+    },
+    {
+      "label": "61",
+      "geometry": { "stack": 602, "reach": 408, "headAngle": 74, "seatAngle": 73.5, "seatTube": 560, "topTube": 595, "chainstay": 410, "wheelbase": 1016, "bbDrop": 72, "forkRake": 44, "headTube": 200 },
+      "rider": { "heightMin": 189, "heightMax": 196, "inseamMin": 90, "inseamMax": 93 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 46,
+    "topTubeWidth": 30,
+    "seatstayDrop": 0.6,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": false,
+    "noseCone": true,
+    "slimStays": true,
+    "seatTubeScale": 0.88,
+    "depthScale": 0.95
+  },
+  "colors": [
+    {
+      "name": "Gloss Carbon",
+      "primary": "#2B2B2E",
+      "secondary": "#0E0E10",
+      "pattern": "fade",
+      "metallic": 0.25
+    },
+    {
+      "name": "Metallic White / Silver",
+      "primary": "#F1F0EC",
+      "secondary": "#8E949A",
+      "pattern": "fade",
+      "metallic": 0.3,
+      "pearl": true
+    },
+    {
+      "name": "Red Tint",
+      "primary": "#A3161F",
+      "secondary": "#170A0C",
+      "pattern": "fade",
+      "metallic": 0.55
+    }
+  ],
+  "stats": {
+    "aero": 6,
+    "comfort": 4,
+    "climbing": 6
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "c50",
+    "cockpit": "integrated",
+    "tires": "corsa-pro",
+    "saddle": "short",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

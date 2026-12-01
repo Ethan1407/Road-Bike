@@ -1,0 +1,81 @@
+{
+  "id": "shiv-disc",
+  "brand": "Specialized",
+  "model": "Shiv Disc",
+  "year": 2022,
+  "type": "三鐵 / 計時",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 189000,
+  "priceRef": "台灣官網未單賣 Shiv Disc 車架組（整車 NT$378,500）；參考同級 S-Works Shiv TT Disc Module NT$189,000",
+  "frameWeight": 1800,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 495, "reach": 410, "headAngle": 72.5, "seatAngle": 78, "seatTube": 436, "topTube": 515, "chainstay": 405, "wheelbase": 995, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 159, "heightMax": 170, "inseamMin": 74, "inseamMax": 81 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 520, "reach": 425, "headAngle": 73, "seatAngle": 78, "seatTube": 458, "topTube": 536, "chainstay": 405, "wheelbase": 1014, "bbDrop": 70, "forkRake": 50, "headTube": 97 },
+      "rider": { "heightMin": 171, "heightMax": 184, "inseamMin": 82, "inseamMax": 87 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 545, "reach": 440, "headAngle": 73.5, "seatAngle": 78, "seatTube": 480, "topTube": 556, "chainstay": 405, "wheelbase": 1032, "bbDrop": 70, "forkRake": 50, "headTube": 124 },
+      "rider": { "heightMin": 185, "heightMax": 197, "inseamMin": 88, "inseamMax": 94 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 570, "reach": 455, "headAngle": 73.5, "seatAngle": 78, "seatTube": 502, "topTube": 576, "chainstay": 405, "wheelbase": 1054, "bbDrop": 70, "forkRake": 50, "headTube": 151 },
+      "rider": { "heightMin": 198, "heightMax": 210, "inseamMin": 95, "inseamMax": 100 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 60,
+    "topTubeWidth": 40,
+    "seatstayDrop": 0.42,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": true
+  },
+  "colors": [
+    {
+      "name": "Gloss Tarmac Black",
+      "primary": "#1D1D20",
+      "secondary": "#3A3A40",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Hyper Green",
+      "primary": "#9BE33A",
+      "secondary": "#1A2A0A",
+      "pattern": "fade",
+      "metallic": 0.25
+    }
+  ],
+  "stats": {
+    "aero": 9,
+    "comfort": 4,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "disc",
+    "cockpit": "tt-bar",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

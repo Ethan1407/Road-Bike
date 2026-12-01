@@ -1,0 +1,100 @@
+{
+  "id": "tcr-advanced-sl",
+  "brand": "Giant",
+  "model": "TCR Advanced SL",
+  "year": 2025,
+  "type": "輕量爬坡",
+  "modelFile": null,
+  "basePrice": 100000,
+  "priceRef": "捷安特官網只列整車；台灣車架組市價約 NT$90,000–100,000",
+  "frameWeight": 1180,
+  "tireClearance": 32,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 510, "reach": 375, "headAngle": 71, "seatAngle": 74.5, "seatTube": 445, "topTube": 525, "chainstay": 405, "wheelbase": 977, "bbDrop": 70, "forkRake": 50, "headTube": 110 },
+      "rider": { "heightMin": 155, "heightMax": 165, "inseamMin": 71, "inseamMax": 76 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 528, "reach": 383, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 465, "topTube": 540, "chainstay": 405, "wheelbase": 977, "bbDrop": 70, "forkRake": 45, "headTube": 130 },
+      "rider": { "heightMin": 166, "heightMax": 172, "inseamMin": 77, "inseamMax": 80 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 548, "reach": 393, "headAngle": 73, "seatAngle": 73, "seatTube": 485, "topTube": 555, "chainstay": 405, "wheelbase": 986, "bbDrop": 70, "forkRake": 45, "headTube": 150 },
+      "rider": { "heightMin": 173, "heightMax": 180, "inseamMin": 81, "inseamMax": 84 }
+    },
+    {
+      "label": "ML",
+      "geometry": { "stack": 567, "reach": 399, "headAngle": 73, "seatAngle": 73, "seatTube": 505, "topTube": 565, "chainstay": 405, "wheelbase": 996, "bbDrop": 70, "forkRake": 45, "headTube": 170 },
+      "rider": { "heightMin": 181, "heightMax": 186, "inseamMin": 85, "inseamMax": 87 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 586, "reach": 405, "headAngle": 73.5, "seatAngle": 72.5, "seatTube": 525, "topTube": 575, "chainstay": 405, "wheelbase": 1005, "bbDrop": 65, "forkRake": 45, "headTube": 190 },
+      "rider": { "heightMin": 187, "heightMax": 192, "inseamMin": 88, "inseamMax": 90 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 606, "reach": 416, "headAngle": 73.5, "seatAngle": 72.5, "seatTube": 545, "topTube": 590, "chainstay": 405, "wheelbase": 1016, "bbDrop": 65, "forkRake": 45, "headTube": 205 },
+      "rider": { "heightMin": 193, "heightMax": 200, "inseamMin": 91, "inseamMax": 95 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 54,
+    "topTubeWidth": 32,
+    "seatstayDrop": 0.82,
+    "droppedSeatstay": false,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": false,
+    "compactRear": true,
+    "isp": true,
+    "dSpacer": true,
+    "depthScale": 0.72
+  },
+  "colors": [
+    {
+      "name": "Carbon",
+      "primary": "#1E1F22",
+      "secondary": "#3B3E44",
+      "pattern": "solid",
+      "metallic": 0.2
+    },
+    {
+      "name": "Cold Night",
+      "primary": "#1A2945",
+      "secondary": "#6283B5",
+      "pattern": "fade",
+      "metallic": 0.5
+    },
+    {
+      "name": "Pearl White",
+      "primary": "#F3F2ED",
+      "secondary": "#A9BCD6",
+      "pattern": "fade",
+      "metallic": 0.1,
+      "pearl": true
+    }
+  ],
+  "stats": {
+    "aero": 4,
+    "comfort": 4,
+    "climbing": 6
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c35",
+    "cockpit": "split",
+    "tires": "gp5000",
+    "saddle": "standard",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

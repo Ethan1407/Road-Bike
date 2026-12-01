@@ -1,0 +1,72 @@
+{
+  "_note": "自訂車款產生器：依輸入的型號關鍵字選一個原型，再依名稱做小幅、可重現的變化。所有數值皆為推估。",
+  "brands": ["Specialized", "Trek", "Giant", "Liv", "Cannondale", "Cervélo", "Cervelo", "Canyon", "Pinarello", "BMC", "Scott", "Colnago", "Bianchi", "Factor", "Ridley", "Orbea", "Merida", "Look", "Time", "Wilier", "Felt", "Argon 18", "Cube", "Lapierre", "Storck", "3T", "Basso", "De Rosa", "Van Rysel", "Chapter2", "Ventum", "Quintana Roo", "Dimond", "Lightweight", "Rose", "Fuji", "Polygon", "Java", "XDS", "Pardus"],
+  "archetypes": [
+    {
+      "id": "tri",
+      "label": "三鐵 / 計時",
+      "keywords": ["tt", "tri", "triathlon", "time trial", "三鐵", "計時", "speed concept", "speedmax", "shiv", "p5", "p3", "pr5", "trinity", "plasma", "speedmachine", "timemachine", "ordu", "e-119", "ia", "aerus", "x-pro", "v-pro", "pr0", "chrono", "tm01", "andean", "ventum one"],
+      "kind": "tri",
+      "basePrice": 190000, "frameWeight": 1750, "tireClearance": 30,
+      "geo": { "labels": ["S", "M", "L", "XL"], "stack": [495, 518, 541, 565], "reach": [405, 420, 435, 450], "ha": [72.5, 73, 73, 73.5], "sa": 78 },
+      "defaultSize": "M",
+      "shape": { "tubeProfile": "aero", "downTubeWidth": 62, "topTubeWidth": 39, "seatstayDrop": 0.4, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": true, "asymmetric": false, "tri": true, "storage": true },
+      "stats": { "aero": 10, "comfort": 3, "climbing": 3 },
+      "defaultBuild": { "groupset": "ultegra", "wheels": "disc", "cockpit": "tt-bar", "tires": "gp5000", "saddle": "tri-saddle", "pedals": "pd-r8000", "computer": "no-computer" }
+    },
+    {
+      "id": "aero",
+      "label": "空力競賽",
+      "keywords": ["aero", "空力", "propel", "venge", "madone", "systemsix", "foil", "s5", "s3", "aeroad", "noah", "ostro", "oltre", "dogma", "reacto", "orca aero", "air", "aerolight", "nitrogen", "zero.7", "sb01", "aeronaut", "v-strada", "filante", "diamant"],
+      "basePrice": 180000, "frameWeight": 1200, "tireClearance": 32,
+      "geo": { "labels": ["XS", "S", "M", "L", "XL"], "stack": [510, 530, 552, 573, 595], "reach": [376, 384, 392, 399, 405], "ha": [71.5, 72.5, 73, 73.25, 73.5], "sa": [74, 73.5, 73.5, 73, 73] },
+      "defaultSize": "M",
+      "shape": { "tubeProfile": "aero", "downTubeWidth": 58, "topTubeWidth": 36, "seatstayDrop": 0.6, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": true, "asymmetric": false },
+      "stats": { "aero": 9, "comfort": 4, "climbing": 5 },
+      "defaultBuild": { "groupset": "ultegra", "wheels": "c65", "cockpit": "integrated", "tires": "gp5000", "saddle": "short", "pedals": "pd-r8000", "computer": "no-computer" }
+    },
+    {
+      "id": "endurance",
+      "label": "長途耐力",
+      "keywords": ["endurance", "耐力", "長途", "舒適", "domane", "roubaix", "defy", "synapse", "endurace", "infinito", "caad", "avant", "addict", "scultura endurance", "fenix", "c68 allroad", "granfondo", "gran fondo", "gravel", "grizl", "checkpoint", "diverge", "revolt", "allroad", "comfort"],
+      "basePrice": 120000, "frameWeight": 1150, "tireClearance": 35,
+      "geo": { "labels": ["XS", "S", "M", "L", "XL"], "stack": [545, 565, 588, 610, 632], "reach": [365, 372, 380, 386, 392], "ha": [71, 71.5, 72, 72.5, 72.5], "sa": [74, 73.5, 73.5, 73, 73] },
+      "defaultSize": "M",
+      "shape": { "tubeProfile": "round", "downTubeWidth": 54, "topTubeWidth": 34, "seatstayDrop": 0.68, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": false, "asymmetric": false },
+      "stats": { "aero": 4, "comfort": 8, "climbing": 6 },
+      "defaultBuild": { "groupset": "105di2", "wheels": "c35", "cockpit": "split", "tires": "pro-one", "saddle": "standard", "pedals": "pd-r8000", "computer": "no-computer" }
+    },
+    {
+      "id": "climbing",
+      "label": "輕量爬坡",
+      "keywords": ["light", "lightweight", "輕量", "爬坡", "climb", "emonda", "émonda", "aethos", "supersix", "tcr", "ultimate", "teammachine", "v4", "v3", "r5", "scultura", "helium", "addict rc", "zero slr", "orca", "f10", "750", "evo", "slr", "sl8", "sl7"],
+      "basePrice": 170000, "frameWeight": 950, "tireClearance": 30,
+      "geo": { "labels": ["XS", "S", "M", "L", "XL"], "stack": [505, 525, 547, 566, 588], "reach": [372, 380, 387, 394, 400], "ha": [71, 72, 72.75, 73, 73.25], "sa": [74.5, 74, 73.5, 73.5, 73] },
+      "defaultSize": "M",
+      "shape": { "tubeProfile": "round", "downTubeWidth": 50, "topTubeWidth": 32, "seatstayDrop": 0.68, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": false, "asymmetric": false },
+      "stats": { "aero": 5, "comfort": 5, "climbing": 9 },
+      "defaultBuild": { "groupset": "duraace", "wheels": "c35", "cockpit": "integrated", "tires": "corsa-pro", "saddle": "short", "pedals": "pd-r9100", "computer": "no-computer" }
+    },
+    {
+      "id": "allround",
+      "label": "全能競賽",
+      "keywords": [],
+      "basePrice": 150000, "frameWeight": 1050, "tireClearance": 32,
+      "geo": { "labels": ["XS", "S", "M", "L", "XL"], "stack": [505, 528, 550, 572, 594], "reach": [374, 382, 390, 397, 403], "ha": [71.25, 72.25, 73, 73.25, 73.5], "sa": [74.5, 74, 73.5, 73.25, 73] },
+      "defaultSize": "M",
+      "shape": { "tubeProfile": "flat", "downTubeWidth": 54, "topTubeWidth": 34, "seatstayDrop": 0.66, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": false, "asymmetric": false },
+      "stats": { "aero": 7, "comfort": 5, "climbing": 7 },
+      "defaultBuild": { "groupset": "ultegra", "wheels": "c50", "cockpit": "split", "tires": "gp5000", "saddle": "short", "pedals": "pd-r8000", "computer": "no-computer" }
+    }
+  ],
+  "palettes": [
+    { "name": "Gloss Carbon", "primary": "#26262A", "secondary": "#0E0E10", "pattern": "fade", "metallic": 0.25 },
+    { "name": "Racing Red", "primary": "#B3141C", "secondary": "#1A0A0C", "pattern": "fade", "metallic": 0.5 },
+    { "name": "Pearl White", "primary": "#F1F0EC", "secondary": "#A3A8AE", "pattern": "fade", "metallic": 0.3, "pearl": true },
+    { "name": "Deep Blue", "primary": "#1B3E7A", "secondary": "#081226", "pattern": "fade", "metallic": 0.6 },
+    { "name": "Sage", "primary": "#A9B8A2", "secondary": "#4E5A4A", "pattern": "solid", "metallic": 0.1 },
+    { "name": "Signal Orange", "primary": "#F06A1E", "secondary": "#2A1206", "pattern": "fade", "metallic": 0.35 },
+    { "name": "Matte Black", "primary": "#202022", "secondary": "#121214", "pattern": "solid", "metallic": 0 },
+    { "name": "Champagne", "primary": "#C8B48A", "secondary": "#3B3322", "pattern": "fade", "metallic": 0.8 }
+  ]
+}

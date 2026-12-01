@@ -1,0 +1,81 @@
+{
+  "id": "speedmachine",
+  "brand": "BMC",
+  "model": "Speedmachine 01",
+  "year": 2023,
+  "type": "三鐵 / 計時",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 208000,
+  "priceRef": "台灣無公開價；BMC 2026 車架組原廠定價 US$6,499，以 1 USD≈32 NTD 換算",
+  "frameWeight": 1680,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 492, "reach": 403, "headAngle": 72.5, "seatAngle": 79, "seatTube": 433, "topTube": 499, "chainstay": 405, "wheelbase": 987, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 156, "heightMax": 167, "inseamMin": 73, "inseamMax": 79 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 512, "reach": 418, "headAngle": 73, "seatAngle": 79, "seatTube": 451, "topTube": 518, "chainstay": 405, "wheelbase": 1004, "bbDrop": 70, "forkRake": 50, "headTube": 89 },
+      "rider": { "heightMin": 168, "heightMax": 179, "inseamMin": 80, "inseamMax": 85 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 532, "reach": 433, "headAngle": 73, "seatAngle": 79, "seatTube": 468, "topTube": 536, "chainstay": 405, "wheelbase": 1025, "bbDrop": 70, "forkRake": 50, "headTube": 111 },
+      "rider": { "heightMin": 180, "heightMax": 190, "inseamMin": 86, "inseamMax": 90 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 555, "reach": 448, "headAngle": 73.5, "seatAngle": 79, "seatTube": 488, "topTube": 556, "chainstay": 405, "wheelbase": 1043, "bbDrop": 70, "forkRake": 50, "headTube": 136 },
+      "rider": { "heightMin": 191, "heightMax": 202, "inseamMin": 91, "inseamMax": 96 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.35,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": true
+  },
+  "colors": [
+    {
+      "name": "Carbon / Neon Red",
+      "primary": "#232326",
+      "secondary": "#E3242B",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Prisma Gold",
+      "primary": "#C9A54A",
+      "secondary": "#3A2C0E",
+      "pattern": "fade",
+      "metallic": 0.8
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 3,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "disc",
+    "cockpit": "tt-sbend",
+    "tires": "pzero",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

@@ -1,0 +1,85 @@
+{
+  "id": "cervelo-p5",
+  "brand": "Cervélo",
+  "model": "P5",
+  "year": 2023,
+  "type": "三鐵 / 計時",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 212000,
+  "priceRef": "台灣代理 KLIGHT P5 車架組 MY26 建議售價 NT$212,000",
+  "frameWeight": 1650,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "54",
+  "sizes": [
+    {
+      "label": "48",
+      "geometry": { "stack": 483, "reach": 395, "headAngle": 72, "seatAngle": 78, "seatTube": 425, "topTube": 498, "chainstay": 405, "wheelbase": 981, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 151, "heightMax": 162, "inseamMin": 70, "inseamMax": 77 }
+    },
+    {
+      "label": "51",
+      "geometry": { "stack": 503, "reach": 408, "headAngle": 72.5, "seatAngle": 78, "seatTube": 443, "topTube": 515, "chainstay": 405, "wheelbase": 996, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 163, "heightMax": 172, "inseamMin": 78, "inseamMax": 82 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 523, "reach": 423, "headAngle": 73, "seatAngle": 78, "seatTube": 460, "topTube": 534, "chainstay": 405, "wheelbase": 1013, "bbDrop": 70, "forkRake": 50, "headTube": 102 },
+      "rider": { "heightMin": 173, "heightMax": 184, "inseamMin": 83, "inseamMax": 87 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 545, "reach": 438, "headAngle": 73, "seatAngle": 78, "seatTube": 480, "topTube": 554, "chainstay": 405, "wheelbase": 1034, "bbDrop": 70, "forkRake": 50, "headTube": 126 },
+      "rider": { "heightMin": 185, "heightMax": 196, "inseamMin": 88, "inseamMax": 93 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 567, "reach": 453, "headAngle": 73.5, "seatAngle": 78, "seatTube": 499, "topTube": 574, "chainstay": 405, "wheelbase": 1051, "bbDrop": 70, "forkRake": 50, "headTube": 150 },
+      "rider": { "heightMin": 197, "heightMax": 208, "inseamMin": 94, "inseamMax": 99 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 64,
+    "topTubeWidth": 40,
+    "seatstayDrop": 0.36,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true
+  },
+  "colors": [
+    {
+      "name": "Five Black",
+      "primary": "#17171A",
+      "secondary": "#2B2B30",
+      "pattern": "solid",
+      "metallic": 0.2
+    },
+    {
+      "name": "Embers",
+      "primary": "#C8401F",
+      "secondary": "#2A0C06",
+      "pattern": "fade",
+      "metallic": 0.55
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 3,
+    "climbing": 3
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "disc",
+    "cockpit": "tt-mantis",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

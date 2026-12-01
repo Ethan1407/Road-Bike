@@ -1,0 +1,82 @@
+{
+  "id": "cervelo-p3x",
+  "brand": "Cervélo",
+  "model": "P3X",
+  "year": 2023,
+  "type": "三鐵（無座管 Beam）",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 200000,
+  "priceRef": "台灣無車架組定價；原廠整車 US$8,000 起，扣除零件估算（舊款成車 KLIGHT 建議售價 NT$277,000）",
+  "frameWeight": 2100,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 495, "reach": 400, "headAngle": 72.5, "seatAngle": 79, "seatTube": 436, "topTube": 496, "chainstay": 405, "wheelbase": 985, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 156, "heightMax": 167, "inseamMin": 73, "inseamMax": 79 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 520, "reach": 415, "headAngle": 73, "seatAngle": 79, "seatTube": 458, "topTube": 516, "chainstay": 405, "wheelbase": 1004, "bbDrop": 70, "forkRake": 50, "headTube": 97 },
+      "rider": { "heightMin": 168, "heightMax": 180, "inseamMin": 80, "inseamMax": 86 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 545, "reach": 430, "headAngle": 73, "seatAngle": 79, "seatTube": 480, "topTube": 536, "chainstay": 405, "wheelbase": 1026, "bbDrop": 70, "forkRake": 50, "headTube": 124 },
+      "rider": { "heightMin": 181, "heightMax": 193, "inseamMin": 87, "inseamMax": 92 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 570, "reach": 445, "headAngle": 73.5, "seatAngle": 79, "seatTube": 502, "topTube": 556, "chainstay": 405, "wheelbase": 1044, "bbDrop": 70, "forkRake": 50, "headTube": 151 },
+      "rider": { "heightMin": 194, "heightMax": 206, "inseamMin": 93, "inseamMax": 98 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 66,
+    "topTubeWidth": 52,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "beam": true,
+    "storage": true
+  },
+  "colors": [
+    {
+      "name": "Five Black",
+      "primary": "#18181b",
+      "secondary": "#2c2c31",
+      "pattern": "solid",
+      "metallic": 0.2
+    },
+    {
+      "name": "Sunset Orange",
+      "primary": "#E0601E",
+      "secondary": "#2a1006",
+      "pattern": "fade",
+      "metallic": 0.45
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 5,
+    "climbing": 2
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "disc",
+    "cockpit": "tt-bar-hyd",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r8000",
+    "computer": "edge-1050"
+  },
+  "defaultTireWidth": 28
+}

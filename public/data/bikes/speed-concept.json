@@ -1,0 +1,81 @@
+{
+  "id": "speed-concept",
+  "brand": "Trek",
+  "model": "Speed Concept SLR",
+  "year": 2023,
+  "type": "三鐵 / 計時",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 176000,
+  "priceRef": "台灣無公開車架組價；美國經銷 US$5,499.99，以 1 USD≈32 NTD 換算",
+  "frameWeight": 1750,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 494, "reach": 405, "headAngle": 72.5, "seatAngle": 78, "seatTube": 435, "topTube": 510, "chainstay": 405, "wheelbase": 990, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 158, "heightMax": 169, "inseamMin": 73, "inseamMax": 80 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 519, "reach": 420, "headAngle": 73, "seatAngle": 78, "seatTube": 457, "topTube": 530, "chainstay": 405, "wheelbase": 1008, "bbDrop": 70, "forkRake": 50, "headTube": 96 },
+      "rider": { "heightMin": 170, "heightMax": 182, "inseamMin": 81, "inseamMax": 86 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 543, "reach": 435, "headAngle": 73, "seatAngle": 78, "seatTube": 478, "topTube": 550, "chainstay": 405, "wheelbase": 1031, "bbDrop": 70, "forkRake": 50, "headTube": 122 },
+      "rider": { "heightMin": 183, "heightMax": 194, "inseamMin": 87, "inseamMax": 92 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 568, "reach": 450, "headAngle": 73.5, "seatAngle": 78, "seatTube": 500, "topTube": 571, "chainstay": 405, "wheelbase": 1049, "bbDrop": 70, "forkRake": 50, "headTube": 149 },
+      "rider": { "heightMin": 195, "heightMax": 207, "inseamMin": 93, "inseamMax": 98 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 64,
+    "topTubeWidth": 40,
+    "seatstayDrop": 0.42,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": true
+  },
+  "colors": [
+    {
+      "name": "Matte Deep Smoke",
+      "primary": "#2B2C30",
+      "secondary": "#121316",
+      "pattern": "solid",
+      "metallic": 0
+    },
+    {
+      "name": "Radioactive Coral",
+      "primary": "#FF5E4D",
+      "secondary": "#3A0F0B",
+      "pattern": "fade",
+      "metallic": 0.35
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 4,
+    "climbing": 3
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "disc",
+    "cockpit": "tt-ski",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

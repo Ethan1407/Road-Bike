@@ -1,7 +1,9 @@
 // 自訂車款：使用者輸入型號 → 依關鍵字選原型（templates.json）→ 依名稱做可重現的小幅變化 → 程式生成 3D 車架
 // 無法取得真實外型或幾何，產生的是「同類型車的推估」，UI 會清楚標示。
-import T from './data/templates.json';
-import { addBikeResolver, bikeById, registerBike } from './state.js';
+import { DATA, addBikeResolver, bikeById, registerBike } from './logic/data.js';
+
+// 推估模板（public/data/templates.json）由 dataLoader 載入；尚未載入時不產生自訂車款
+const T = () => DATA.templates;
 
 const PREFIX = 'custom-';
 const tan = (d) => Math.tan(d * Math.PI / 180), sin = (d) => Math.sin(d * Math.PI / 180);
@@ -38,23 +40,24 @@ function deriveSizes(geo, tri, rand) {
 export function archetypeFor(name) {
   const n = ` ${name.toLowerCase()} `;
   let best = null, len = 0;
-  for (const a of T.archetypes) for (const k of a.keywords) {
+  if (!T()) return null;
+  for (const a of T().archetypes) for (const k of a.keywords) {
     const re = new RegExp(`(^|[^\\p{L}\\p{N}])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}\\p{N}]|$)`, 'u');
     if (k.length > len && re.test(n)) { best = a; len = k.length; }
   }
-  return best ?? T.archetypes.find((a) => a.id === 'allround');
+  return best ?? T().archetypes.find((a) => a.id === 'allround');
 }
 
 export function generateBike(rawName) {
   const name = rawName.trim().replace(/\s+/g, ' ');
   const slug = slugOf(name);
-  if (!slug) return null;
+  if (!slug || !T()) return null;
   const rand = rng(slug);
   const a = archetypeFor(name);
-  const brand = T.brands.find((b) => name.toLowerCase().startsWith(b.toLowerCase() + ' ') || name.toLowerCase() === b.toLowerCase());
+  const brand = T().brands.find((b) => name.toLowerCase().startsWith(b.toLowerCase() + ' ') || name.toLowerCase() === b.toLowerCase());
   const model = brand ? name.slice(brand.length).trim() || name : name;
   const jitter = (v, amt) => Math.round(v * (1 + (rand() - 0.5) * amt));
-  const colors = [...T.palettes].sort(() => rand() - 0.5).slice(0, 3);
+  const colors = [...T().palettes].sort(() => rand() - 0.5).slice(0, 3);
   return {
     id: PREFIX + slug,
     custom: true,

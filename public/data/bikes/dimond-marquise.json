@@ -1,0 +1,88 @@
+{
+  "id": "dimond-marquise",
+  "brand": "Dimond",
+  "model": "Marquise",
+  "year": 2024,
+  "type": "三鐵（無座管 Beam）",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 230000,
+  "priceRef": "台灣無代理；原廠 Marquise 標價 US$7,199（含客製選項，以 1 USD≈32 NTD 換算）",
+  "frameWeight": 2000,
+  "tireClearance": 28,
+  "approx": true,
+  "defaultSize": "3",
+  "sizes": [
+    {
+      "label": "1",
+      "geometry": { "stack": 485, "reach": 395, "headAngle": 72, "seatAngle": 78, "seatTube": 427, "topTube": 498, "chainstay": 405, "wheelbase": 981, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 151, "heightMax": 162, "inseamMin": 70, "inseamMax": 77 }
+    },
+    {
+      "label": "2",
+      "geometry": { "stack": 505, "reach": 410, "headAngle": 72.5, "seatAngle": 78, "seatTube": 444, "topTube": 517, "chainstay": 405, "wheelbase": 998, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 163, "heightMax": 174, "inseamMin": 78, "inseamMax": 83 }
+    },
+    {
+      "label": "3",
+      "geometry": { "stack": 525, "reach": 425, "headAngle": 73, "seatAngle": 78, "seatTube": 462, "topTube": 537, "chainstay": 405, "wheelbase": 1015, "bbDrop": 70, "forkRake": 50, "headTube": 104 },
+      "rider": { "heightMin": 175, "heightMax": 185, "inseamMin": 84, "inseamMax": 88 }
+    },
+    {
+      "label": "4",
+      "geometry": { "stack": 545, "reach": 440, "headAngle": 73, "seatAngle": 78, "seatTube": 480, "topTube": 556, "chainstay": 405, "wheelbase": 1036, "bbDrop": 70, "forkRake": 50, "headTube": 126 },
+      "rider": { "heightMin": 186, "heightMax": 197, "inseamMin": 89, "inseamMax": 94 }
+    },
+    {
+      "label": "5",
+      "geometry": { "stack": 568, "reach": 455, "headAngle": 73.5, "seatAngle": 78, "seatTube": 500, "topTube": 576, "chainstay": 405, "wheelbase": 1054, "bbDrop": 70, "forkRake": 50, "headTube": 151 },
+      "rider": { "heightMin": 198, "heightMax": 209, "inseamMin": 95, "inseamMax": 99 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 64,
+    "topTubeWidth": 58,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "beam": true,
+    "storage": false
+  },
+  "colors": [
+    {
+      "name": "Raw Carbon / Silver",
+      "primary": "#2d2e31",
+      "secondary": "#9aa0a6",
+      "pattern": "fade",
+      "metallic": 0.5
+    },
+    {
+      "name": "Electric Blue",
+      "primary": "#1f5fd6",
+      "secondary": "#0a1a3d",
+      "pattern": "fade",
+      "metallic": 0.6,
+      "pearl": true
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 5,
+    "climbing": 2
+  },
+  "defaultBuild": {
+    "groupset": "red-axs",
+    "wheels": "disc",
+    "cockpit": "tt-bar-hyd",
+    "tires": "corsa-pro",
+    "saddle": "tri-saddle",
+    "pedals": "rally-pm",
+    "computer": "karoo-3"
+  },
+  "defaultTireWidth": 28
+}

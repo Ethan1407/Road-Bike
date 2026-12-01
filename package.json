@@ -4,9 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node tools/validate-data.mjs",
     "dev": "vite",
+    "prebuild": "node tools/validate-data.mjs",
     "build": "vite build",
     "preview": "vite preview",
+    "validate-data": "node tools/validate-data.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "raw-matte",
+    "name": "裸碳霧面",
+    "usesColor": false,
+    "roughness": 0.55,
+    "clearcoat": 0.3,
+    "clearcoatRoughness": 0.45
+  },
+  {
+    "id": "raw-gloss",
+    "name": "裸碳亮面",
+    "usesColor": false,
+    "roughness": 0.35,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.05
+  },
+  {
+    "id": "paint",
+    "name": "烤漆",
+    "usesColor": true,
+    "roughness": 0.4,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.05
+  }
+]

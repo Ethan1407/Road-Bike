@@ -1,5 +1,8 @@
 import { DATA, getState, setState, subscribe, computeSummary, bikeById, sizeOf } from '../state.js';
 import { reducedMotion } from '../scene/setupScene.js';
+import { loadBike } from '../dataLoader.js';
+import { showToastError } from './loadError.js';
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 import { brandEl } from './bikePicker.js';
 
 const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡', efficiency: '效率' };
@@ -175,7 +178,7 @@ function createCompareDialog() {
     if (!sel) return;
     const [bikeId, sizeLabel] = sel.value.split('|');
     geoSel[+sel.dataset.geo] = { bikeId, sizeLabel };
-    renderGeo();
+    loadBike(bikeId).then(renderGeo, (e) => showToastError(`無法載入車款：${e.message}`)); // 其他車款的幾何要先載入
   });
 
   /** 有 2 組 → A vs B；只有 1 組 → 已存 vs 目前 */
@@ -215,7 +218,7 @@ function createCompareDialog() {
         geoSel[1] = { bikeId: bk.id, sizeLabel: (bk.sizes[i + 1] ?? bk.sizes[i - 1]).label }; // 同一組 → B 預設相鄰尺寸
       }
     }
-    const opts = DATA.bikes.flatMap((bk) => bk.sizes.map((z) => `<option value="${bk.id}|${z.label}">${bk.model} · ${z.label}</option>`)).join('');
+    const opts = DATA.index.flatMap((bk) => bk.sizes.map((z) => `<option value="${esc(bk.id)}|${esc(z)}">${esc(bk.model)} · ${esc(z)}</option>`)).join('');
     dlg.querySelectorAll('[data-geo]').forEach((sel, i) => { sel.innerHTML = opts; sel.value = `${geoSel[i].bikeId}|${geoSel[i].sizeLabel}`; });
     renderGeo();
   }

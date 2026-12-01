@@ -1,0 +1,94 @@
+{
+  "id": "teammachine-slr",
+  "brand": "BMC",
+  "model": "Teammachine SLR 01",
+  "year": 2024,
+  "type": "輕量爬坡",
+  "modelFile": null,
+  "basePrice": 176000,
+  "priceRef": "台灣車行 Teammachine SLR 01 車架組 NT$163,000–176,000",
+  "frameWeight": 980,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "56",
+  "sizes": [
+    {
+      "label": "47",
+      "geometry": { "stack": 503, "reach": 370, "headAngle": 71, "seatAngle": 74.5, "seatTube": 463, "topTube": 509, "chainstay": 410, "wheelbase": 970, "bbDrop": 72, "forkRake": 45, "headTube": 103 },
+      "rider": { "heightMin": 147, "heightMax": 158, "inseamMin": 68, "inseamMax": 75 }
+    },
+    {
+      "label": "51",
+      "geometry": { "stack": 523, "reach": 380, "headAngle": 72, "seatAngle": 74, "seatTube": 481, "topTube": 530, "chainstay": 410, "wheelbase": 977, "bbDrop": 72, "forkRake": 45, "headTube": 125 },
+      "rider": { "heightMin": 159, "heightMax": 168, "inseamMin": 76, "inseamMax": 80 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 541, "reach": 386, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 498, "topTube": 546, "chainstay": 410, "wheelbase": 985, "bbDrop": 72, "forkRake": 45, "headTube": 145 },
+      "rider": { "heightMin": 169, "heightMax": 176, "inseamMin": 81, "inseamMax": 84 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 559, "reach": 393, "headAngle": 73, "seatAngle": 73.5, "seatTube": 514, "topTube": 559, "chainstay": 410, "wheelbase": 993, "bbDrop": 72, "forkRake": 45, "headTube": 165 },
+      "rider": { "heightMin": 177, "heightMax": 184, "inseamMin": 85, "inseamMax": 87 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 580, "reach": 399, "headAngle": 73.25, "seatAngle": 73, "seatTube": 534, "topTube": 576, "chainstay": 410, "wheelbase": 1003, "bbDrop": 72, "forkRake": 45, "headTube": 188 },
+      "rider": { "heightMin": 185, "heightMax": 193, "inseamMin": 88, "inseamMax": 92 }
+    },
+    {
+      "label": "61",
+      "geometry": { "stack": 601, "reach": 405, "headAngle": 73.5, "seatAngle": 73, "seatTube": 553, "topTube": 589, "chainstay": 410, "wheelbase": 1012, "bbDrop": 72, "forkRake": 45, "headTube": 211 },
+      "rider": { "heightMin": 194, "heightMax": 202, "inseamMin": 93, "inseamMax": 96 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 50,
+    "topTubeWidth": 32,
+    "seatstayDrop": 0.66,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "depthScale": 0.82,
+    "widthScale": 0.92,
+    "compactRear": true,
+    "slimStays": true,
+    "dSpacer": true
+  },
+  "colors": [
+    {
+      "name": "Carbon / Red",
+      "primary": "#232326",
+      "secondary": "#C8102E",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Iridescent Silver",
+      "primary": "#D9DCE0",
+      "secondary": "#6B7079",
+      "pattern": "fade",
+      "metallic": 0.7,
+      "pearl": true
+    }
+  ],
+  "stats": {
+    "aero": 6,
+    "comfort": 5,
+    "climbing": 8
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "c35",
+    "cockpit": "integrated",
+    "tires": "corsa-pro",
+    "saddle": "3d",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

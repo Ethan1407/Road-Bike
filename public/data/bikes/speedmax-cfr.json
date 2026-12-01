@@ -1,0 +1,87 @@
+{
+  "id": "speedmax-cfr",
+  "brand": "Canyon",
+  "model": "Speedmax CFR",
+  "year": 2024,
+  "type": "三鐵 / 計時",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 176000,
+  "priceRef": "Canyon 不單賣 Speedmax CFR 車架組；依整車售價（US$12,499 起）扣除零件估算",
+  "frameWeight": 1700,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 485, "reach": 395, "headAngle": 72, "seatAngle": 78.5, "seatTube": 427, "topTube": 494, "chainstay": 405, "wheelbase": 981, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 151, "heightMax": 162, "inseamMin": 70, "inseamMax": 77 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 505, "reach": 410, "headAngle": 72.5, "seatAngle": 78.5, "seatTube": 444, "topTube": 513, "chainstay": 405, "wheelbase": 998, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 163, "heightMax": 174, "inseamMin": 78, "inseamMax": 83 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 525, "reach": 425, "headAngle": 73, "seatAngle": 78.5, "seatTube": 462, "topTube": 532, "chainstay": 405, "wheelbase": 1015, "bbDrop": 70, "forkRake": 50, "headTube": 104 },
+      "rider": { "heightMin": 175, "heightMax": 185, "inseamMin": 84, "inseamMax": 88 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 545, "reach": 440, "headAngle": 73, "seatAngle": 78.5, "seatTube": 480, "topTube": 551, "chainstay": 405, "wheelbase": 1036, "bbDrop": 70, "forkRake": 50, "headTube": 126 },
+      "rider": { "heightMin": 186, "heightMax": 197, "inseamMin": 89, "inseamMax": 94 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 570, "reach": 455, "headAngle": 73.5, "seatAngle": 78.5, "seatTube": 502, "topTube": 571, "chainstay": 405, "wheelbase": 1054, "bbDrop": 70, "forkRake": 50, "headTube": 153 },
+      "rider": { "heightMin": 198, "heightMax": 210, "inseamMin": 95, "inseamMax": 100 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": true
+  },
+  "colors": [
+    {
+      "name": "Stealth",
+      "primary": "#1C1C1F",
+      "secondary": "#0E0E10",
+      "pattern": "fade",
+      "metallic": 0.15
+    },
+    {
+      "name": "Dazzle Blue",
+      "primary": "#2A6FDB",
+      "secondary": "#0B1A3A",
+      "pattern": "fade",
+      "metallic": 0.6,
+      "pearl": true
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 3,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "red-axs",
+    "wheels": "disc",
+    "cockpit": "tt-integrated",
+    "tires": "corsa-pro",
+    "saddle": "tri-saddle",
+    "pedals": "rally-pm",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

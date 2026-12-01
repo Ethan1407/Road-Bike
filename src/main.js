@@ -1,6 +1,10 @@
-import { DATA, mainStore, getState, setState, subscribe, bikeById, partById, bikePatch, encodeHash, decodeHash } from './state.js';
+import { DATA, mainStore, getState, setState, subscribe, bikeById, partById, bikePatch, encodeHash, decodeHash, hashBikeId, indexById } from './state.js';
+import { loadCore, loadBike } from './dataLoader.js';
+import { DEFAULT_BIKE } from './config.js';
+import { showFatalError, showToastError } from './ui/loadError.js';
 import { restoreCustomBikes } from './customBike.js';
 import { createBikeView } from './scene/bikeView.js';
+import { geometryCacheSize } from './scene/buildBike.js';
 import { initBikePicker, initViewerMeta } from './ui/bikePicker.js';
 import { initSizePicker } from './ui/sizePicker.js';
 import { initPartsPanel } from './ui/partsPanel.js';
@@ -8,140 +12,179 @@ import { initSummary } from './ui/summary.js';
 import { createOverview } from './ui/overview.js';
 import * as THREE from 'three';
 
-restoreCustomBikes();
-const CAT_NAMES = Object.fromEntries(DATA.categories.map((c) => [c.id, c.name]));
-const chip = document.querySelector('.focus-chip');
-const drawer = document.getElementById('drawer');
+// 啟動：先載入核心資料（public/data/），成功才初始化介面；失敗顯示錯誤與「重試」，不會白畫面
+function boot() { loadCore().then(start, (e) => showFatalError(e, boot)); }
+boot();
 
-// ---- 3D：點零件 → 右側打開該分類並凸顯；點車架 → 左側打開車款清單 ----
-const view = createBikeView(document.getElementById('viewer'), mainStore, {
-  onPick(cat) {
-    if (cat === 'frame') { setFocus(null); openLeft(); picker.reveal(); return; }
-    setFocus(cat && CAT_NAMES[cat] && cat !== view.focused ? cat : null);
-  },
-});
-const { renderer, controls, resetView } = view;
-function setFocus(cat) {
-  view.setFocus(cat);
-  chip.hidden = !cat;
-  if (!cat) return;
-  chip.textContent = `聚焦：${CAT_NAMES[cat]}　×`;
-  openRight();
-  drawer.classList.add('open');
-  panel.focusCategory(cat);
-}
-chip.addEventListener('click', () => setFocus(null));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && view.focused) setFocus(null); });
-document.querySelector('.view-reset').addEventListener('click', resetView);
-// 車燈開關：裝了車燈才顯示
-const lightBtn = document.querySelector('.light-toggle');
-lightBtn.addEventListener('click', () => setState({ lightsOn: !getState().lightsOn }));
-subscribe((s) => {
-  const has = partById(s.build.lights)?.visual?.on;
-  lightBtn.hidden = !has;
-  lightBtn.textContent = s.lightsOn ? '車燈 開' : '車燈 關';
-  lightBtn.setAttribute('aria-pressed', String(!!s.lightsOn));
-  lightBtn.classList.toggle('on', !!s.lightsOn);
-});
+async function start() {
+  restoreCustomBikes();
+  const CAT_NAMES = Object.fromEntries(DATA.categories.map((c) => [c.id, c.name]));
+  const chip = document.querySelector('.focus-chip');
+  const drawer = document.getElementById('drawer');
 
-// ---- UI ----
-const pickBike = (id) => setState(bikePatch(id, getState().tireWidth));
-const picker = initBikePicker(document.getElementById('bike-picker'), pickBike);
-initViewerMeta(document.getElementById('viewer-meta'), DATA);
-initSizePicker(document.getElementById('size-picker'));
-const panel = initPartsPanel(document.getElementById('parts-panel'));
-/** 3D 截圖（總覽與分享圖卡用）：暫時改成固定的側面視角與尺寸，畫一張後還原 */
-function capture() {
-  const { renderer, scene, camera, controls } = view;
-  const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio();
-  const saved = { pos: camera.position.clone(), aspect: camera.aspect, fov: camera.fov, focus: view.current?.focus.value };
-  if (view.current) view.current.focus.value = 0;
-  renderer.setPixelRatio(1);
-  renderer.setSize(1600, 1000, false);
-  camera.aspect = 1.6; camera.fov = 26;
-  camera.position.set(0.2, 0.62, 3.05); camera.lookAt(0, 0.47, 0); camera.updateProjectionMatrix();
-  renderer.render(scene, camera);
-  const url = renderer.domElement.toDataURL('image/png');
-  renderer.setPixelRatio(pr); renderer.setSize(size.x, size.y, false);
-  camera.aspect = saved.aspect; camera.fov = saved.fov; camera.position.copy(saved.pos); camera.lookAt(controls.target); camera.updateProjectionMatrix();
-  if (view.current && saved.focus !== undefined) view.current.focus.value = saved.focus;
-  return url;
-}
-const overview = createOverview({ capture });
-initSummary(document.getElementById('summary'), { onOverview: () => overview.open() });
-
-// 開發用：?bike=<id>&finish=<id>&parts=<id,id>&color=<n>&cam=x,y,z[,tx,ty]&still（截圖/除錯）
-const q = new URLSearchParams(location.search);
-if (q.has('still')) controls.autoRotate = false;
-if (q.has('lightson')) setTimeout(() => setState({ lightsOn: true }), 300);
-if (q.get('cam')) { const [x, y, z, tx = 0, ty = 0.46, tz = 0] = q.get('cam').split(',').map(Number); controls.object.position.set(x, y, z); controls.target.set(tx, ty, tz); }
-const fromHash = decodeHash(location.hash);
-if (fromHash) setState(fromHash);
-else pickBike(bikeById(q.get('bike')) ? q.get('bike') : DATA.bikes[0].id);
-if (q.get('finish')) setState({ finishId: q.get('finish') });
-if (q.get('color')) setState({ colorIndex: +q.get('color'), finishId: 'paint' });
-if (q.get('click')) setTimeout(() => q.get('click').split(',').forEach((sel) => document.querySelector(sel)?.click()), +(q.get('clickdelay') ?? 1200));
-if (q.get('parts')) { const b = { ...getState().build }; q.get('parts').split(',').forEach((id) => { const pt = partById(id); if (pt) b[pt.category] = id; }); setState({ build: b }); }
-
-// ---- 網址分享：狀態 → hash（replaceState 不產生歷史紀錄）；手動貼上連結 → 套用 ----
-subscribe((s) => { const h = encodeHash(s); if (h && h !== location.hash) history.replaceState(null, '', h); });
-{ const h0 = encodeHash(getState()); if (h0 && h0 !== location.hash) history.replaceState(null, '', h0); } // 首次載入也寫入，分享連結立即可用
-addEventListener('hashchange', () => { const p = decodeHash(location.hash); if (p) setState(p); });
-document.querySelector('.share-btn')?.addEventListener('click', async (e) => {
-  const btn = e.currentTarget;
-  try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製連結'; }
-  catch { prompt('複製這個連結分享組合：', location.href); }
-  setTimeout(() => { btn.textContent = '分享組合'; }, 1600);
-});
-
-// ---- 手機版抽屜：點把手或上下拖曳開合 ----
-const handle = drawer.querySelector('.drawer-handle');
-let y0 = null, dragged = false;
-handle.addEventListener('click', () => { if (!dragged) drawer.classList.toggle('open'); dragged = false; });
-handle.addEventListener('pointerdown', (e) => { y0 = e.clientY; dragged = false; });
-addEventListener('pointerup', (e) => {
-  if (y0 === null) return;
-  const dy = e.clientY - y0; y0 = null;
-  if (Math.abs(dy) > 30) { dragged = true; drawer.classList.toggle('open', dy < 0); }
-});
-
-// ---- 開發用效能檢查：?perf → 依序切換所有車款與零件，記錄 draw call 與 GPU 記憶體（geometry / texture 數）----
-if (import.meta.env.DEV && q.has('perf')) {
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const snap = (label) => { const i = renderer.info; console.log(`PERF ${label} calls=${i.render.calls} tris=${i.render.triangles} geo=${i.memory.geometries} tex=${i.memory.textures}`); };
-  (async () => {
-    await wait(1500); snap('start');
-    for (let round = 0; round < 3; round++) {
-      for (const b of DATA.bikes) { pickBike(b.id); await wait(700); }
-      for (const part of DATA.parts) { setState({ build: { ...getState().build, [part.category]: part.id } }); await wait(120); }
-      for (const w of [25, 28]) { setState({ tireWidth: w }); await wait(150); }
-      snap(`round${round}`);
-    }
-    for (const b of DATA.bikes) { pickBike(b.id); await wait(700); snap(b.id); }
-  })();
-}
-
-// ---- 左右欄整欄收合（記住偏好）----
-const COLLAPSE_KEY = 'bikelab-collapsed';
-let collapsed = {};
-try { collapsed = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || '{}'); } catch {}
-const applyCollapse = () => {
-  document.body.classList.toggle('l-collapsed', !!collapsed.left);
-  document.body.classList.toggle('r-collapsed', !!collapsed.right);
-  document.querySelectorAll('.col-collapse').forEach((b) => {
-    const c = !!collapsed[b.dataset.side];
-    b.setAttribute('aria-expanded', String(!c));
-    b.setAttribute('aria-label', `${c ? '展開' : '收合'}${b.dataset.side === 'left' ? '左' : '右'}欄`);
+  // ---- 3D：點零件 → 右側打開該分類並凸顯；點車架 → 左側打開車款清單 ----
+  const view = createBikeView(document.getElementById('viewer'), mainStore, {
+    onPick(cat) {
+      if (cat === 'frame') { setFocus(null); openLeft(); picker.reveal(); return; }
+      setFocus(cat && CAT_NAMES[cat] && cat !== view.focused ? cat : null);
+    },
   });
-};
-document.querySelectorAll('.col-collapse').forEach((b) => b.addEventListener('click', () => {
-  collapsed[b.dataset.side] = !collapsed[b.dataset.side];
-  try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify(collapsed)); } catch {}
-  applyCollapse();
-}));
-applyCollapse();
-function openLeft() { if (collapsed.left) { collapsed.left = false; applyCollapse(); } }
-function openRight() { if (collapsed.right) { collapsed.right = false; applyCollapse(); } }
+  const { renderer, controls, resetView } = view;
+  function setFocus(cat) {
+    view.setFocus(cat);
+    chip.hidden = !cat;
+    if (!cat) return;
+    chip.textContent = `聚焦：${CAT_NAMES[cat]}　×`;
+    openRight();
+    drawer.classList.add('open');
+    panel.focusCategory(cat);
+  }
+  chip.addEventListener('click', () => setFocus(null));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && view.focused) setFocus(null); });
+  document.querySelector('.view-reset').addEventListener('click', resetView);
+  // 車燈開關：裝了車燈才顯示
+  const lightBtn = document.querySelector('.light-toggle');
+  lightBtn.addEventListener('click', () => setState({ lightsOn: !getState().lightsOn }));
+  subscribe((s) => {
+    const has = partById(s.build.lights)?.visual?.on;
+    lightBtn.hidden = !has;
+    lightBtn.textContent = s.lightsOn ? '車燈 開' : '車燈 關';
+    lightBtn.setAttribute('aria-pressed', String(!!s.lightsOn));
+    lightBtn.classList.toggle('on', !!s.lightsOn);
+  });
 
-// 開發用：?pickat=x,y → 在畫面座標模擬一次點擊（測試點選零件）
-if (import.meta.env.DEV && q.get('pickat')) setTimeout(() => view.clickAt(...q.get('pickat').split(',').map(Number)), 1500);
+  // ---- UI ----
+  const pickBike = async (id) => {
+    try { await loadBike(id); }
+    catch (e) { showToastError(`無法載入車款：${e.message}`, () => pickBike(id)); return; }
+    setState(bikePatch(id, getState().tireWidth));
+  };
+  const picker = initBikePicker(document.getElementById('bike-picker'), pickBike);
+  initViewerMeta(document.getElementById('viewer-meta'), DATA);
+  initSizePicker(document.getElementById('size-picker'));
+  const panel = initPartsPanel(document.getElementById('parts-panel'));
+  /** 3D 截圖（總覽與分享圖卡用）：暫時改成固定的側面視角與尺寸，畫一張後還原 */
+  function capture() {
+    const { renderer, scene, camera, controls } = view;
+    const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio();
+    const saved = { pos: camera.position.clone(), aspect: camera.aspect, fov: camera.fov, focus: view.current?.focus.value };
+    if (view.current) view.current.focus.value = 0;
+    renderer.setPixelRatio(1);
+    renderer.setSize(1600, 1000, false);
+    camera.aspect = 1.6; camera.fov = 26;
+    camera.position.set(0.2, 0.62, 3.05); camera.lookAt(0, 0.47, 0); camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+    const url = renderer.domElement.toDataURL('image/png');
+    renderer.setPixelRatio(pr); renderer.setSize(size.x, size.y, false);
+    camera.aspect = saved.aspect; camera.fov = saved.fov; camera.position.copy(saved.pos); camera.lookAt(controls.target); camera.updateProjectionMatrix();
+    if (view.current && saved.focus !== undefined) view.current.focus.value = saved.focus;
+    view.wake(true); // 還原尺寸後重新算一張
+    return url;
+  }
+  const overview = createOverview({ capture });
+  initSummary(document.getElementById('summary'), { onOverview: () => overview.open() });
+
+  // 開發用：?bike=<id>&finish=<id>&parts=<id,id>&color=<n>&cam=x,y,z[,tx,ty]&still（截圖/除錯）
+  const q = new URLSearchParams(location.search);
+  if (q.has('still')) controls.autoRotate = false;
+  if (q.has('lightson')) setTimeout(() => setState({ lightsOn: true }), 300);
+  if (q.get('cam')) { const [x, y, z, tx = 0, ty = 0.46, tz = 0] = q.get('cam').split(',').map(Number); controls.object.position.set(x, y, z); controls.target.set(tx, ty, tz); }
+  // 網址裡的車款先載入完整資料，再解析其餘欄位（不存在的 id 會被忽略，退回預設車款）
+  const hid = hashBikeId(location.hash);
+  if (hid) await loadBike(hid).catch((e) => console.warn('[BikeLab] 網址中的車款無法載入，改用預設車款', e.message));
+  const fromHash = decodeHash(location.hash);
+  if (fromHash) setState(fromHash);
+  else await pickBike(indexById(q.get('bike')) ? q.get('bike') : indexById(DEFAULT_BIKE) ? DEFAULT_BIKE : DATA.index[0].id);
+  if (q.get('finish')) setState({ finishId: q.get('finish') });
+  if (q.get('color')) setState({ colorIndex: +q.get('color'), finishId: 'paint' });
+  if (q.get('click')) setTimeout(() => q.get('click').split(',').forEach((sel) => document.querySelector(sel)?.click()), +(q.get('clickdelay') ?? 1200));
+  if (q.get('parts')) { const b = { ...getState().build }; q.get('parts').split(',').forEach((id) => { const pt = partById(id); if (pt) b[pt.category] = id; }); setState({ build: b }); }
+
+  // ---- 網址分享：狀態 → hash（replaceState 不產生歷史紀錄）；手動貼上連結 → 套用 ----
+  subscribe((s) => { const h = encodeHash(s); if (h && h !== location.hash) history.replaceState(null, '', h); });
+  { const h0 = encodeHash(getState()); if (h0 && h0 !== location.hash) history.replaceState(null, '', h0); } // 首次載入也寫入，分享連結立即可用
+  addEventListener('hashchange', async () => {
+    const id = hashBikeId(location.hash);
+    if (id) await loadBike(id).catch((e) => console.warn('[BikeLab] 網址中的車款無法載入', e.message));
+    const p = decodeHash(location.hash);
+    if (p) setState(p);
+  });
+  document.querySelector('.share-btn')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製連結'; }
+    catch { prompt('複製這個連結分享組合：', location.href); }
+    setTimeout(() => { btn.textContent = '分享組合'; }, 1600);
+  });
+
+  // ---- 手機版抽屜：點把手或上下拖曳開合 ----
+  const handle = drawer.querySelector('.drawer-handle');
+  let y0 = null, dragged = false;
+  handle.addEventListener('click', () => { if (!dragged) drawer.classList.toggle('open'); dragged = false; });
+  handle.addEventListener('pointerdown', (e) => { y0 = e.clientY; dragged = false; });
+  addEventListener('pointerup', (e) => {
+    if (y0 === null) return;
+    const dy = e.clientY - y0; y0 = null;
+    if (Math.abs(dy) > 30) { dragged = true; drawer.classList.toggle('open', dy < 0); }
+  });
+
+  // ---- 開發用效能檢查：?perf → 依序切換所有車款與零件，記錄 draw call 與 GPU 記憶體（geometry / texture 數）----
+  if (import.meta.env.DEV && q.has('perf')) {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const snap = (label) => { const i = renderer.info; console.log(`PERF ${label} calls=${i.render.calls} tris=${i.render.triangles} geo=${i.memory.geometries} tex=${i.memory.textures}`); };
+    (async () => {
+      await wait(1500); snap('start');
+      for (let round = 0; round < 3; round++) {
+        for (const b of DATA.index) { await pickBike(b.id); await wait(700); }
+        for (const part of DATA.parts) { setState({ build: { ...getState().build, [part.category]: part.id } }); await wait(120); }
+        for (const w of [25, 28]) { setState({ tireWidth: w }); await wait(150); }
+        snap(`round${round}`);
+      }
+      for (const b of DATA.index) { await pickBike(b.id); await wait(700); snap(b.id); }
+    })();
+  }
+
+  // ---- 左右欄整欄收合（記住偏好）----
+  const COLLAPSE_KEY = 'bikelab-collapsed';
+  let collapsed = {};
+  try { collapsed = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || '{}'); } catch {}
+  const applyCollapse = () => {
+    document.body.classList.toggle('l-collapsed', !!collapsed.left);
+    document.body.classList.toggle('r-collapsed', !!collapsed.right);
+    document.querySelectorAll('.col-collapse').forEach((b) => {
+      const c = !!collapsed[b.dataset.side];
+      b.setAttribute('aria-expanded', String(!c));
+      b.setAttribute('aria-label', `${c ? '展開' : '收合'}${b.dataset.side === 'left' ? '左' : '右'}欄`);
+    });
+  };
+  document.querySelectorAll('.col-collapse').forEach((b) => b.addEventListener('click', () => {
+    collapsed[b.dataset.side] = !collapsed[b.dataset.side];
+    try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify(collapsed)); } catch {}
+    applyCollapse();
+  }));
+  applyCollapse();
+  function openLeft() { if (collapsed.left) { collapsed.left = false; applyCollapse(); } }
+  function openRight() { if (collapsed.right) { collapsed.right = false; applyCollapse(); } }
+
+  // 開發用：?pickat=x,y → 在畫面座標模擬一次點擊（測試點選零件）
+  if (import.meta.env.DEV && q.get('pickat')) setTimeout(() => view.clickAt(...q.get('pickat').split(',').map(Number)), 1500);
+
+  // ---- 開發用效能面板：?debug → FPS、draw calls、三角形、geometry／texture 數、是否在算圖 ----
+  if (q.has('debug')) {
+    const panel = document.createElement('div');
+    panel.className = 'debug-panel';
+    document.getElementById('viewer').append(panel);
+    let lastFrames = view.frames, lastT = performance.now();
+    setInterval(() => {
+      const now = performance.now(), fps = ((view.frames - lastFrames) * 1000) / (now - lastT);
+      lastFrames = view.frames; lastT = now;
+      const i = renderer.info;
+      panel.textContent = [
+        `FPS ${fps.toFixed(0)} ${view.running ? '（算圖中）' : '（閒置，已停止）'}`,
+        `draw calls ${i.render.calls}　三角形 ${i.render.triangles.toLocaleString()}`,
+        `geometries ${i.memory.geometries}　textures ${i.memory.textures}`,
+        `幾何快取 ${geometryCacheSize()} 組　總幀數 ${view.frames}`,
+        `上次換車：生成 ${view.timing.build.toFixed(0)}ms　首次算圖 ${view.timing.firstRender.toFixed(0)}ms`,
+      ].join('\n');
+    }, 500);
+  }
+}

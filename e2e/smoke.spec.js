@@ -32,3 +32,27 @@ test('點選一台車後，網址 hash 與總價會更新', async ({ page }) => 
   // 總價有 0.5 秒補間動畫，等數字穩定後應該和換車前不同
   await expect.poll(async () => { const a = await price(); await page.waitForTimeout(300); return a === (await price()) && a !== priceBefore; }, { timeout: 5000 }).toBe(true);
 });
+
+test('資料載入失敗時顯示錯誤與重試，重試後正常顯示', async ({ page }) => {
+  let fail = true;
+  await page.route('**/data/index.json', (route) => (fail ? route.abort() : route.continue()));
+  await page.goto('/');
+  await expect(page.locator('.load-fatal')).toBeVisible();
+  await expect(page.locator('.load-fatal')).toContainText('資料載入失敗');
+  fail = false;
+  await page.locator('.load-fatal button').click();
+  await expect(page.locator('.sum-price-num')).toContainText('NT$');
+  await expect(page.locator('.load-fatal')).toHaveCount(0);
+});
+
+test('單一車款載入失敗時顯示提示，可重試', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.sum-price-num')).toContainText('NT$');
+  let fail = true;
+  await page.route('**/data/bikes/dogma-f.json', (route) => (fail ? route.abort() : route.continue()));
+  await page.locator('.bike-card[data-id="dogma-f"]').click();
+  await expect(page.locator('.load-toast')).toContainText('無法載入車款');
+  fail = false;
+  await page.locator('.load-toast button', { hasText: '重試' }).click();
+  await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/^#dogma-f\//);
+});

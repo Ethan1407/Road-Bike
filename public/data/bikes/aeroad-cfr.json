@@ -1,0 +1,101 @@
+{
+  "id": "aeroad-cfr",
+  "brand": "Canyon",
+  "model": "Aeroad CFR",
+  "year": 2024,
+  "type": "空力",
+  "modelFile": null,
+  "basePrice": 126000,
+  "priceRef": "Canyon 官網 Aeroad CFR Frame and Brake Kit 約 US$3,449–4,099，以 1 USD≈32 NTD 換算",
+  "frameWeight": 1500,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "2XS",
+      "geometry": { "stack": 497, "reach": 370, "headAngle": 71, "seatAngle": 73.5, "seatTube": 428, "topTube": 520, "chainstay": 410, "wheelbase": 975, "bbDrop": 72, "forkRake": 48, "headTube": 98 },
+      "rider": { "heightMin": 152, "heightMax": 160, "inseamMin": 69, "inseamMax": 74 }
+    },
+    {
+      "label": "XS",
+      "geometry": { "stack": 520, "reach": 378, "headAngle": 72.25, "seatAngle": 73.5, "seatTube": 452, "topTube": 535, "chainstay": 410, "wheelbase": 980, "bbDrop": 72, "forkRake": 48, "headTube": 121 },
+      "rider": { "heightMin": 161, "heightMax": 167, "inseamMin": 75, "inseamMax": 78 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 540, "reach": 385, "headAngle": 73, "seatAngle": 73.5, "seatTube": 477, "topTube": 549, "chainstay": 410, "wheelbase": 983, "bbDrop": 70, "forkRake": 45, "headTube": 135 },
+      "rider": { "heightMin": 168, "heightMax": 174, "inseamMin": 79, "inseamMax": 81 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 561, "reach": 392, "headAngle": 73.25, "seatAngle": 73.5, "seatTube": 503, "topTube": 563, "chainstay": 410, "wheelbase": 994, "bbDrop": 70, "forkRake": 45, "headTube": 155 },
+      "rider": { "heightMin": 175, "heightMax": 181, "inseamMin": 82, "inseamMax": 85 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 584, "reach": 400, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 530, "topTube": 578, "chainstay": 410, "wheelbase": 1006, "bbDrop": 70, "forkRake": 45, "headTube": 178 },
+      "rider": { "heightMin": 182, "heightMax": 189, "inseamMin": 86, "inseamMax": 89 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 607, "reach": 409, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 557, "topTube": 594, "chainstay": 410, "wheelbase": 1022, "bbDrop": 70, "forkRake": 45, "headTube": 200 },
+      "rider": { "heightMin": 190, "heightMax": 198, "inseamMin": 90, "inseamMax": 94 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 66,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.6,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "downTubeProfile": "flat",
+    "downTubeWide": 1.25,
+    "dropoutCovers": true,
+    "integratedClamp": true,
+    "depthScale": 1.12,
+    "cockpitStyle": "pace"
+  },
+  "colors": [
+    {
+      "name": "Stealth",
+      "primary": "#1A1A1C",
+      "secondary": "#2E2E31",
+      "pattern": "solid",
+      "metallic": 0.1
+    },
+    {
+      "name": "Electric Blue",
+      "primary": "#2152DC",
+      "secondary": "#0B1846",
+      "pattern": "fade",
+      "metallic": 0.45
+    },
+    {
+      "name": "Aero Silver",
+      "primary": "#C9CCD0",
+      "secondary": "#3E4146",
+      "pattern": "fade",
+      "metallic": 0.85
+    }
+  ],
+  "stats": {
+    "aero": 8,
+    "comfort": 3,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "c65",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "speedplay",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

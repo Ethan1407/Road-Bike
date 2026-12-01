@@ -1,0 +1,99 @@
+{
+  "id": "madone-gen8",
+  "brand": "Trek",
+  "model": "Madone Gen 8",
+  "year": 2025,
+  "type": "空力",
+  "modelFile": null,
+  "basePrice": 168000,
+  "priceRef": "台灣經銷商 Madone SLR Gen 8 車架組（標準塗裝）NT$168,000",
+  "frameWeight": 1370,
+  "tireClearance": 32,
+  "approx": true,
+  "defaultSize": "ML",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 517, "reach": 373, "headAngle": 72.1, "seatAngle": 74.6, "seatTube": 464, "topTube": 520, "chainstay": 410, "wheelbase": 978, "bbDrop": 72, "forkRake": 47, "headTube": 105 },
+      "rider": { "heightMin": 155, "heightMax": 163, "inseamMin": 71, "inseamMax": 76 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 532, "reach": 380, "headAngle": 72.8, "seatAngle": 74.2, "seatTube": 484, "topTube": 533, "chainstay": 410, "wheelbase": 979, "bbDrop": 72, "forkRake": 47, "headTube": 124 },
+      "rider": { "heightMin": 164, "heightMax": 170, "inseamMin": 77, "inseamMax": 79 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 545, "reach": 388, "headAngle": 73, "seatAngle": 73.7, "seatTube": 504, "topTube": 546, "chainstay": 410, "wheelbase": 985, "bbDrop": 70, "forkRake": 47, "headTube": 137 },
+      "rider": { "heightMin": 171, "heightMax": 176, "inseamMin": 80, "inseamMax": 82 }
+    },
+    {
+      "label": "ML",
+      "geometry": { "stack": 563, "reach": 393, "headAngle": 73.5, "seatAngle": 73.3, "seatTube": 524, "topTube": 559, "chainstay": 410, "wheelbase": 990, "bbDrop": 70, "forkRake": 40, "headTube": 154 },
+      "rider": { "heightMin": 177, "heightMax": 182, "inseamMin": 83, "inseamMax": 86 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 582, "reach": 399, "headAngle": 73.8, "seatAngle": 73, "seatTube": 544, "topTube": 573, "chainstay": 410, "wheelbase": 1000, "bbDrop": 68, "forkRake": 40, "headTube": 173 },
+      "rider": { "heightMin": 183, "heightMax": 189, "inseamMin": 87, "inseamMax": 89 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 601, "reach": 406, "headAngle": 73.8, "seatAngle": 72.8, "seatTube": 564, "topTube": 586, "chainstay": 410, "wheelbase": 1013, "bbDrop": 68, "forkRake": 40, "headTube": 191 },
+      "rider": { "heightMin": 190, "heightMax": 196, "inseamMin": 90, "inseamMax": 93 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 56,
+    "topTubeWidth": 34,
+    "seatstayDrop": 0.6,
+    "droppedSeatstay": true,
+    "seatTubeCutout": true,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "integratedFork": true,
+    "integratedClamp": true,
+    "depthScale": 0.92
+  },
+  "colors": [
+    {
+      "name": "Deep Smoke",
+      "primary": "#4A4D52",
+      "secondary": "#18191B",
+      "pattern": "fade",
+      "metallic": 0.45
+    },
+    {
+      "name": "Viper Red",
+      "primary": "#C8151D",
+      "secondary": "#4E080C",
+      "pattern": "fade",
+      "metallic": 0.35
+    },
+    {
+      "name": "Era White",
+      "primary": "#EFEEE9",
+      "secondary": "#C5C9CE",
+      "pattern": "solid",
+      "metallic": 0,
+      "pearl": true
+    }
+  ],
+  "stats": {
+    "aero": 8,
+    "comfort": 4,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c50",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

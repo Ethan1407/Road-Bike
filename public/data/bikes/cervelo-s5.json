@@ -1,0 +1,100 @@
+{
+  "id": "cervelo-s5",
+  "brand": "Cervélo",
+  "model": "S5",
+  "year": 2023,
+  "type": "空力競賽",
+  "modelFile": null,
+  "basePrice": 194000,
+  "priceRef": "台灣車行 S5 MY26 車架組 NT$194,000（2024 款 NT$180,000）",
+  "frameWeight": 1250,
+  "tireClearance": 34,
+  "approx": true,
+  "defaultSize": "56",
+  "sizes": [
+    {
+      "label": "48",
+      "geometry": { "stack": 497, "reach": 375, "headAngle": 71, "seatAngle": 73.5, "seatTube": 457, "topTube": 522, "chainstay": 410, "wheelbase": 973, "bbDrop": 72, "forkRake": 45, "headTube": 97 },
+      "rider": { "heightMin": 147, "heightMax": 158, "inseamMin": 68, "inseamMax": 75 }
+    },
+    {
+      "label": "51",
+      "geometry": { "stack": 517, "reach": 383, "headAngle": 72, "seatAngle": 73.5, "seatTube": 476, "topTube": 536, "chainstay": 410, "wheelbase": 979, "bbDrop": 72, "forkRake": 45, "headTube": 119 },
+      "rider": { "heightMin": 159, "heightMax": 167, "inseamMin": 76, "inseamMax": 79 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 537, "reach": 389, "headAngle": 72.75, "seatAngle": 73, "seatTube": 494, "topTube": 553, "chainstay": 410, "wheelbase": 984, "bbDrop": 72, "forkRake": 45, "headTube": 141 },
+      "rider": { "heightMin": 168, "heightMax": 176, "inseamMin": 80, "inseamMax": 84 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 557, "reach": 396, "headAngle": 73, "seatAngle": 73, "seatTube": 512, "topTube": 566, "chainstay": 410, "wheelbase": 995, "bbDrop": 72, "forkRake": 45, "headTube": 163 },
+      "rider": { "heightMin": 177, "heightMax": 184, "inseamMin": 85, "inseamMax": 87 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 577, "reach": 402, "headAngle": 73.25, "seatAngle": 73, "seatTube": 531, "topTube": 578, "chainstay": 410, "wheelbase": 1005, "bbDrop": 72, "forkRake": 45, "headTube": 185 },
+      "rider": { "heightMin": 185, "heightMax": 193, "inseamMin": 88, "inseamMax": 92 }
+    },
+    {
+      "label": "61",
+      "geometry": { "stack": 602, "reach": 407, "headAngle": 73.5, "seatAngle": 72.5, "seatTube": 554, "topTube": 597, "chainstay": 410, "wheelbase": 1015, "bbDrop": 72, "forkRake": 45, "headTube": 212 },
+      "rider": { "heightMin": 194, "heightMax": 203, "inseamMin": 93, "inseamMax": 96 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 60,
+    "topTubeWidth": 36,
+    "seatstayDrop": 0.45,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "depthScale": 1.15,
+    "integratedFork": true,
+    "integratedClamp": true,
+    "dropoutCovers": true
+  },
+  "colors": [
+    {
+      "name": "Five Black",
+      "primary": "#18181A",
+      "secondary": "#2E2E33",
+      "pattern": "solid",
+      "metallic": 0.2
+    },
+    {
+      "name": "Embers",
+      "primary": "#C23B1E",
+      "secondary": "#3A0D06",
+      "pattern": "fade",
+      "metallic": 0.55
+    },
+    {
+      "name": "Pearl White",
+      "primary": "#F2F1ED",
+      "secondary": "#B9BDC2",
+      "pattern": "fade",
+      "metallic": 0.25,
+      "pearl": true
+    }
+  ],
+  "stats": {
+    "aero": 9,
+    "comfort": 4,
+    "climbing": 5
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "c65",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

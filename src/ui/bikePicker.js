@@ -1,6 +1,7 @@
 import { SHOW_BRAND_LOGOS } from '../config.js';
 import { DATA, mainStore, bikeById } from '../state.js';
 import { addCustomBike, archetypeFor } from '../customBike.js';
+import { prefetchBike } from '../dataLoader.js';
 
 export const fmtNT = (n) => 'NT$ ' + Math.round(n).toLocaleString('en-US');
 
@@ -51,13 +52,13 @@ export function createBikeList({ onPick, activeId = () => null }) {
     input.placeholder = kind === 'tri' ? '搜尋或輸入型號，例：Felt IA' : '搜尋或輸入型號，例：Giant Propel';
     const q = input.value.trim().toLowerCase();
     const hit = (b) => !q || `${b.brand} ${b.model} ${b.type}`.toLowerCase().includes(q);
-    const exact = DATA.bikes.some((b) => `${b.brand} ${b.model}`.toLowerCase() === q || b.model.toLowerCase() === q);
-    const inKind = DATA.bikes.filter((b) => kindOf(b) === kind && hit(b)).sort((a, b) => b.basePrice - a.basePrice); // 車架組價格由高到低
+    const exact = DATA.index.some((b) => `${b.brand} ${b.model}`.toLowerCase() === q || b.model.toLowerCase() === q);
+    const inKind = DATA.index.filter((b) => kindOf(b) === kind && hit(b)).sort((a, b) => b.basePrice - a.basePrice); // 車架組價格由高到低
     let html = [['原廠車款', inKind.filter((b) => !b.custom)], ['自訂（程式推估）', inKind.filter((b) => b.custom)]]
       .map(([name, list]) => list.length ? `<div class="bike-group"><div class="bike-group-title">${name}<span>${list.length}</span></div><div class="bike-list">${list.map(card).join('')}</div></div>` : '').join('');
     // 另一個車種有符合的 → 提示切換
     const other = KINDS.find((k) => k.id !== kind);
-    const otherHits = q ? DATA.bikes.filter((b) => kindOf(b) === other.id && hit(b)).length : 0;
+    const otherHits = q ? DATA.index.filter((b) => kindOf(b) === other.id && hit(b)).length : 0;
     if (otherHits) html += `<button class="kind-hint" data-kind="${other.id}">「${other.name}」有 ${otherHits} 台符合 →</button>`;
     if (q && !exact) {
       const a = archetypeFor(input.value);
@@ -72,6 +73,10 @@ export function createBikeList({ onPick, activeId = () => null }) {
     const k = e.target.closest('[data-kind]');
     if (k) { kind = k.dataset.kind; render(); }
   });
+  // 滑過／鍵盤移到車款卡片時預先載入完整資料，點下去幾乎不用等
+  const pre = (e) => { const c = e.target.closest?.('.bike-card'); if (c) prefetchBike(c.dataset.id); };
+  groups.addEventListener('pointerover', pre);
+  groups.addEventListener('focusin', pre);
   input.addEventListener('input', render);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') groups.querySelector('[data-gen], .bike-card')?.click(); });
   groups.addEventListener('click', (e) => {

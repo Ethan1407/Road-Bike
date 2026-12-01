@@ -1,0 +1,91 @@
+{
+  "id": "scott-foil-rc",
+  "brand": "Scott",
+  "model": "Foil RC",
+  "year": 2023,
+  "type": "空力競賽",
+  "modelFile": null,
+  "basePrice": 158000,
+  "priceRef": "SCOTT 台灣官網 2025 Foil RC Ultimate 車架組 NT$158,000",
+  "frameWeight": 1200,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "56",
+  "sizes": [
+    {
+      "label": "49",
+      "geometry": { "stack": 513, "reach": 375, "headAngle": 71, "seatAngle": 74, "seatTube": 472, "topTube": 522, "chainstay": 410, "wheelbase": 978, "bbDrop": 72, "forkRake": 45, "headTube": 113 },
+      "rider": { "heightMin": 152, "heightMax": 163, "inseamMin": 71, "inseamMax": 77 }
+    },
+    {
+      "label": "52",
+      "geometry": { "stack": 533, "reach": 381, "headAngle": 71.5, "seatAngle": 74, "seatTube": 490, "topTube": 534, "chainstay": 410, "wheelbase": 986, "bbDrop": 72, "forkRake": 45, "headTube": 135 },
+      "rider": { "heightMin": 164, "heightMax": 172, "inseamMin": 78, "inseamMax": 82 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 553, "reach": 390, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 509, "topTube": 554, "chainstay": 410, "wheelbase": 992, "bbDrop": 72, "forkRake": 45, "headTube": 157 },
+      "rider": { "heightMin": 173, "heightMax": 181, "inseamMin": 83, "inseamMax": 86 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 573, "reach": 395, "headAngle": 73, "seatAngle": 73.5, "seatTube": 527, "topTube": 565, "chainstay": 410, "wheelbase": 999, "bbDrop": 72, "forkRake": 45, "headTube": 179 },
+      "rider": { "heightMin": 182, "heightMax": 189, "inseamMin": 87, "inseamMax": 90 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 592, "reach": 402, "headAngle": 73.25, "seatAngle": 73, "seatTube": 545, "topTube": 583, "chainstay": 410, "wheelbase": 1009, "bbDrop": 72, "forkRake": 45, "headTube": 200 },
+      "rider": { "heightMin": 190, "heightMax": 198, "inseamMin": 91, "inseamMax": 94 }
+    },
+    {
+      "label": "61",
+      "geometry": { "stack": 613, "reach": 408, "headAngle": 73.5, "seatAngle": 73, "seatTube": 564, "topTube": 595, "chainstay": 410, "wheelbase": 1019, "bbDrop": 72, "forkRake": 45, "headTube": 223 },
+      "rider": { "heightMin": 199, "heightMax": 207, "inseamMin": 95, "inseamMax": 98 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "flat",
+    "downTubeWidth": 58,
+    "topTubeWidth": 36,
+    "seatstayDrop": 0.5,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "depthScale": 1.1,
+    "integratedClamp": true,
+    "integratedFork": true
+  },
+  "colors": [
+    {
+      "name": "Carbon / Radium Yellow",
+      "primary": "#222225",
+      "secondary": "#E8E01C",
+      "pattern": "fade",
+      "metallic": 0.2
+    },
+    {
+      "name": "Deep Sea Blue",
+      "primary": "#173F5F",
+      "secondary": "#081521",
+      "pattern": "fade",
+      "metallic": 0.6
+    }
+  ],
+  "stats": {
+    "aero": 9,
+    "comfort": 4,
+    "climbing": 5
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c65",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

@@ -5,7 +5,10 @@
 ```bash
 npm install
 npm run dev      # 開發
-npm run build    # 輸出到 dist/
+npm run build    # 輸出到 dist/（會先跑 validate-data）
+npm run validate-data  # 檢查 public/data/ 的資料並更新車款清單
+npm test         # 單元測試（src/logic/）
+npm run test:e2e # Playwright 冒煙測試
 ```
 
 ## 操作
@@ -44,15 +47,15 @@ npm run build    # 輸出到 dist/
 
 | 想改什麼 | 檔案 | 欄位 |
 |---|---|---|
-| 車架組價格 / 重量 | `src/data/bikes.json` | `basePrice`（NT$）、`priceRef`（價格來源，顯示在價格明細）、`frameWeight`（g） |
-| 零件價格 / 重量 | `src/data/parts.json` | `price`、`weight`、`priceRef`（價格來源說明）；輪胎 `price` 為前後一對、重量改 `sizes[].weight`（依寬度） |
+| 車架組價格 / 重量 | `public/data/bikes/<id>.json` | `basePrice`（NT$）、`priceRef`（價格來源，顯示在價格明細）、`frameWeight`（g） |
+| 零件價格 / 重量 | `public/data/parts.json` | `price`、`weight`、`priceRef`（價格來源說明）；輪胎 `price` 為前後一對、重量改 `sizes[].weight`（依寬度） |
 | 指標（空力/舒適/爬坡） | 車款 `stats`（0–10）、零件 `effect`（-3～+3）、輪胎寬度 `tireWidths[].effect` | 結果會限制在 0–10 |
 | 配色 | 車款 `colors[]` | `primary`、`secondary`（hex）、`pattern`：`solid` 單色 / `fade` 漸層、`metallic` 0–1、`pearl` 珍珠虹彩 |
 | 預設組合 | 車款 `defaultBuild`、`defaultTireWidth` | 值為 parts.json 的 `id` |
 | 尺寸與適合身高 | 車款 `sizes[]` | `geometry`（mm、度）、`rider`（身高 / 跨下長 cm） |
 | 輪胎間隙 | 車款 `tireClearance` | 超過的寬度會自動停用 |
 | 相容性規則 | parts.json `rules[]` | 見下方 |
-| 自訂車款原型 | `src/data/templates.json` | 各類型的關鍵字、幾何、外型、價格、預設組合 |
+| 自訂車款原型 | `public/data/templates.json` | 各類型的關鍵字、幾何、外型、價格、預設組合 |
 | 換尺寸的重量調整 | `src/state.js` | `SIZE_STEP_G`（預設每號 ±40g） |
 | 品牌 Logo | `src/config.js` | `SHOW_BRAND_LOGOS = true`，並把 `public/logos/<品牌小寫>.svg`（或 .png）放進去 |
 
@@ -70,7 +73,7 @@ npm run build    # 輸出到 dist/
 
 ## 新增一台車
 
-1. 在 `bikes.json` 的 `bikes` 陣列複製一台車改：`id`（小寫英數加 `-`，會出現在分享網址）、`brand`、`model`、`type`、價格重量、`sizes`、`defaultSize`；三鐵 / 計時車加 `"kind": "tri"`（只能裝休息把）。
+1. 在 `public/data/bikes/` 複製一個車款檔（檔名＝`<id>.json`）再改：`id`（小寫英數加 `-`，會出現在分享網址）、`brand`、`model`、`type`、價格重量、`sizes`、`defaultSize`；三鐵 / 計時車加 `"kind": "tri"`（只能裝休息把）。
 2. 外型用 `shape` 調整：
    - `tubeProfile`：`round` 圓管 / `aero` 水滴 / `flat` 方圓
    - `downTubeWidth`、`topTubeWidth`（mm）
@@ -80,6 +83,7 @@ npm run build    # 輸出到 dist/
    - 招牌特徵：`noseCone`（頭管鼻錐，Tarmac SL8）、`seatTubeCutout`（IsoFlow 開孔，Madone）、`integratedFork`（一體式前叉）、`compactRear`（傾斜上管小後三角）、`isp`（一體式座管＋座管帽）、`dSpacer`（D 形墊圈）、`dropoutCovers`（前叉後勾護蓋）、`onda`（明顯 S 形波浪前叉／後叉，搭配 `wavyForks`）、`bbKeel`（五通前伸龍骨）、`integratedClamp`（整合式座管束，否則顯示座管束環）、`cockpitStyle: "pace"`（一體把中央凹槽）
    - 三鐵：`tri`（上管補給盒、前後很深而側向窄的管型）、`storage`（五通上方收納盒）、`beam`（無座管、無後上叉，上管當主樑撐座桿）、`horizontalStays`（水平後上叉）
 3. 有 `.glb` 模型就放進 `public/models/`，把路徑填在 `modelFile`；沒有就填 `null`，會用程式生成車架。
+4. 執行 `npm run validate-data`：檢查格式、零件引用、尺寸範圍、相容性，並重新產生車款清單 `public/data/index.json`（`npm run dev`／`build` 前也會自動執行）。
 
 ## 新增零件
 
@@ -87,12 +91,14 @@ npm run build    # 輸出到 dist/
 
 ## 分享網址格式
 
-`#車款/尺寸/套件/輪組/把手/輪胎-寬度/坐墊/卡踏/配色編號+塗裝/車表/…改裝分類（依 parts.json categories 順序）`，塗裝 `p` 烤漆、`g` 裸碳亮面、`m` 裸碳霧面（車表放最後，舊連結沒有也能開）。例：`#tarmac-sl8/56/duraace/c50/split/corsa-pro-28/short/pd-r9100/0p/edge-1050`
+`#車款/尺寸?只記錄和預設不同的欄位`。短鍵：`g` 套件、`w` 輪組、`c` 把手、`t` 輪胎-寬度、`s` 坐墊、`p` 卡踏、`pc` 車表、`k` 配色編號+塗裝（`p` 烤漆、`g` 裸碳亮面、`m` 裸碳霧面）；改裝分類直接用分類 id 當鍵。例：`#dogma-f/540?w=c60&t=gp5000-28&k=1g`。舊的 27 段格式連結仍可讀取。
 
 ## 效能
 
 - 每個零件內材質相同的 mesh 會合併（`mergeByMaterial`），輻條與鏈條用 InstancedMesh；整車約 95–115 個 draw call（含陰影；鏈條、輪框貼紙、卡鞋、車表等細節加入後）。
 - 換零件只重建該零件並釋放舊 geometry / material；貼圖由 `textures.js` 快取共用。
+- 按需算圖：只有拖曳、動畫、換零件、縮放視窗時才算圖，閒置 1 秒後停止；陰影只在場景改變時重算。換過的車款與零件組合會快取 geometry，切回來不用重新生成。
+- 加 `?debug` 顯示效能面板（FPS、draw calls、三角形、geometry／texture 數、上次換車耗時）。
 - 開發時加 `?perf` 會自動輪換所有車款與零件，在 console 印出 draw call 與 GPU 記憶體，可用來檢查記憶體是否累積。
 
 ## 授權與聲明

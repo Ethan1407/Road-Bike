@@ -1,0 +1,82 @@
+{
+  "id": "cadex-tri",
+  "brand": "CADEX",
+  "model": "Tri",
+  "year": 2025,
+  "type": "三鐵 / 計時（水平後上叉）",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 198000,
+  "priceRef": "CADEX 台灣官網 Tri 三鐵車架組 NT$198,000",
+  "frameWeight": 1750,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 480, "reach": 398, "headAngle": 72, "seatAngle": 78.5, "seatTube": 422, "topTube": 496, "chainstay": 405, "wheelbase": 983, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 151, "heightMax": 162, "inseamMin": 70, "inseamMax": 77 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 502, "reach": 413, "headAngle": 72.5, "seatAngle": 78.5, "seatTube": 442, "topTube": 515, "chainstay": 405, "wheelbase": 1001, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 163, "heightMax": 174, "inseamMin": 78, "inseamMax": 83 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 524, "reach": 428, "headAngle": 73, "seatAngle": 78.5, "seatTube": 461, "topTube": 535, "chainstay": 405, "wheelbase": 1018, "bbDrop": 70, "forkRake": 50, "headTube": 103 },
+      "rider": { "heightMin": 175, "heightMax": 186, "inseamMin": 84, "inseamMax": 88 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 548, "reach": 443, "headAngle": 73.5, "seatAngle": 78.5, "seatTube": 482, "topTube": 554, "chainstay": 405, "wheelbase": 1036, "bbDrop": 70, "forkRake": 50, "headTube": 129 },
+      "rider": { "heightMin": 187, "heightMax": 199, "inseamMin": 89, "inseamMax": 95 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 40,
+    "seatstayDrop": 0.58,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "horizontalStays": true,
+    "storage": true
+  },
+  "colors": [
+    {
+      "name": "Carbon / Silver Rush",
+      "primary": "#2a2b2f",
+      "secondary": "#c3c7cc",
+      "pattern": "fade",
+      "metallic": 0.7
+    },
+    {
+      "name": "Gloss Carbon",
+      "primary": "#1c1c1f",
+      "secondary": "#0d0d0f",
+      "pattern": "fade",
+      "metallic": 0.3
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 4,
+    "climbing": 3
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "disc",
+    "cockpit": "tt-mono",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r9100",
+    "computer": "edge-850"
+  },
+  "defaultTireWidth": 28
+}
