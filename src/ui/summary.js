@@ -1,0 +1,264 @@
+import { DATA, getState, setState, subscribe, computeSummary, bikeById, sizeOf } from '../state.js';
+import { reducedMotion } from '../scene/setupScene.js';
+import { brandEl } from './bikePicker.js';
+
+const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡' };
+const NT = (n) => 'NT$ ' + Math.round(n).toLocaleString('en-US');
+const signed = (n, unit = '') => (n === 0 ? '±0' : (n > 0 ? '+' : '−') + Math.abs(Math.round(n)).toLocaleString('en-US')) + unit;
+const kg = (g) => (g / 1000).toFixed(2) + ' kg';
+const MAX_SAVED = 2;
+
+/** 數字滾動：從舊值補間到新值，結束時輕微跳動 */
+function tweenNumber(el, from, to, fmt) {
+  if (reducedMotion || from === to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), dur = 500;
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(step);
+    else { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  };
+  requestAnimationFrame(step);
+}
+
+/** Stack / Reach 示意圖（SVG） */
+const GEO_DIAGRAM = `
+<svg viewBox="0 0 220 120" class="geo-svg" aria-hidden="true">
+  <circle cx="40" cy="92" r="26" class="g-wheel"/><circle cx="182" cy="92" r="26" class="g-wheel"/>
+  <path d="M40 92 L92 96 L80 40 L150 34 L156 62 L92 96 M80 40 L40 92 M150 34 L182 92" class="g-frame"/>
+  <circle cx="92" cy="96" r="3" class="g-dot"/><circle cx="150" cy="34" r="3" class="g-dot"/>
+  <path d="M92 96 V34" class="g-dim"/><path d="M92 34 H150" class="g-dim"/>
+  <text x="97" y="70" class="g-label">Stack</text><text x="104" y="29" class="g-label">Reach</text>
+</svg>`;
+
+export function initSummary(root) {
+  root.innerHTML = `
+    <button class="sum-top" aria-expanded="true" aria-controls="sum-body">
+      <span class="sum-head"><span class="sum-brand"></span><span class="sum-model"></span></span>
+      <span class="sum-price"><span class="sum-label">總價</span><span class="sum-price-num mono">—</span></span>
+      <span class="sum-chevron" aria-hidden="true"></span>
+    </button>
+    <div class="sum-body" id="sum-body">
+    <div class="sum-grid mono">
+      <div><span class="sum-label">整車重量</span><b class="sum-weight">—</b></div>
+      <div><span class="sum-label">尺寸</span><b class="sum-size">—</b></div>
+      <div><span class="sum-label">Stack / Reach <button class="info-btn" aria-expanded="false" aria-controls="geo-info" title="什麼是 Stack / Reach？">?</button></span><b class="sum-geo">—</b></div>
+    </div>
+    <div class="geo-info" id="geo-info" hidden>
+      ${GEO_DIAGRAM}
+      <p><b>Stack</b>：五通（BB）中心到頭管頂端的<b>垂直</b>高度。越高 → 騎姿越直立、越舒適。</p>
+      <p><b>Reach</b>：五通中心到頭管頂端的<b>水平</b>距離。越長 → 身體越前伸、越有競賽感。</p>
+      <p class="muted">不同品牌的「56」大小可能差很多，比較車架實際大小時看 Stack / Reach 最準。</p>
+    </div>
+    <div class="sum-stats">${Object.entries(STAT_LABELS).map(([k, l]) => `
+      <div class="stat" data-stat="${k}"><span class="stat-label">${l}</span><span class="stat-bar"><i></i></span><span class="stat-val mono">0</span></div>`).join('')}
+    </div>
+    <details class="sum-spec"><summary>價格明細</summary><table class="price-table mono"></table></details>
+    <div class="cmp-bar">
+      <button class="cmp-add">＋ 加入比較</button>
+      <div class="cmp-chips"></div>
+      <button class="cmp-open" disabled>比較</button>
+    </div>
+    <p class="sum-note">價格、重量皆為參考值（approx）</p>
+    </div>`;
+
+  // 收合狀態（每位使用者自己的偏好，存不了也沒關係）
+  const top = root.querySelector('.sum-top');
+  const setCollapsed = (c) => {
+    root.classList.toggle('collapsed', c);
+    top.setAttribute('aria-expanded', String(!c));
+    try { localStorage.setItem('bikelab-summary-collapsed', c ? '1' : '0'); } catch {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('bikelab-summary-collapsed'); } catch {}
+  setCollapsed(saved === '1');
+  top.addEventListener('click', () => setCollapsed(!root.classList.contains('collapsed')));
+
+  const priceEl = root.querySelector('.sum-price-num');
+  const weightEl = root.querySelector('.sum-weight');
+  const info = root.querySelector('.geo-info');
+  const infoBtn = root.querySelector('.info-btn');
+  infoBtn.addEventListener('click', () => { info.hidden = !info.hidden; infoBtn.setAttribute('aria-expanded', String(!info.hidden)); });
+
+  const dialog = createCompareDialog();
+  root.querySelector('.cmp-add').addEventListener('click', () => {
+    const s = getState();
+    if (s.saved.length >= MAX_SAVED) return;
+    setState({ saved: [...s.saved, snapshot(s)] });
+  });
+  root.querySelector('.cmp-chips').addEventListener('click', (e) => {
+    const x = e.target.closest('[data-remove]');
+    if (x) setState({ saved: getState().saved.filter((_, i) => i !== +x.dataset.remove) });
+  });
+  root.querySelector('.cmp-open').addEventListener('click', () => dialog.open());
+
+  let last = null;
+  const render = (s) => {
+    const sum = computeSummary(s);
+    if (!sum) return;
+    root.querySelector('.sum-brand').replaceChildren(brandEl(sum.bike.brand));
+    root.querySelector('.sum-model').textContent = sum.bike.model;
+    tweenNumber(priceEl, last?.price ?? sum.price, sum.price, NT);
+    tweenNumber(weightEl, last?.weight ?? sum.weight, sum.weight, kg);
+    root.querySelector('.sum-size').textContent = sum.size.label;
+    root.querySelector('.sum-geo').textContent = `${sum.size.geometry.stack} / ${sum.size.geometry.reach}`;
+    for (const [k, v] of Object.entries(sum.stats)) {
+      const row = root.querySelector(`[data-stat="${k}"]`);
+      row.querySelector('i').style.width = `${v * 10}%`;
+      row.querySelector('.stat-val').textContent = v;
+    }
+    root.querySelector('.price-table').innerHTML = priceRows(sum, s);
+
+    const full = s.saved.length >= MAX_SAVED;
+    const add = root.querySelector('.cmp-add');
+    add.disabled = full;
+    add.textContent = full ? '比較清單已滿' : '＋ 加入比較';
+    root.querySelector('.cmp-chips').innerHTML = s.saved.map((x, i) => `<span class="cmp-chip">${'AB'[i]} · ${bikeById(x.bikeId).model} ${x.sizeLabel}<button data-remove="${i}" aria-label="移除">×</button></span>`).join('');
+    root.querySelector('.cmp-open').disabled = s.saved.length === 0;
+    if (dialog.isOpen()) dialog.render();
+    last = sum;
+  };
+  subscribe(render);
+  render(getState());
+}
+
+const snapshot = (s) => ({ bikeId: s.bikeId, sizeLabel: s.sizeLabel, build: { ...s.build }, tireWidth: s.tireWidth, colorIndex: s.colorIndex, finishId: s.finishId });
+
+/** 價格明細：車架組＋每項零件（名稱、重量、價格）＋合計 */
+function priceRows(sum, s) {
+  const rows = [[`車架組`, `${sum.bike.model} · ${sum.size.label}（車架＋前叉＋座管）`, sum.frameWeight, sum.bike.basePrice]];
+  for (const x of sum.items) {
+    const name = x.part ? x.part.name + (x.category.id === 'tires' ? ` · ${s.tireWidth}c × 2` : '') : '—';
+    rows.push([x.category.name, name, x.weight, x.price]);
+  }
+  return `<thead><tr><th>項目</th><th>內容</th><th>重量</th><th>價格</th></tr></thead><tbody>` +
+    rows.map(([k, n, w, p]) => `<tr><th>${k}</th><td>${n}</td><td>${w ? w + ' g' : '—'}</td><td>${p ? NT(p) : 'NT$ 0'}</td></tr>`).join('') +
+    `</tbody><tfoot><tr><th colspan="2">合計</th><td>${kg(sum.weight)}</td><td>${NT(sum.price)}</td></tr></tfoot>`;
+}
+
+/* =====================================================================
+ * 比較視窗：組合比較（價格/重量/指標/零件）＋幾何比較（Stack/Reach 散點圖＋表格）
+ * ===================================================================== */
+function createCompareDialog() {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'cmp-dialog';
+  dlg.innerHTML = `<div class="cmp-wrap">
+    <header class="cmp-header"><h2>組合比較</h2><button class="cmp-close" aria-label="關閉">×</button></header>
+    <div class="cmp-cols"></div>
+    <section class="geo-cmp">
+      <h3>幾何比較</h3>
+      <div class="geo-pick"><label>A <select data-geo="0"></select></label><label>B <select data-geo="1"></select></label></div>
+      <div class="geo-body"></div>
+    </section></div>`;
+  document.body.append(dlg);
+  let geoSel = null; // [{bikeId, sizeLabel}, {…}]
+
+  dlg.querySelector('.cmp-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+    const apply = e.target.closest('[data-apply]');
+    if (apply) {
+      const x = columns()[+apply.dataset.apply];
+      setState({ bikeId: x.bikeId, sizeLabel: x.sizeLabel, build: { ...x.build }, tireWidth: x.tireWidth, colorIndex: x.colorIndex, finishId: x.finishId });
+      dlg.close();
+    }
+  });
+  dlg.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-geo]');
+    if (!sel) return;
+    const [bikeId, sizeLabel] = sel.value.split('|');
+    geoSel[+sel.dataset.geo] = { bikeId, sizeLabel };
+    renderGeo();
+  });
+
+  /** 有 2 組 → A vs B；只有 1 組 → 已存 vs 目前 */
+  const columns = () => {
+    const s = getState();
+    return s.saved.length >= 2 ? s.saved.slice(0, 2) : [...s.saved, { ...snapshot(s), current: true }];
+  };
+
+  function render() {
+    const cols = columns();
+    const sums = cols.map((c) => computeSummary(c));
+    const [a, b] = sums;
+    const delta = b && a ? `<div class="cmp-delta mono">
+        <div><span class="sum-label">價差（B − A）</span><b class="${b.price > a.price ? 'up' : 'down'}">${signed(b.price - a.price)}</b></div>
+        <div><span class="sum-label">重量差</span><b class="${b.weight > a.weight ? 'up' : 'down'}">${signed(b.weight - a.weight, ' g')}</b></div>
+        ${Object.keys(STAT_LABELS).map((k) => `<div><span class="sum-label">${STAT_LABELS[k]}</span><b>${signed(b.stats[k] - a.stats[k])}</b></div>`).join('')}
+      </div>` : '';
+    dlg.querySelector('.cmp-cols').innerHTML = `<div class="cmp-grid">${sums.map((sum, i) => {
+      const c = cols[i];
+      const color = sum.bike.colors[c.colorIndex];
+      const finish = DATA.finishes.find((f) => f.id === c.finishId);
+      return `<article class="cmp-col">
+        <div class="cmp-tag">${c.current ? '目前組合' : 'AB'[i]}</div>
+        <div class="brand">${sum.bike.brand}</div><h4>${sum.bike.model} · ${sum.size.label}</h4>
+        <div class="cmp-color"><span class="swatch-mini" style="--c1:${color.primary};--c2:${color.secondary}"></span>${finish.usesColor ? color.name : finish.name}</div>
+        <div class="cmp-price mono">${NT(sum.price)}</div><div class="mono muted">${kg(sum.weight)}</div>
+        <div class="sum-stats">${Object.entries(sum.stats).map(([k, v]) => `<div class="stat"><span class="stat-label">${STAT_LABELS[k]}</span><span class="stat-bar"><i style="width:${v * 10}%"></i></span><span class="stat-val mono">${v}</span></div>`).join('')}</div>
+        <ul class="cmp-parts">${sum.items.map((x) => `<li><span>${x.category.name}</span>${x.part?.name ?? '—'}${x.category.id === 'tires' ? ` ${c.tireWidth}c` : ''}</li>`).join('')}</ul>
+        ${c.current ? '' : `<button class="rec-btn" data-apply="${i}">套用此組合</button>`}
+      </article>`;
+    }).join('')}</div>${delta}`;
+
+    if (!geoSel) {
+      geoSel = cols.map((c) => ({ bikeId: c.bikeId, sizeLabel: c.sizeLabel }));
+      if (geoSel.length < 2 || (geoSel[0].bikeId === geoSel[1].bikeId && geoSel[0].sizeLabel === geoSel[1].sizeLabel)) {
+        const bk = bikeById(geoSel[0].bikeId), i = bk.sizes.findIndex((z) => z.label === geoSel[0].sizeLabel);
+        geoSel[1] = { bikeId: bk.id, sizeLabel: (bk.sizes[i + 1] ?? bk.sizes[i - 1]).label }; // 同一組 → B 預設相鄰尺寸
+      }
+    }
+    const opts = DATA.bikes.flatMap((bk) => bk.sizes.map((z) => `<option value="${bk.id}|${z.label}">${bk.model} · ${z.label}</option>`)).join('');
+    dlg.querySelectorAll('[data-geo]').forEach((sel, i) => { sel.innerHTML = opts; sel.value = `${geoSel[i].bikeId}|${geoSel[i].sizeLabel}`; });
+    renderGeo();
+  }
+
+  function renderGeo() {
+    const picks = geoSel.map((g) => { const bike = bikeById(g.bikeId); return { bike, size: sizeOf(bike, g.sizeLabel) }; });
+    dlg.querySelector('.geo-body').innerHTML = geoChart(picks) + geoTable(picks);
+  }
+
+  return {
+    open() { geoSel = null; render(); dlg.showModal(); },
+    isOpen: () => dlg.open,
+    render,
+  };
+}
+
+/** Stack(y) / Reach(x) 散點圖：畫出涉及車款的所有尺寸，標示 A、B */
+function geoChart(picks) {
+  const W = 860, H = 300, pad = { l: 48, r: 20, t: 22, b: 36 };
+  const bikes = [...new Map(picks.map((p) => [p.bike.id, p.bike])).values()];
+  const all = bikes.flatMap((b) => b.sizes.map((s) => s.geometry));
+  const rx = [Math.min(...all.map((g) => g.reach)) - 8, Math.max(...all.map((g) => g.reach)) + 8];
+  const ry = [Math.min(...all.map((g) => g.stack)) - 12, Math.max(...all.map((g) => g.stack)) + 12];
+  const X = (v) => pad.l + ((v - rx[0]) / (rx[1] - rx[0])) * (W - pad.l - pad.r);
+  const Y = (v) => H - pad.b - ((v - ry[0]) / (ry[1] - ry[0])) * (H - pad.t - pad.b);
+  const ticks = (lo, hi, step) => { const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(v); return out; };
+  const series = ['var(--accent)', 'var(--text)'];
+  let svg = `<svg viewBox="0 0 ${W} ${H}" class="geo-chart" role="img" aria-label="Stack Reach 比較圖">`;
+  svg += ticks(rx[0], rx[1], 10).map((v) => `<line x1="${X(v)}" x2="${X(v)}" y1="${pad.t}" y2="${H - pad.b}" class="grid"/><text x="${X(v)}" y="${H - pad.b + 14}" class="tick" text-anchor="middle">${v}</text>`).join('');
+  svg += ticks(ry[0], ry[1], 20).map((v) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${pad.l - 6}" y="${Y(v) + 3}" class="tick" text-anchor="end">${v}</text>`).join('');
+  svg += `<text x="${W - pad.r}" y="${H - 4}" class="axis" text-anchor="end">Reach (mm) →</text><text x="${pad.l}" y="${pad.t - 2}" class="axis">↑ Stack (mm)</text>`;
+  bikes.forEach((b, i) => {
+    const col = series[i];
+    svg += `<polyline points="${b.sizes.map((s) => `${X(s.geometry.reach)},${Y(s.geometry.stack)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="1.5" opacity=".45"/>`;
+    svg += b.sizes.map((s) => `<circle cx="${X(s.geometry.reach)}" cy="${Y(s.geometry.stack)}" r="3" fill="${col}" opacity=".45"><title>${b.model} ${s.label}：${s.geometry.stack} / ${s.geometry.reach}</title></circle>`).join('');
+  });
+  picks.forEach((p, i) => {
+    const col = series[bikes.indexOf(p.bike)];
+    const x = X(p.size.geometry.reach), y = Y(p.size.geometry.stack);
+    svg += `<circle cx="${x}" cy="${y}" r="7" fill="var(--surface)" stroke="${col}" stroke-width="2.5"/><text x="${x + 10}" y="${y + (i ? 14 : -8)}" class="pt-label" fill="${col}">${'AB'[i]} · ${p.size.label}</text>`;
+  });
+  svg += '</svg>';
+  const legend = bikes.map((b, i) => `<span><i style="background:${series[i]}"></i>${b.model}</span>`).join('');
+  return `<div class="geo-legend">${legend}</div>${svg}`;
+}
+
+const GEO_ROWS = [['stack', 'Stack', 'mm'], ['reach', 'Reach', 'mm'], ['headAngle', '頭管角', '°'], ['seatAngle', '座管角', '°'], ['topTube', '有效上管', 'mm'], ['seatTube', '座管長', 'mm'], ['headTube', '頭管長', 'mm'], ['chainstay', '後下叉', 'mm'], ['wheelbase', '軸距', 'mm'], ['bbDrop', 'BB Drop', 'mm'], ['forkRake', '前叉偏移', 'mm']];
+function geoTable([a, b]) {
+  return `<table class="geo-table mono"><thead><tr><th></th><th>A · ${a.bike.model} ${a.size.label}</th><th>B · ${b.bike.model} ${b.size.label}</th><th>B − A</th></tr></thead><tbody>${GEO_ROWS.map(([k, label, u]) => {
+    const d = +(b.size.geometry[k] - a.size.geometry[k]).toFixed(2);
+    return `<tr><th>${label}</th><td>${a.size.geometry[k]}${u}</td><td>${b.size.geometry[k]}${u}</td><td class="${d ? 'hl' : 'muted'}">${d > 0 ? '+' : ''}${d}${u}</td></tr>`;
+  }).join('')}</tbody></table>`;
+}
