@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { getCarbonTextures } from './textures.js';
-import { sweep, shaped, lerp, metalMaterial, PART_BUILDERS, buildShifters, buildShoes, tireOuterR, mergeByMaterial, CRANK_PHI, CRANK_LEN } from './parts.js';
+import { sweep, shaped, lerp, metalMaterial, PART_BUILDERS, buildShifters, buildShoes, buildComputer, tireOuterR, mergeByMaterial, CRANK_PHI, CRANK_LEN, BEAD_R } from './parts.js';
 import { reducedMotion } from './setupScene.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -72,6 +72,9 @@ function applyLook(mats, look) {
     specularIntensity: raw ? 0.6 : 0.35, // 底層高光收斂，主要反射交給 clearcoat
     clearcoat: finish.clearcoat,
     clearcoatRoughness: finish.clearcoatRoughness,
+    sheen: raw ? 0.25 : 0.4,          // 邊緣高光（掠射角變亮）：暗色車漆的輪廓也看得清楚
+    sheenRoughness: 0.32,
+    sheenColor: new THREE.Color(raw ? '#8a8a90' : '#d8d8dc'),
   });
   m.normalScale.set(0.8, 0.8);
   m.needsUpdate = true;
@@ -116,79 +119,122 @@ function buildProceduralFrame(bike, size, mats) {
   const prof = s.tubeProfile;
   const K = 1.15; // 整體管徑係數
   const dtw = s.downTubeWidth * MM * K, ttw = s.topTubeWidth * MM * K;
+  // 三鐵車：管件前後方向很深（大面積翼型）、側向很窄 → 深度放大、寬度收窄
+  const TD = (s.tri ? 1.32 : 1) * (s.depthScale ?? 1), TW = (s.tri ? 0.8 : 1) * (s.widthScale ?? 1); // depthScale：管型深淺（爬坡車淺、空力車深）
+  const dep = (arr) => arr.map((v) => v * TD), lat = (arr) => arr.map((v) => v * TW);
 
   // ---- 頭管（錐形：下粗上細）----
   const htA = p.htTop.clone().addScaledVector(p.steer, -0.012);
   const htB = p.htBot.clone().addScaledVector(p.steer, 0.012);
   add(sweep([htA, htA.clone().lerp(htB, 0.5), htB], {
     profile: aero ? 'aero' : 'round',
-    depth: s.tri ? [0.07, 0.092] : aero ? [0.058, 0.074] : [0.046, 0.058],
+    depth: s.tri ? [0.082, 0.11] : aero ? [0.058, 0.074] : [0.046, 0.058],
     width: aero ? [0.040, 0.050] : [0.044, 0.056],
     seg: 24, flare: { start: [1.08, 0.2], end: [1.14, 0.25] }, // 下端外擴銜接叉肩
   }));
+  if (s.noseCone) {
+    // Tarmac SL8「Speed Sniffer」：頭管前方往前突出的鼻錐，前緣尖銳，轉向管位於加長頭管的後側
+    const nA = p.htTop.clone().addScaledVector(p.steer, 0.004).addScaledVector(p.steerN, 0.022);
+    const nB = p.htBot.clone().addScaledVector(p.steer, -0.006).addScaledVector(p.steerN, 0.034);
+    add(sweep([nA, nA.clone().lerp(nB, 0.5).addScaledVector(p.steerN, 0.004), nB], { profile: 'blade', depth: [0.05, 0.068, 0.074], width: [0.034, 0.042, 0.05], seg: 24, flare: { end: [1.06, 0.2] } }));
+  }
+  if (s.integratedFork) {
+    // 一體式前叉：叉肩做成頭管的延伸（同截面、平順收進叉腿），看不到明顯的叉肩分界
+    add(sweep([p.htBot.clone().addScaledVector(p.steer, -0.03), p.htBot.clone().addScaledVector(p.steer, 0.028)], { profile: aero ? 'aero' : 'round', depth: [0.078, 0.07], width: [0.056, 0.09], seg: 16 }));
+  }
 
   // ---- 上管 ----
   const ttA = p.htTop.clone().addScaledVector(p.steer, 0.024).addScaledVector(p.steerN, -0.008); // 起點略在轉向軸後方，端蓋藏進頭管
-  const ttEnd = s.seatTubeCutout ? p.seatJ.clone().add(V(-0.07, -0.028)) : p.seatJ.clone();
-  add(sweep(shaped(ttA, ttEnd, [[0.5, 0.006]]), {
+  // 上管尾端：IsoFlow 往後延伸成座管懸臂；Compact（TCR）在座管較低處接上，後三角變小
+  const ttEnd = s.seatTubeCutout ? p.seatJ.clone().add(V(-0.085, -0.02))
+    : s.compactRear ? p.seatDir.clone().multiplyScalar(p.seatLen * 0.8) : p.seatJ.clone();
+  // Beam（無座管）：上管就是承受座桿的主樑，越往後越粗
+  add(sweep(shaped(ttA, ttEnd, [[0.5, s.beam ? 0.01 : 0.006]]), {
     profile: aero ? 'aero' : 'round',
-    depth: aero ? [ttw * 1.3, ttw * 0.95, ttw * 0.8] : [ttw * 1.2, ttw * 0.88, ttw * 0.8],
-    width: aero ? [ttw * 0.85, ttw * 0.7, ttw * 0.62] : [ttw * 1.0, ttw * 0.85, ttw * 0.8],
-    seg: 64, flare: { start: [1.55, 0.16], end: [1.35, 0.14] },
+    depth: dep(s.beam ? [ttw * 1.15, ttw * 1.05, ttw * 1.25] : aero ? [ttw * 1.3, ttw * 0.95, ttw * 0.8] : [ttw * 1.2, ttw * 0.88, ttw * 0.8]),
+    width: lat(aero ? [ttw * 0.85, ttw * 0.7, ttw * 0.62] : [ttw * 1.0, ttw * 0.85, ttw * 0.8]),
+    seg: 64, flare: { start: [1.55, 0.16], end: s.beam ? [1, 0.1] : [1.35, 0.14] }, // Beam 尾端接主樑尾段，不外擴
   }));
 
   // ---- 下管（略帶弧度，靠 BB 端最粗）----
   const dtA = p.htTop.clone().addScaledVector(p.steer, p.g.headTube * MM * 0.72).addScaledVector(p.steerN, -0.01);
   const dtB = V(0.005, 0.012);
+  const dtProf = s.downTubeProfile ?? prof;
   add(sweep(shaped(dtA, dtB, [[0.45, -0.01]]), {
-    profile: prof,
-    depth: prof === 'aero' ? [dtw * 0.95, dtw * 0.9, dtw] : prof === 'flat' ? [dtw * 0.75, dtw * 0.72, dtw * 0.8] : [dtw * 0.82, dtw * 0.86, dtw * 0.95],
-    width: prof === 'aero' ? [dtw * 0.62, dtw * 0.6, dtw * 0.75] : prof === 'flat' ? [dtw * 0.82, dtw * 0.85, dtw * 0.95] : [dtw * 0.8, dtw * 0.85, dtw * 1.0],
+    profile: dtProf,
+    depth: dep(dtProf === 'aero' ? [dtw * 0.95, dtw * 0.9, dtw] : dtProf === 'flat' ? [dtw * 0.75, dtw * 0.72, dtw * 0.8] : [dtw * 0.82, dtw * 0.86, dtw * 0.95]),
+    width: lat(dtProf === 'aero' ? [dtw * 0.62, dtw * 0.6, dtw * 0.75] : dtProf === 'flat' ? [dtw * 0.82, dtw * 0.85, dtw * 0.95] : [dtw * 0.8, dtw * 0.85, dtw * 1.0]).map((v) => v * (s.downTubeWide ?? 1)),
     seg: 64, flare: { start: [1.5, 0.17], end: [1.3, 0.12] },
   }));
 
   // ---- 座管（空力車沿後輪微彎）----
-  const stTop = p.seatJ.clone().addScaledVector(p.seatDir, 0.01);
-  add(sweep(shaped(V(0, 0), stTop, s.tri ? [[0.3, -0.022], [0.68, -0.01]] : aero ? [[0.32, -0.012], [0.7, -0.004]] : [[0.5, -0.002]]), {
+  // ISP（一體式座管）：座管直接延伸到坐墊下方，上面只接一個座管帽
+  const stTop = s.isp ? p.postTop.clone().addScaledVector(p.seatDir, -0.07) : p.seatJ.clone().addScaledVector(p.seatDir, 0.01);
+  if (!s.beam) add(sweep(shaped(V(0, 0), stTop, s.tri ? [[0.3, -0.022], [0.68, -0.01]] : aero ? [[0.32, -0.012], [0.7, -0.004]] : [[0.5, -0.002]]), {
     profile: aero ? 'aero' : 'round',
-    depth: s.tri ? [0.062, 0.05, 0.044] : aero ? [0.05, 0.042, 0.04] : [0.042, 0.036, 0.034],
-    width: aero ? [0.036, 0.028, 0.03] : [0.04, 0.034, 0.033],
+    depth: (s.tri ? [0.078, 0.064, 0.056] : aero ? [0.05, 0.042, 0.04] : [0.042, 0.036, 0.034]).map((v) => v * (s.seatTubeScale ?? 1)),
+    width: (aero ? [0.036, 0.028, 0.03] : [0.04, 0.034, 0.033]).map((v) => v * (s.seatTubeScale ?? 1)),
     seg: 56, flare: { start: [1.45, 0.16], end: [1.18, 0.1] },
   }));
 
-  // ---- 座桿 ----
-  add(sweep([p.seatJ.clone().addScaledVector(p.seatDir, -0.05), p.postTop], {
-    profile: aero ? 'aero' : 'round',
-    depth: aero ? 0.036 : 0.0272, width: aero ? 0.022 : 0.0272, seg: 4,
-  }));
+  // ---- 座桿（ISP 則是座管帽；一般車架在座管頂端有座管束，整合式束環的車架看不到） ----
+  if (s.isp) {
+    add(sweep([stTop.clone().addScaledVector(p.seatDir, -0.03), p.postTop], { profile: 'aero', depth: [0.04, 0.034], width: [0.03, 0.026], seg: 6 }), mats.accent);
+  } else {
+    add(sweep([p.seatJ.clone().addScaledVector(p.seatDir, -0.05), p.postTop], {
+      profile: aero ? 'aero' : 'round',
+      depth: aero ? 0.036 : 0.0272, width: aero ? 0.022 : 0.0272, seg: 4,
+    }));
+    if (!s.integratedClamp && !s.beam && !s.seatTubeCutout) {
+      const clamp = new THREE.Mesh(new THREE.CylinderGeometry(aero ? 0.024 : 0.019, aero ? 0.024 : 0.019, 0.014, 24), mats.accent);
+      clamp.position.copy(stTop.clone().addScaledVector(p.seatDir, -0.004));
+      clamp.quaternion.setFromUnitVectors(V(0, 1, 0), p.seatDir);
+      clamp.scale.set(aero ? 1.25 : 1, 1, aero ? 0.75 : 1);
+      clamp.castShadow = true;
+      frame.add(clamp);
+    }
+  }
 
   // ---- 座管頂端接點（平滑銜接）----
   const ttDir = ttEnd.clone().sub(ttA).normalize();
+  if (s.beam) {
+    // 主樑尾端：越過座桿後收成圓頭，座桿從這裡插入
+    add(sweep([ttEnd.clone().addScaledVector(ttDir, -0.04), ttEnd.clone().addScaledVector(ttDir, 0.035)], { profile: 'aero', depth: [ttw * 1.25 * TD, ttw * 0.85 * TD], width: [ttw * 0.6 * TW, ttw * 0.5 * TW], seg: 12 }));
+  }
 
   // ---- IsoFlow 式開孔：上管延伸到座管後方，下方以連桿封出孔洞 ----
   let ssStart;
   if (s.seatTubeCutout) {
-    const link = p.seatDir.clone().multiplyScalar(p.seatLen * 0.68);
-    add(sweep(shaped(ttEnd, link, [[0.5, 0.012]]), { profile: 'aero', depth: 0.026, width: 0.024, seg: 24, flare: { start: [1.2, 0.2], end: [1.6, 0.25] } }));
+    // IsoFlow：座管上段變成懸臂（座管頂端與上管尾端之間是大開孔），後上叉接到下方連桿
+    const link = p.seatDir.clone().multiplyScalar(p.seatLen * 0.56);
+    add(sweep(shaped(ttEnd, link, [[0.5, 0.016]]), { profile: 'aero', depth: [0.03, 0.026, 0.03], width: 0.026, seg: 24, flare: { start: [1.2, 0.2], end: [1.6, 0.25] } }));
     // 上管尾端轉進連桿處的平滑轉角
     add(sweep([ttEnd.clone().addScaledVector(ttDir, -0.03), ttEnd.clone().add(V(-0.008, -0.004)), ttEnd.clone().lerp(link, 0.18)], { profile: 'aero', depth: [ttw * 0.85, 0.034, 0.028], width: [ttw * 0.62, 0.028, 0.025], seg: 18 }));
-    ssStart = ttEnd;
+    ssStart = link.clone().add(V(-0.01, 0.004));
+  } else if (s.compactRear) {
+    ssStart = ttEnd.clone().add(V(-0.012, -0.004));
   } else {
     const f = s.droppedSeatstay ? s.seatstayDrop : 0.97;
     ssStart = p.seatDir.clone().multiplyScalar(p.seatLen * f).add(V(-0.008, 0));
   }
 
   // ---- 後上叉、後下叉（左右各一）----
-  const wave = s.wavyForks ? 0.006 : 0;
+  const wave = s.wavyForks ? (s.onda ? 0.013 : 0.006) : 0; // Onda：明顯的 S 形波浪
   for (const side of [1, -1]) {
-    const heavy = s.asymmetric && side === DRIVE ? 1.22 : 1;
+    const heavy = (s.asymmetric && side === DRIVE ? 1.22 : 1) * (s.beam ? 1.35 : 1); // Beam 車只靠後下叉撐住後輪
     const zs = (z) => V(0, 0, z * side);
     const drop = p.rear.clone().add(V(0.008, 0.012)).add(zs(0.064));
 
     const ssA = ssStart.clone().add(zs(0.012));
-    const ssPts = shaped(ssA, drop, s.wavyForks ? [[0.35, wave * 0.6], [0.7, -wave * 0.6]] : [[0.5, 0.004]]);
+    let ssPts = shaped(ssA, drop, s.wavyForks ? [[0.35, wave * 0.6], [0.7, -wave * 0.6]] : [[0.5, 0.004]]);
+    if (s.horizontalStays) {
+      // 水平後上叉：從後勾往上，接近座管高度時急轉成水平，再接到座管
+      const cornerX = drop.x + 0.05;
+      ssPts = [ssA, V(lerp(ssA.x, cornerX, 0.5), ssA.y - 0.004), V(cornerX + 0.01, ssA.y - 0.012), V(cornerX - 0.012, ssA.y - 0.05), V(drop.x + 0.012, lerp(ssA.y, drop.y, 0.6)), drop];
+    }
     ssPts.forEach((q, i) => { if (i > 0 && i < ssPts.length - 1) q.z = side * lerp(0.012, 0.064, i / (ssPts.length - 1)) * 1.15; });
-    add(sweep(ssPts, { profile: aero ? 'aero' : 'round', depth: [0.02, 0.016, 0.013], width: [0.016, 0.013, 0.011], seg: 56, flare: { start: [1.55, 0.2], end: [1.3, 0.12] } }));
+    const ssK = (s.slimStays ? 0.78 : 1) * (s.asymmetric && side === DRIVE ? 1.15 : 1);
+    if (!s.beam) add(sweep(ssPts, { profile: aero ? 'aero' : 'round', depth: [0.02 * ssK, 0.016 * ssK, 0.013 * ssK], width: [0.016 * ssK, 0.013 * ssK, 0.011], seg: 56, flare: { start: [1.55, 0.2], end: [1.3, 0.12] } }));
 
     const csA = V(-0.02, 0.008).add(zs(0.04));
     const csPts = shaped(csA, drop.clone().add(V(0, -0.012)), s.wavyForks ? [[0.3, -wave], [0.62, wave]] : [[0.45, 0.006]]);
@@ -214,8 +260,12 @@ function buildProceduralFrame(bike, size, mats) {
     profile: 'round', depth: [dtw * 0.95, 0.056, 0.044, 0.034], width: [dtw * 0.95, 0.078, 0.084, 0.088], seg: 40,
     flare: { start: [0.95, 0.25] },
   }));
+  if (s.bbKeel) {
+    // Dogma F「Aero-Keel」：五通往前延伸的粗壯龍骨，沿下管底部收尖
+    add(sweep([V(-0.02, -0.004), V(0.03, -0.012), V(0.09, 0.0), V(0.15, 0.03)], { profile: 'aero', depth: [0.07, 0.074, 0.06, 0.05], width: [0.09, 0.08, 0.06, 0.05], seg: 32, flare: { end: [0.9, 0.3] } }));
+  }
   // 座管根部包覆五通上緣
-  add(sweep([V(-0.006, 0.004), V(0, 0).addScaledVector(stDir, 0.07)], { profile: aero ? 'aero' : 'round', depth: [0.06, 0.046], width: [0.07, 0.04], seg: 16, flare: { end: [0.9, 0.4] } }));
+  if (!s.beam) add(sweep([V(-0.006, 0.004), V(0, 0).addScaledVector(stDir, 0.07)], { profile: aero ? 'aero' : 'round', depth: [0.06, 0.046], width: [0.07, 0.04], seg: 16, flare: { end: [0.9, 0.4] } }));
 
   // ---- 前叉 ----
   const crown = p.htBot.clone().addScaledVector(p.steer, -0.03); // 叉肩從頭管內部長出
@@ -223,13 +273,18 @@ function buildProceduralFrame(bike, size, mats) {
     const tip = p.front.clone().add(V(0, 0, side * 0.054));
     const a = crown.clone().add(V(0, 0, side * 0.012));
     const pts = s.wavyForks
-      ? shaped(a, tip, [[0.12, 0], [0.4, 0.005], [0.68, -0.004], [0.88, 0.002]])
+      ? (s.onda ? shaped(a, tip, [[0.12, 0], [0.36, 0.013], [0.64, -0.012], [0.87, 0.006]]) : shaped(a, tip, [[0.12, 0], [0.4, 0.005], [0.68, -0.004], [0.88, 0.002]]))
       : shaped(a, tip, [[0.12, 0], [0.55, -0.004], [0.85, 0.002]]);
     pts.forEach((q, i) => { if (i > 0 && i < pts.length - 1) q.z = side * (i === 1 ? 0.03 : lerp(0.042, 0.054, (i - 1) / (pts.length - 2))); });
-    add(sweep(pts, { profile: aero ? 'aero' : 'round', depth: s.tri ? [0.064, 0.046, 0.03] : aero ? [0.05, 0.034, 0.022] : [0.042, 0.028, 0.02], width: [0.03, 0.02, 0.014], seg: 56, flare: { start: [1.3, 0.16], end: [1.25, 0.1] } }));
-    const tipBox = new THREE.Mesh(new RoundedBoxGeometry(0.026, 0.028, 0.01, 3, 0.0045), mats.frame);
-    tipBox.position.copy(tip); tipBox.castShadow = true;
-    frame.add(tipBox);
+    add(sweep(pts, { profile: aero ? 'aero' : 'round', depth: s.tri ? [0.078, 0.054, 0.032] : aero ? [0.05, 0.034, 0.022] : [0.042, 0.028, 0.02], width: [0.03, 0.02, 0.014], seg: 56, flare: { start: [1.3, 0.16], end: [1.25, 0.1] } }));
+    if (s.dropoutCovers) {
+      // 前叉後勾護蓋：把貫通軸頭包起來的水滴形整流罩
+      add(sweep([tip.clone().add(V(0.024, 0.012, side * 0.004)), tip.clone().add(V(-0.026, -0.006, side * 0.006))], { profile: 'aero', depth: [0.03, 0.05], width: [0.016, 0.02], seg: 12 }));
+    } else {
+      const tipBox = new THREE.Mesh(new RoundedBoxGeometry(0.026, 0.028, 0.01, 3, 0.0045), mats.frame);
+      tipBox.position.copy(tip); tipBox.castShadow = true;
+      frame.add(tipBox);
+    }
   }
 
   // ---- 三鐵：上管前段的補給盒（bento box）、五通上方的整合收納盒 ----
@@ -250,18 +305,35 @@ function buildProceduralFrame(bike, size, mats) {
   }
 
   // ---- 轉向管上的墊圈＋上蓋（配色副色）----
-  const spacer = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.02, 0.025, 28), s.integratedCockpit ? mats.frame : mats.accent);
-  spacer.position.copy(p.htTop).addScaledVector(p.steer, -0.0125);
-  spacer.rotation.z = -(Math.PI / 2 - p.ha);
-  spacer.castShadow = true;
-  frame.add(spacer);
+  if (s.dSpacer) {
+    // D 形豎管與墊圈（後側平切），兩片墊圈中間有細縫
+    for (const k of [0, 1]) add(sweep([p.htTop.clone().addScaledVector(p.steer, -0.0125 * k - 0.0005), p.htTop.clone().addScaledVector(p.steer, -0.0125 * (k + 1) + 0.0005)], { profile: 'aero', depth: 0.042, width: 0.036, seg: 2 }), mats.accent);
+  } else {
+    const spacer = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.02, 0.025, 28), s.integratedCockpit ? mats.frame : mats.accent);
+    spacer.position.copy(p.htTop).addScaledVector(p.steer, -0.0125);
+    spacer.rotation.z = -(Math.PI / 2 - p.ha);
+    spacer.castShadow = true;
+    frame.add(spacer);
+  }
 
-  // ---- 輪軸（金屬）----
+  if (s.tri) {
+    // 三鐵：座管後方、五通上方的整合式後煞車／儲物整流罩
+    const back = V(-Math.sin(p.sa), -Math.cos(p.sa));
+    const k0 = p.seatDir.clone().multiplyScalar(0.05).addScaledVector(back, 0.03), k1 = p.seatDir.clone().multiplyScalar(0.19).addScaledVector(back, 0.022);
+    add(sweep([k0, k0.clone().lerp(k1, 0.5).addScaledVector(back, 0.006), k1], { profile: 'aero', depth: [0.05, 0.062, 0.04], width: [0.05, 0.054, 0.04], seg: 24, flip: true, flare: { start: [0.9, 0.25], end: [0.85, 0.3] } }));
+  }
+
+  // ---- 輪軸（金屬）＋非傳動側的貫通軸把手 ----
   const axleMat = metalMaterial('#2a2a2a', 0.35);
   for (const [pt, w] of [[p.rear, 0.15], [p.front, 0.12]]) {
     const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, w, 12), axleMat);
     axle.rotation.x = Math.PI / 2; axle.position.copy(pt);
     frame.add(axle);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.006, 20), axleMat);
+    cap.rotation.x = Math.PI / 2; cap.position.copy(pt).add(V(0, 0, -w / 2 - 0.002));
+    const lever = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.008, 0.005, 2, 0.002), axleMat);
+    lever.position.copy(pt).add(V(-0.022, 0.006, -w / 2 - 0.005)); lever.rotation.z = 0.25;
+    frame.add(cap, lever);
   }
   mergeByMaterial(frame); // 減少 draw call
   mats.paintMeshes = [];
@@ -349,8 +421,18 @@ function tween(ms, fn) {
   return new Promise((res) => {
     if (reducedMotion) { fn(1); res(); return; }
     const t0 = performance.now();
-    const step = (now) => { const k = Math.min(1, (now - t0) / ms); fn(k); k < 1 ? requestAnimationFrame(step) : res(); };
-    requestAnimationFrame(step);
+    // 用 performance.now()（rAF 的時間戳在部分環境與 performance.now 不同步，可能讓動畫卡住）
+    // rAF 為主；另以 setTimeout 備援（背景分頁或無頭瀏覽器 rAF 可能暫停，動畫不能因此卡住）
+    let done = false, raf = 0, to = 0;
+    const step = () => {
+      cancelAnimationFrame(raf); clearTimeout(to);
+      if (done) return;
+      const k = Math.min(1, Math.max(0, (performance.now() - t0) / ms));
+      fn(k);
+      if (k >= 1) { done = true; res(); return; }
+      raf = requestAnimationFrame(step); to = setTimeout(step, 50);
+    };
+    raf = requestAnimationFrame(step); to = setTimeout(step, 50);
   });
 }
 function setOpacity(root, a) {
@@ -376,6 +458,31 @@ function hexKey() {
   short.rotation.z = Math.PI / 2; short.position.set(0.011, 0.07, 0);
   g.add(long, short);
   return g;
+}
+/** 落地式打氣筒：底座、筒身、壓力錶、T 形握把（handle 會上下打氣）、氣嘴頭與軟管 */
+function floorPump(base, valve) {
+  const g = new THREE.Group();
+  const body = new THREE.MeshPhysicalMaterial({ color: '#d9381e', metalness: 0.4, roughness: 0.35, clearcoat: 0.6 });
+  const dark = new THREE.MeshPhysicalMaterial({ color: '#1b1b1d', roughness: 0.6 });
+  const steel = new THREE.MeshPhysicalMaterial({ color: '#b9bcc0', metalness: 1, roughness: 0.25 });
+  const mesh = (geo, mat, pos) => { const m = new THREE.Mesh(geo, mat); m.position.copy(pos); m.castShadow = true; g.add(m); return m; };
+  const H = 0.58;
+  mesh(new THREE.BoxGeometry(0.2, 0.016, 0.05), dark, V(base.x, base.y + 0.008, base.z));                 // 底座踏板
+  mesh(new THREE.CylinderGeometry(0.019, 0.022, H, 20), body, V(base.x, base.y + H / 2 + 0.016, base.z));  // 筒身
+  const gauge = mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.014, 24), dark, V(base.x, base.y + 0.07, base.z + 0.03));
+  gauge.rotation.x = Math.PI / 2;
+  mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.002, 24), new THREE.MeshBasicMaterial({ color: '#f4f2ec' }), V(base.x, base.y + 0.07, base.z + 0.038)).rotation.x = Math.PI / 2;
+  const handle = new THREE.Group();                                                                       // 活塞桿＋T 形握把
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.16, 10), steel); rod.position.y = -0.08;
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.17, 16), dark); grip.rotation.x = Math.PI / 2;
+  handle.add(rod, grip);
+  handle.position.set(base.x, base.y + H + 0.1, base.z);
+  g.add(handle);
+  const start = V(base.x, base.y + 0.05, base.z - 0.02);                                                   // 軟管：筒底 → 地面 → 氣嘴
+  const hose = new THREE.CatmullRomCurve3([start, start.clone().add(V(0, -0.03, -0.06)), base.clone().lerp(valve, 0.5).setY(base.y + 0.02), valve.clone().add(V(0, -0.06, 0.04)), valve.clone().add(V(0, -0.01, 0.012))]);
+  mesh(new THREE.TubeGeometry(hose, 40, 0.004, 8, false), dark, V(0, 0, 0));
+  mesh(new RoundedBoxGeometry(0.02, 0.03, 0.02, 2, 0.005), dark, valve.clone().add(V(0, -0.005, 0.012)));     // 氣嘴頭
+  return { g, handle, top: handle.position.y };
 }
 
 /* =====================================================================
@@ -420,37 +527,57 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
   group.add(shoesRoot);
   const focus = { value: 0 };
 
-  // 每類零件：拆下方向（partsRoot 座標）與鎖螺絲的位置
+  // 每類零件：拆下方向（partsRoot 座標）與裝上後鎖螺絲的位置（null = 不需要扳手）
   const crankEnd = V(CRANK_LEN * Math.cos(CRANK_PHI), CRANK_LEN * Math.sin(CRANK_PHI), 0.1);
   const SWAP_DIR = {
     wheels: [V(0, 0, 0.42), () => p.front.clone().add(V(0, 0, 0.07))],
-    tires: [V(0, 0.05, 0.36), () => p.front.clone().add(V(0, 0.33, 0))],
+    tires: [V(0, 0.05, 0.36), null],                // 換胎用打氣筒，不用扳手
     groupset: [V(0, -0.04, 0.3), () => V(0, 0, 0.06)],
     cockpit: [V(0.12, 0.14, 0), () => p.htTop.clone().addScaledVector(p.steer, -0.05).add(V(0.02, 0, 0))],
     saddle: [p.seatDir.clone().multiplyScalar(0.2), () => p.postTop.clone().add(V(0, -0.02, 0.025))],
     pedals: [V(0, 0, 0.22), () => crankEnd],
     shifters: [V(0.08, 0.1, 0), null],
+    computer: [V(0.06, 0.12, 0), null],             // 1/4 轉卡座，不用工具
     shoes: [V(0, 0.12, 0), null],
   };
 
   const slots = {}, visuals = {};
-  let swapChain = Promise.resolve();
-  async function swapIn(name, wrap, old) {
-    const [dir, boltAt] = SWAP_DIR[name] ?? [V(0, 0.1, 0), null];
-    if (old) {
-      await tween(SWAP.out, (k) => { const e = ease(k); old.position.copy(dir).multiplyScalar(e); setOpacity(old, 1 - e); });
-      disposeTree(old); old.removeFromParent();
-    }
-    wrap.visible = true;
-    await tween(SWAP.in, (k) => { const e = ease(k); wrap.position.copy(dir).multiplyScalar(1 - e); setOpacity(wrap, Math.min(1, e * 1.4)); });
-    wrap.position.set(0, 0, 0);
-    setOpacity(wrap, 1);
-    if (!boltAt || reducedMotion) return;
+  let swapChain = Promise.resolve(), batch = null;
+  /** 一次換裝：同一批零件（例如套件＋連動的煞變把）同時拆、同時裝，最後才出現工具 */
+  async function runSwap(items, tool) {
+    const dirOf = (n) => (SWAP_DIR[n] ?? [V(0, 0.1, 0)])[0];
+    await Promise.all(items.filter((x) => x.old).map(({ name, old }) => tween(SWAP.out, (k) => {
+      const e = ease(k); old.position.copy(dirOf(name)).multiplyScalar(e); setOpacity(old, 1 - e);
+    })));
+    items.forEach(({ old }) => { if (old) { disposeTree(old); old.removeFromParent(); } });
+    items.forEach(({ wrap }) => { wrap.visible = true; });
+    await Promise.all(items.map(({ name, wrap }) => tween(SWAP.in, (k) => {
+      const e = ease(k); wrap.position.copy(dirOf(name)).multiplyScalar(1 - e); setOpacity(wrap, Math.min(1, e * 1.4));
+    })));
+    items.forEach(({ wrap }) => { wrap.position.set(0, 0, 0); setOpacity(wrap, 1); });
+    if (tool === 'pump') await pumpUp();
+    else if (tool) await screwIn(tool);
+  }
+  /** 裝上後才鎖螺絲：六角扳手在固定點轉 2 圈 */
+  async function screwIn(at) {
     const key = hexKey();
-    key.position.copy(boltAt());
-    (name === 'shoes' ? shoesRoot : partsRoot).add(key);
-    await tween(SWAP.screw, (k) => { key.rotation.y = k * Math.PI * 4; key.position.y = boltAt().y + 0.01 * (1 - k); key.scale.setScalar(k < 0.15 ? k / 0.15 : k > 0.85 ? (1 - k) / 0.15 : 1); });
+    key.position.copy(at);
+    partsRoot.add(key);
+    await tween(SWAP.screw, (k) => { key.rotation.y = k * Math.PI * 4; key.position.y = at.y + 0.01 * (1 - k); key.scale.setScalar(k < 0.15 ? k / 0.15 : k > 0.85 ? (1 - k) / 0.15 : 1); });
     disposeTree(key); key.removeFromParent();
+  }
+  /** 換輪胎：前輪旁出現打氣筒，握把上下打氣 3 次 */
+  async function pumpUp() {
+    const groundY = -(bikeG.position.y + offset.y);
+    const R = BEAD_R - 0.03, a = -Math.PI / 2 + 0.5;                         // 氣嘴：輪框內側、前輪偏前下方
+    const valve = p.front.clone().add(V(R * Math.cos(a), R * Math.sin(a), 0.03));
+    const pump = floorPump(V(p.front.x + 0.36, groundY, 0.2), valve);
+    partsRoot.add(pump.g);
+    setOpacity(pump.g, 0);
+    await tween(250, (k) => setOpacity(pump.g, k));
+    await tween(SWAP.screw * 1.8, (k) => { pump.handle.position.y = pump.top - 0.14 * Math.abs(Math.sin(k * Math.PI * 3)); });
+    await tween(250, (k) => setOpacity(pump.g, 1 - k));
+    disposeTree(pump.g); pump.g.removeFromParent();
   }
   function mount(name, slot, animate) {
     const parent = name === 'shoes' ? shoesRoot : partsRoot;
@@ -461,24 +588,32 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     wrap.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     parent.add(wrap);
     slots[name] = wrap;
-    if (animate && !reducedMotion) {
-      wrap.visible = false;
-      // 依序播放，避免同時換多個零件（例如套件連動變把）時動畫重疊
-      swapChain = swapChain.then(() => swapIn(name, wrap, old));
-    } else if (old) { disposeTree(old); old.removeFromParent(); }
+    if (animate && !reducedMotion && batch) { wrap.visible = false; batch.push({ name, wrap, old }); }
+    else if (old) { disposeTree(old); old.removeFromParent(); }
   }
-  /** 只替換該分類的 mesh；煞變把同時依賴套件與把手 → 兩者任一改變就重建；卡鞋跟著卡踏系統 */
+  /** 只替換該分類的 mesh；煞變把同時依賴套件與把手 → 兩者任一改變就重建（同一批動畫）；卡鞋跟著卡踏系統 */
   function setPart(category, part, animate = false) {
     const builder = PART_BUILDERS[category];
-    if (!builder || !part) return;
+    if (!part || (!builder && category !== 'computer')) return;
     if (fromModel) built.modelSlots[category === 'tires' ? 'wheels' : category]?.forEach((m) => { m.visible = false; });
     visuals[category] = part.visual;
-    mount(category, mergeByMaterial(builder(p, part.visual, bike)), animate);
+    batch = animate ? [] : null;
+    if (builder) mount(category, mergeByMaterial(builder(p, part.visual, bike)), animate);
     if ((category === 'groupset' || category === 'cockpit') && visuals.groupset && visuals.cockpit) {
       mount('shifters', mergeByMaterial(buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
     }
+    // 車表裝在把手上：換車表或換把手都要重建
+    if ((category === 'computer' || category === 'cockpit') && visuals.computer && visuals.cockpit) {
+      mount('computer', mergeByMaterial(buildComputer(p, visuals.computer, visuals.cockpit)), animate);
+    }
     if (category === 'pedals') mount('shoes', mergeByMaterial(buildShoes(part.visual)), animate);
     if (category === 'tires') bikeG.position.y = tireOuterR(part.visual.width) - WHEEL_R; // 胎高改變 → 整車貼地
+    if (batch?.length) {
+      const items = batch;
+      const tool = category === 'tires' ? 'pump' : SWAP_DIR[category]?.[1]?.() ?? null;
+      swapChain = swapChain.then(() => runSwap(items, tool)); // 不同次的換裝依序播放
+    }
+    batch = null;
     applyFocus();
   }
 

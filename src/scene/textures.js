@@ -172,3 +172,35 @@ export function getLatticeTextures() {
   cache.set('lattice', tex);
   return tex;
 }
+
+/* ---------- 輪框貼紙：只放框高數字與細線（不放品牌 Logo） ----------
+ * 貼在輪框旋轉體上：u = 圓周（0..1）、v = 截面周長（0..1；約 0.25 為 +z 側面中央、0.75 為 -z 側面）
+ * 圓周方向每像素約 1.1mm、截面方向約 0.6mm，所以文字水平壓縮一半，看起來才是正常比例 */
+export function getRimDecal(label, light = true) {
+  const key = `rim-${label}-${light}`;
+  if (cache.has(key)) return cache.get(key);
+  const W = 2048, H = 256, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const ink = light ? 'rgba(236,234,230,0.92)' : 'rgba(30,30,32,0.9)';
+  g.fillStyle = ink; g.strokeStyle = ink;
+  for (const vc of [0.25, 0.75]) {                       // 兩個側面
+    const y = (1 - vc) * H;
+    for (const u0 of [0.06, 0.56]) {                      // 每側兩組
+      const x = u0 * W;
+      g.save(); g.translate(x, y); g.scale(0.5, 1);
+      g.font = '800 46px Archivo, system-ui, sans-serif'; g.textBaseline = 'middle';
+      g.fillText(label, 0, 2);
+      const tw = g.measureText(label).width;
+      g.restore();
+      g.lineWidth = 3;
+      for (const dy of [-16, 16]) { g.beginPath(); g.moveTo(x + tw * 0.5 + 14, y + dy * 0.6); g.lineTo(x + tw * 0.5 + 300, y + dy * 0.6); g.stroke(); }
+      g.lineWidth = 1.5; g.beginPath(); g.moveTo(x + tw * 0.5 + 14, y); g.lineTo(x + tw * 0.5 + 180, y); g.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = maxAniso;
+  cache.set(key, tex);
+  return tex;
+}

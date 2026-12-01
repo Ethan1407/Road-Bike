@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { getCarbonTextures, getTireTextures, getLatticeTextures, CARBON_TILE_M, TIRE_TILE_M, LATTICE_TILE_M } from './textures.js';
+import { getCarbonTextures, getTireTextures, getLatticeTextures, getRimDecal, CARBON_TILE_M, TIRE_TILE_M, LATTICE_TILE_M } from './textures.js';
 
 /*
  * 零件生成：所有函式回傳 THREE.Group，座標為「車架本地」（BB = 原點，x 前、y 上、z 側向，+z = 傳動側），單位 m。
@@ -79,6 +79,9 @@ function profilePoint(type, phi) {
   if (type === 'aero') {            // Kamm-tail 水滴：前緣 +u、截尾 -u
     const v = c < 0 ? s * (1 - 0.42 * c * c) : s;
     return [Math.max(c, -0.8), v];
+  }
+  if (type === 'blade') {           // 前緣尖銳、後緣圓（Tarmac SL8 頭管鼻錐）
+    return [c, s * Math.pow((1 - c) / 2, 0.55) * 1.25];
   }
   if (type === 'flat') {            // 方圓（superellipse n=4）
     return [Math.sign(c) * Math.sqrt(Math.abs(c)), Math.sign(s) * Math.sqrt(Math.abs(s))];
@@ -302,6 +305,9 @@ function buildWheels(p, vis) {
     ? new THREE.MeshPhysicalMaterial({ color: '#3a3a3e', map: tex.map, normalMap: tex.normal, normalScale: new THREE.Vector2(0.5, 0.5), roughness: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.25, specularIntensity: 0.5 })
     : metalMaterial(vis.rimColor, 0.38, 0.55);
   const rimGeo = revolve(rimProfile(vis.rimDepth, vis.rimWidth, !carbon), 160, carbon ? { uLen: CARBON_TILE_M, vLen: CARBON_TILE_M } : {});
+  // 輪框貼紙：同一個截面、用 0..1 的 UV 再轉一次，貼紙就貼合輪框曲面（不會浮起來）；只印框高數字與細線
+  const decalGeo = revolve(rimProfile(vis.rimDepth, vis.rimWidth, !carbon), 160);
+  const decalMat = new THREE.MeshStandardMaterial({ map: getRimDecal(String(vis.rimDepth), true), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: 0.35 });
   const hubMat = metalMaterial(vis.hubColor, 0.35, 0.8);
   const spokeMat = metalMaterial('#141414', 0.4, 0.7);
   const rimInner = BEAD_R - vis.rimDepth * MM + 0.004;
@@ -318,6 +324,7 @@ function buildWheels(p, vis) {
   let k = 0;
   for (const w of wheels) {
     add(g, rimGeo, rimMat, w.c);
+    add(g, decalGeo, decalMat, w.c).castShadow = false;
     if (w.disc) {
       // 透鏡形碟輪：花鼓處最厚、往輪框收窄，兩面以同一個旋轉體封閉
       const r0 = 0.024, r1 = rimInner + 0.008, half = vis.rimWidth * MM * 0.45, prof = [];
@@ -470,16 +477,27 @@ function buildGroupset(p, vis) {
   ];
   const chainCurve = new THREE.CatmullRomCurve3(path, true, 'centripetal');
   const nLinks = Math.round(chainCurve.getLength() / 0.0127);
-  const links = new THREE.InstancedMesh(new THREE.BoxGeometry(0.0127, 0.0072, 0.0085), metalMaterial('#5d5f62', 0.4, 0.9), nLinks);
-  links.castShadow = true;
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), X = V(1, 0, 0);
+  // 鏈節：外片（亮銀）／內片（深色）交替，每節一顆滾子；全部用 InstancedMesh（3 個 draw call）
+  const plateGeo = new RoundedBoxGeometry(0.0158, 0.0076, 0.0011, 2, 0.0034);
+  const outerP = new THREE.InstancedMesh(plateGeo, metalMaterial('#9a9da2', 0.32, 1), nLinks);
+  const innerP = new THREE.InstancedMesh(plateGeo, metalMaterial('#3e4044', 0.45, 0.9), nLinks);
+  const rollers = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0039, 0.0039, 0.0058, 10), metalMaterial('#7d8085', 0.35, 1), nLinks);
+  [outerP, innerP, rollers].forEach((m) => { m.castShadow = true; });
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), X = V(1, 0, 0), Zr = new THREE.Quaternion().setFromAxisAngle(X, Math.PI / 2);
   for (let i = 0; i < nLinks; i++) {
-    const t = i / nLinks;
+    const t = i / nLinks, pt = chainCurve.getPointAt(t);
     q.setFromUnitVectors(X, chainCurve.getTangentAt(t));
-    m4.compose(chainCurve.getPointAt(t), q, V(1, i % 2 ? 0.86 : 1, i % 2 ? 0.8 : 1));
-    links.setMatrixAt(i, m4);
+    const outer = i % 2 === 0, half = outer ? 0.0041 : 0.0029;
+    const plates = outer ? outerP : innerP;
+    for (const sgn of [1, -1]) {
+      m4.compose(pt.clone().add(V(0, 0, sgn * half)), q, V(1, outer ? 1 : 0.92, 1));
+      plates.setMatrixAt(sgn > 0 ? i : (i + Math.floor(nLinks / 2)) % nLinks, m4);
+    }
+    const ra = chainCurve.getPointAt((t + 0.5 / nLinks) % 1);
+    m4.compose(ra, Zr, V(1, 1, 1));
+    rollers.setMatrixAt(i, m4);
   }
-  g.add(links);
+  g.add(outerP, innerP, rollers);
 
   // ---- 碟盤＋卡鉗（非傳動側 -z）----
   const rotor = (c, R, z) => {
@@ -517,8 +535,9 @@ function buildGroupset(p, vis) {
   };
   const forkAng = Math.atan2(p.htBot.y - p.front.y, p.htBot.x - p.front.x);
   const fz = -0.05, rz = -0.058;
-  caliper(p.front, 0.08, fz, forkAng + 0.55, [p.front.clone().lerp(p.htBot, 0.45).add(V(-0.012, 0, -0.04)), p.htBot.clone().add(V(-0.01, 0.0, -0.022))]);
-  caliper(p.rear, 0.07, rz, 0.45, [p.rear.clone().lerp(V(0, 0), 0.35).add(V(0, 0.026, -0.06)), V(-0.04, 0.03, -0.042)]);
+  // 全內走線：油管出卡鉗後很快就鑽進前叉腿／後下叉，只露出一小段
+  caliper(p.front, 0.08, fz, forkAng + 0.55, [p.front.clone().lerp(p.htBot, 0.1).add(V(0.004, 0, -0.05)), p.front.clone().lerp(p.htBot, 0.16).add(V(0.0, 0, -0.046))]);
+  caliper(p.rear, 0.07, rz, 0.45, [p.rear.clone().lerp(V(0, 0), 0.12).add(V(0, 0.022, -0.064)), p.rear.clone().lerp(V(0, 0), 0.17).add(V(0, 0.016, -0.064))]);
   return g;
 }
 
@@ -547,51 +566,103 @@ export function cockpitLayout(p, vis) {
   return { c0, dir, barC, curves, steerTilt: -(Math.PI / 2 - p.ha) };
 }
 
-/** 三鐵 / 計時把幾何：基座把（牛角）＋休息把（延伸把）＋手肘墊；把手與變把共用 */
+/** 三鐵 / 計時把幾何：基座把（牛角）＋休息把（延伸把）＋手肘托；把手與變把共用 */
 export function ttLayout(p, vis) {
   const c0 = p.htTop.clone().addScaledVector(p.steer, -(0.012 + 0.021));
-  const a = -12 * Math.PI / 180;
+  const a = -10 * Math.PI / 180;
   const dir = V(p.steerN.x * Math.cos(a) - p.steerN.y * Math.sin(a), p.steerN.x * Math.sin(a) + p.steerN.y * Math.cos(a));
   const barC = c0.clone().addScaledVector(dir, vis.stemLength * MM);
   const hw = vis.barWidth * MM / 2, padH = (vis.padStack ?? 70) * MM, ext = (vis.extLength ?? 340) * MM;
+  const padZ = 0.08;                                  // 手肘托中心到中線距離
   const horns = {}, exts = {}, pads = {};
   for (const s of [1, -1]) {
-    horns[s] = new THREE.CatmullRomCurve3([V(0, 0, 0), V(0.004, 0, s * (hw - 0.07)), V(0.03, -0.004, s * (hw - 0.012)), V(0.09, -0.016, s * hw), V(0.15, -0.026, s * (hw - 0.006))].map((v) => v.add(barC)), false, 'centripetal');
-    pads[s] = barC.clone().add(V(-0.035, padH + 0.012, s * 0.085));
-    const e0 = barC.clone().add(V(-0.02, padH - 0.008, s * 0.07));
-    exts[s] = new THREE.CatmullRomCurve3([e0, e0.clone().add(V(ext * 0.45, 0, -s * 0.006)), e0.clone().add(V(ext * 0.82, 0.006, -s * 0.014)), e0.clone().add(V(ext * 0.97, 0.03, -s * 0.016)), e0.clone().add(V(ext, 0.06, -s * 0.016))], false, 'centripetal');
+    // 基座把：中段平直的翼型 → 外側向前下彎的牛角
+    horns[s] = new THREE.CatmullRomCurve3([V(0, 0, 0), V(0, 0, s * 0.12), V(0.008, -0.003, s * (hw - 0.05)), V(0.05, -0.012, s * hw), V(0.12, -0.032, s * (hw - 0.004)), V(0.165, -0.046, s * (hw - 0.01))].map((v) => v.add(barC)), false, 'centripetal');
+    pads[s] = barC.clone().add(V(-0.045, padH + 0.014, s * padZ));
+    // 延伸把：從手肘托下方穿出，平直向前，末端 ski-bend 上揚並略向內收
+    const e0 = barC.clone().add(V(-0.085, padH - 0.012, s * 0.068));
+    exts[s] = new THREE.CatmullRomCurve3([e0, e0.clone().add(V(ext * 0.5, 0, -s * 0.008)), e0.clone().add(V(ext * 0.86, 0, -s * 0.013)), e0.clone().add(V(ext * 0.96, 0.01, -s * 0.015)), e0.clone().add(V(ext, 0.024, -s * 0.015))], false, 'centripetal');
   }
-  return { c0, dir, barC, hw, padH, horns, exts, pads, steerTilt: -(Math.PI / 2 - p.ha) };
+  return { c0, dir, barC, hw, padH, padZ, ext, horns, exts, pads, steerTilt: -(Math.PI / 2 - p.ha) };
 }
 
 function buildTTCockpit(p, vis) {
   const g = new THREE.Group();
   const barMat = paintMat(vis.color, { roughness: 0.45, clearcoatRoughness: 0.15 });
-  const extMat = metalMaterial('#1c1c1c', 0.4, 0.5);
-  const padMat = rubberMat('#121212', 0.9);
+  const tex = getCarbonTextures();
+  const extMat = new THREE.MeshPhysicalMaterial({ color: '#2a2a2e', map: tex.map, normalMap: tex.normal, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.1 });
+  const alloy = metalMaterial('#2b2c2f', 0.4, 0.7);
+  const boltMat = metalMaterial('#b0b2b5', 0.25, 1);
+  const padMat = rubberMat('#121212', 0.92);
   const tapeMat = rubberMat(vis.tape, 0.8);
   const L = ttLayout(p, vis);
-  // 一體式龍頭＋前蓋（整流）
-  add(g, sweep([L.c0.clone().addScaledVector(L.dir, -0.015), L.c0.clone().lerp(L.barC, 0.5), L.barC.clone().add(V(0.01, 0))], { profile: 'aero', depth: [0.05, 0.048, 0.044], width: [0.04, 0.034, 0.03], seg: 16 }), barMat);
+
+  // 一體式空力龍頭＋上蓋
+  add(g, sweep([L.c0.clone().addScaledVector(L.dir, -0.015), L.c0.clone().lerp(L.barC, 0.5), L.barC.clone().add(V(0.012, 0))], { profile: 'aero', depth: [0.05, 0.048, 0.044], width: [0.04, 0.036, 0.034], seg: 16 }), barMat);
   add(g, new THREE.CylinderGeometry(0.024, 0.026, 0.04, 28), barMat, L.c0, L.steerTilt);
+  add(g, new THREE.CylinderGeometry(0.02, 0.022, 0.005, 24), alloy, L.c0.clone().addScaledVector(L.dir.clone().set(-L.dir.y, L.dir.x, 0), 0.024), L.steerTilt);
+
   for (const s of [1, -1]) {
+    // 基座把：翼型中段＋包把帶牛角＋把尾塞
     const horn = L.horns[s];
-    add(g, sweep(subCurve(horn, 0, 0.62, 14).points, { profile: 'aero', depth: [0.034, 0.04, 0.03], width: [0.02, 0.016, 0.022], seg: 20, caps: false }), barMat);
-    add(g, new THREE.TubeGeometry(subCurve(horn, 0.6, 1, 10), 20, 0.0125, 14, false), tapeMat);
+    add(g, sweep(subCurve(horn, 0, 0.6, 16).points, { profile: 'aero', depth: [0.038, 0.04, 0.03], width: [0.018, 0.016, 0.02], seg: 24, caps: false }), barMat);
+    add(g, new THREE.TubeGeometry(subCurve(horn, 0.58, 1, 12), 24, 0.0125, 14, false), tapeMat);
     const end = horn.getPoint(1), tan = horn.getTangentAt(1);
-    add(g, new THREE.CylinderGeometry(0.0125, 0.0125, 0.005, 16), rubberMat('#0e0e0e', 0.6), end).quaternion.setFromUnitVectors(V(0, 1, 0), tan);
-    // 墊高座（riser）＋手肘墊
-    const base = L.barC.clone().add(V(-0.03, 0.012, s * 0.085));
-    add(g, sweep([base, L.pads[s].clone().add(V(0, -0.012, 0))], { profile: 'flat', depth: 0.03, width: 0.022, seg: 4 }), barMat);
-    add(g, new RoundedBoxGeometry(0.11, 0.008, 0.085, 2, 0.003), barMat, L.pads[s].clone().add(V(0, -0.006, 0)));
-    add(g, new RoundedBoxGeometry(0.105, 0.016, 0.08, 3, 0.007), padMat, L.pads[s].clone().add(V(0, 0.006, 0)));
-    // 延伸把（尾端 ski-bend 上揚）
-    add(g, new THREE.TubeGeometry(L.exts[s], 48, 0.0112, 14, false), extMat);
+    add(g, new THREE.CylinderGeometry(0.0126, 0.0126, 0.006, 16), rubberMat('#0e0e0e', 0.6), end).quaternion.setFromUnitVectors(V(0, 1, 0), tan);
+
+    // 墊高塔：一片片墊圈疊到需要的高度（三鐵車調整騎姿的關鍵）
+    const tower = L.barC.clone().add(V(-0.045, 0.01, s * L.padZ));
+    const n = Math.max(2, Math.round((L.padH - 0.016) / 0.01));
+    for (let k = 0; k < n; k++) add(g, new THREE.CylinderGeometry(0.017, 0.017, 0.0095, 22), k % 2 ? alloy : barMat, tower.clone().add(V(0, 0.005 + k * 0.01, 0)));
+    for (const dx of [-0.012, 0.012]) add(g, new THREE.CylinderGeometry(0.0025, 0.0025, L.padH - 0.006, 8), boltMat, tower.clone().add(V(dx, (L.padH - 0.006) / 2, 0)));
+
+    // 手肘托：底板＋外側翻起的護邊＋後緣擋邊＋厚墊
+    const pc = L.pads[s];
+    add(g, new RoundedBoxGeometry(0.12, 0.007, 0.082, 2, 0.003), alloy, pc.clone().add(V(0, -0.01, 0)));
+    const wall = add(g, new RoundedBoxGeometry(0.105, 0.034, 0.007, 2, 0.003), alloy, pc.clone().add(V(-0.004, 0.006, s * 0.044)));
+    wall.rotation.x = s * 0.42;
+    add(g, new RoundedBoxGeometry(0.008, 0.022, 0.07, 2, 0.003), alloy, pc.clone().add(V(-0.058, 0.002, s * 0.004)));
+    add(g, new RoundedBoxGeometry(0.11, 0.016, 0.074, 3, 0.007), padMat, pc.clone().add(V(0, -0.0005, 0)));
+    const padWall = add(g, new RoundedBoxGeometry(0.095, 0.03, 0.01, 3, 0.004), padMat, pc.clone().add(V(-0.004, 0.012, s * 0.038)));
+    padWall.rotation.x = s * 0.42;
+
+    // 延伸把＋夾具（兩組螺絲夾在手肘托下方）
+    const ex = L.exts[s];
+    add(g, new THREE.TubeGeometry(ex, 64, 0.0112, 16, false), extMat);
+    for (const t of [0.04, 0.2]) {
+      const c = ex.getPoint(t);
+      add(g, new RoundedBoxGeometry(0.026, 0.03, 0.032, 2, 0.006), alloy, c.clone().add(V(0, 0.004, 0)));
+      add(g, new THREE.CylinderGeometry(0.0028, 0.0028, 0.036, 8), boltMat, c.clone().add(V(0, 0.004, 0))).rotation.x = Math.PI / 2;
+    }
+  }
+  // 兩支延伸把之間的連接橋（也是水袋與碼表的固定座）
+  const bt = 0.5;
+  const bA = L.exts[1].getPoint(bt), bB = L.exts[-1].getPoint(bt);
+  const bridge = add(g, new THREE.CylinderGeometry(0.007, 0.007, bA.distanceTo(bB), 12), alloy, bA.clone().lerp(bB, 0.5).add(V(0, -0.012, 0)));
+  bridge.rotation.x = Math.PI / 2;
+  for (const q of [bA, bB]) add(g, new RoundedBoxGeometry(0.02, 0.028, 0.026, 2, 0.006), alloy, q.clone().add(V(0, -0.004, 0)));
+
+  if (vis.hydration) {
+    // 前置空力水袋：延伸把之間的扁平水壺、上方注水口＋防濺海綿、吸管＋咬嘴、前端碼表
+    const bc = bA.clone().lerp(bB, 0.5).add(V(0.01, -0.042, 0));
+    const bottleMat = new THREE.MeshPhysicalMaterial({ color: '#1d1f22', roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+    const bottle = add(g, new THREE.CapsuleGeometry(0.034, 0.16, 8, 24), bottleMat, bc);
+    bottle.rotation.z = Math.PI / 2; bottle.scale.set(1, 1, 0.72);
+    add(g, new RoundedBoxGeometry(0.17, 0.006, 0.03, 2, 0.002), metalMaterial(vis.accent ?? '#ff5a1f', 0.4, 0.3), bc.clone().add(V(0, -0.026, 0))); // 側面飾條
+    const cap = bc.clone().add(V(-0.05, 0.034, 0));
+    add(g, new THREE.CylinderGeometry(0.02, 0.022, 0.012, 20), rubberMat('#2a2a2a', 0.6), cap);
+    add(g, new THREE.TorusGeometry(0.016, 0.004, 8, 20), rubberMat('#c9c3b8', 0.95), cap.clone().add(V(0, 0.008, 0))).rotation.x = Math.PI / 2;
+    const straw = new THREE.CatmullRomCurve3([cap.clone().add(V(0.012, 0.008, 0)), cap.clone().add(V(0.01, 0.07, 0)), cap.clone().add(V(-0.03, 0.13, 0)), cap.clone().add(V(-0.07, 0.15, 0))]);
+    add(g, new THREE.TubeGeometry(straw, 32, 0.0035, 8, false), new THREE.MeshPhysicalMaterial({ color: '#d8d6d0', roughness: 0.3, transmission: 0.3, thickness: 0.002 }));
+    const bite = add(g, new THREE.CylinderGeometry(0.006, 0.0045, 0.018, 12), rubberMat('#2b2b2b', 0.5), straw.getPoint(1));
+    bite.quaternion.setFromUnitVectors(V(0, 1, 0), straw.getTangentAt(1));
+    // 前端碼表座（車表本體是另一個零件分類，見 buildComputer）
+    add(g, new RoundedBoxGeometry(0.03, 0.008, 0.02, 2, 0.002), alloy, bc.clone().add(V(0.11, 0.02, 0)));
   }
   return g;
 }
 
-function buildCockpit(p, vis) {
+function buildCockpit(p, vis, bike) {
   if (vis.type === 'tt') return buildTTCockpit(p, vis);
   const g = new THREE.Group();
   const integrated = vis.type === 'integrated';
@@ -600,9 +671,27 @@ function buildCockpit(p, vis) {
   const boltMat = metalMaterial('#b0b2b5', 0.25, 1);
   const { c0, dir, barC, curves, steerTilt } = cockpitLayout(p, vis);
 
+  const tSplit = 0.36;
   if (integrated) {
-    add(g, sweep([c0.clone().addScaledVector(dir, -0.012), c0.clone().lerp(barC, 0.5).add(V(0, 0.004)), barC], { profile: 'aero', depth: [0.05, 0.042, 0.036], width: [0.036, 0.03, 0.03], seg: 20 }), barMat);
-    add(g, new THREE.CylinderGeometry(0.024, 0.026, 0.044, 28), barMat, c0, steerTilt);
+    // 一體把：豎管外殼（包住轉向管的水滴形）→ 龍頭 → 左右上把，三段是同一條連續的掃掠曲面，沒有龍頭束環與面蓋
+    const up = p.steer.clone().negate();
+    add(g, sweep([c0.clone().addScaledVector(up, -0.024), c0.clone().addScaledVector(up, 0.024)], { profile: 'aero', depth: [0.058, 0.054], width: [0.036, 0.034], seg: 10 }), barMat);
+    for (const s of [1, -1]) {
+      const c = curves[s];
+      const path = [
+        c0.clone().addScaledVector(dir, -0.012),
+        c0.clone().addScaledVector(dir, 0.03),
+        c0.clone().lerp(barC, 0.72).add(V(0, 0.002, s * 0.008)),
+        barC.clone().add(V(-0.004, 0.001, s * 0.04)),
+        ...[0.2, 0.27, 0.33, tSplit + 0.02].map((t) => c.getPoint(t)),
+      ];
+      add(g, sweep(path, { profile: 'aero', depth: [0.05, 0.05, 0.03], width: [0.03, 0.017, 0.024], seg: 40 }), barMat);
+    }
+    if (bike?.shape?.cockpitStyle === 'pace') {
+      // Canyon PACE Bar「Gear Groove」：把手中央上方的凹槽（放車表／燈座），用深色內凹槽表現
+      const groove = add(g, new RoundedBoxGeometry(0.07, 0.006, 0.026, 2, 0.002), rubberMat('#0b0b0c', 0.6), c0.clone().lerp(barC, 0.62).add(V(0, 0.017, 0)));
+      groove.rotation.z = Math.atan2(dir.y, dir.x);
+    }
   } else {
     add(g, sweep([c0, barC], { profile: 'flat', depth: 0.03, width: 0.034, seg: 6 }), barMat);
     add(g, new THREE.CylinderGeometry(0.021, 0.021, 0.042, 28), barMat, c0, steerTilt);
@@ -614,14 +703,12 @@ function buildCockpit(p, vis) {
     }
     const bulge = add(g, new THREE.CylinderGeometry(0.0159, 0.0159, 0.1, 24), barMat, barC);
     bulge.rotation.x = Math.PI / 2;
+    add(g, new THREE.CylinderGeometry(0.017, 0.019, 0.006, 24), boltMat, c0.clone().addScaledVector(p.steer, -0.024), steerTilt); // 上蓋
   }
-  add(g, new THREE.CylinderGeometry(0.017, 0.019, 0.006, 24), integrated ? barMat : boltMat, c0.clone().addScaledVector(p.steer, -0.024), steerTilt);
 
-  const tSplit = 0.36;
   for (const s of [1, -1]) {
     const curve = curves[s];
-    if (integrated) add(g, sweep(subCurve(curve, 0, tSplit + 0.02, 14).points, { profile: 'aero', depth: [0.05, 0.048, 0.03], width: [0.018, 0.017, 0.024], seg: 24, caps: false }), barMat);
-    else add(g, new THREE.TubeGeometry(subCurve(curve, 0, tSplit + 0.02), 24, 0.0118, 16, false), barMat);
+    if (!integrated) add(g, new THREE.TubeGeometry(subCurve(curve, 0, tSplit + 0.02), 24, 0.0118, 16, false), barMat);
     add(g, new THREE.TubeGeometry(subCurve(curve, tSplit, 1, 24), 64, 0.0128, 16, false), tapeMat);
     // 把尾塞
     const end = curve.getPoint(1), tan = curve.getTangentAt(1);
@@ -650,17 +737,27 @@ function buildTTShifters(p, gs, ck) {
     const blade = [piv, piv.clone().add(V(0.02, -0.022, 0)), piv.clone().add(V(0.028, -0.06, s * 0.002)), piv.clone().add(V(0.022, -0.085, s * 0.004))];
     add(g, sweep(blade, { profile: 'flat', depth: [0.018, 0.014, 0.01], width: 0.008, seg: 16 }), leverMat);
     add(g, new RoundedBoxGeometry(0.03, 0.026, 0.028, 3, 0.008), leverMat, end.clone().add(V(-0.012, 0, 0)));
-    // 變速：延伸把末端
-    const tip = L.exts[s].getPoint(1), tan = L.exts[s].getTangentAt(1);
+    // 變速：延伸把末端。沿延伸把方向建一個局部座標（f 前、u 上、n 外側），零件貼齊管身，不會浮在空中
+    const tip = L.exts[s].getPoint(1), f = L.exts[s].getTangentAt(1).normalize();
+    const n = V(0, 0, s).sub(f.clone().multiplyScalar(f.z * s)).normalize();
+    const u = new THREE.Vector3().crossVectors(n, f).multiplyScalar(s).normalize();
+    const at = (df, du, dn) => tip.clone().addScaledVector(f, df).addScaledVector(u, du).addScaledVector(n, dn);
+    const orient = (m) => { m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(n, f, u)); return m; }; // 物件 y 軸 → 延伸把方向
     if (sram) {
-      add(g, new RoundedBoxGeometry(0.014, 0.01, 0.008, 2, 0.003), btnMat, tip.clone().add(V(-0.03, 0.006, -s * 0.012)));
-      add(g, new THREE.CylinderGeometry(0.0115, 0.0115, 0.004, 14), accentMat, tip).quaternion.setFromUnitVectors(V(0, 1, 0), tan);
+      // AXS Blips：兩顆圓角按鍵貼在延伸把末端內下側，末端是同管徑的端蓋
+      add(g, new THREE.CylinderGeometry(0.0112, 0.0112, 0.006, 16), leverMat, at(0.002, 0, 0)).quaternion.setFromUnitVectors(V(0, 1, 0), f);
+      for (const [df, col] of [[-0.012, btnMat], [-0.03, btnMat]]) {
+        const b = orient(add(g, new RoundedBoxGeometry(0.012, 0.016, 0.007, 2, 0.003), col, at(df, -0.004, -0.0105)));
+        b.rotateY(0.25);
+      }
+      add(g, new THREE.TorusGeometry(0.0113, 0.0012, 6, 20), accentMat, at(-0.04, 0, 0)).quaternion.setFromUnitVectors(V(0, 0, 1), f); // 固定環
     } else {
-      const sh = add(g, new THREE.CylinderGeometry(0.0118, 0.0105, 0.042, 16), leverMat, tip.clone().addScaledVector(tan, 0.018));
-      sh.quaternion.setFromUnitVectors(V(0, 1, 0), tan);
-      const b = add(g, new RoundedBoxGeometry(0.016, 0.008, 0.01, 2, 0.003), btnMat, tip.clone().addScaledVector(tan, 0.03).add(V(0, 0, -s * 0.011)));
-      b.quaternion.setFromUnitVectors(V(0, 1, 0), tan);
-      add(g, new THREE.CylinderGeometry(0.0105, 0.0105, 0.003, 14), accentMat, tip.clone().addScaledVector(tan, 0.04)).quaternion.setFromUnitVectors(V(0, 1, 0), tan);
+      // Shimano 計時把撥桿（bar-end）：插進延伸把的本體＋向下外撇的撥片＋飾環
+      add(g, new THREE.CylinderGeometry(0.0112, 0.0102, 0.028, 16), leverMat, at(0.014, 0, 0)).quaternion.setFromUnitVectors(V(0, 1, 0), f);
+      add(g, new THREE.TorusGeometry(0.0113, 0.0013, 6, 20), accentMat, at(0.001, 0, 0)).quaternion.setFromUnitVectors(V(0, 0, 1), f);
+      const paddle = [at(0.026, -0.004, 0), at(0.04, -0.016, 0.004), at(0.046, -0.034, 0.008), at(0.044, -0.048, 0.012)];
+      add(g, sweep(paddle, { profile: 'flat', depth: [0.016, 0.013, 0.01], width: 0.006, seg: 12 }), leverMat);
+      add(g, new THREE.SphereGeometry(0.0055, 12, 8), btnMat, paddle[3]);
     }
   }
   return g;
@@ -675,7 +772,17 @@ export function buildShifters(p, gs, ck) {
   const accentMat = metalMaterial(gs.accent, 0.3, sram ? 0.2 : 0.9);
   const metal = metalMaterial('#b8babd', 0.25, 1);
   const btnMat = rubberMat(sram ? '#202020' : '#2c2d30', 0.5);
-  const { curves } = cockpitLayout(p, ck);
+  const { curves, c0, barC } = cockpitLayout(p, ck);
+  if (ck.type === 'split') {
+    // 分離式把手：煞車油管從把手中段下方出來，繞一小段弧線進入頭管上方（一體把則完全內走）
+    const hose = rubberMat('#111112', 0.45);
+    for (const s of [1, -1]) {
+      const out = barC.clone().add(V(-0.004, -0.014, s * 0.05));
+      const into = c0.clone().addScaledVector(p.steer, 0.048).addScaledVector(p.steerN, 0.028).add(V(0, 0, s * 0.008));
+      const mid = out.clone().lerp(into, 0.5).add(V(0.05, -0.02, s * 0.03));
+      add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([out, mid, into]), 24, 0.0026, 8, false), hose);
+    }
+  }
 
   for (const s of [1, -1]) {
     const curve = curves[s];
@@ -769,26 +876,99 @@ function saddleGeo(vis) {
   return geo;
 }
 
-function buildSaddle(p, vis) {
+/** 坐墊外緣輪廓（上蓋與底殼的接縫線），用來做滾邊與底殼外露的邊 */
+function saddleEdge(vis, inset = 0, drop = 0) {
+  const sh = SADDLE_SHAPES[vis.shape] ?? SADDLE_SHAPES.standard;
+  const L = vis.length * MM, W = vis.width * MM, pts = [];
+  const at = (t, side) => {
+    const x = -L * 0.5 + t * L, w = W * interp(sh.w, t) / 2 - inset;
+    const ytop = 0.004 * Math.pow(1 - t, 3) - 0.003 * Math.sin(Math.PI * t) - 0.008 * Math.pow(t, 4);
+    const th = 0.03 - 0.012 * t;
+    return V(x, ytop - th * 0.6 - drop, side * w);
+  };
+  for (let i = 1; i <= 30; i++) pts.push(at(i / 31, 1));
+  for (let i = 30; i >= 1; i--) pts.push(at(i / 31, -1));
+  return new THREE.CatmullRomCurve3(pts, true, 'centripetal');
+}
+
+function buildSaddle(p, vis, bike) {
   const g = new THREE.Group();
   const lattice = vis.lattice ? getLatticeTextures() : null;
   const shellMat = new THREE.MeshPhysicalMaterial({
-    color: lattice ? '#ffffff' : vis.color, roughness: lattice ? 0.6 : 0.55, specularIntensity: 0.4, sheen: lattice ? 0 : 0.3,
+    color: lattice ? '#ffffff' : vis.color, roughness: lattice ? 0.6 : 0.62, specularIntensity: 0.35, sheen: lattice ? 0 : 0.5, sheenRoughness: 0.6, sheenColor: new THREE.Color('#555'),
     map: lattice?.map ?? null, normalMap: lattice?.normal ?? null,
   });
+  const tex = getCarbonTextures();
+  const baseMat = new THREE.MeshPhysicalMaterial({ color: '#2a2a2e', map: tex.map, normalMap: tex.normal, roughness: 0.4, clearcoat: 0.8, clearcoatRoughness: 0.15 });
+  const pipingMat = rubberMat('#3c3c40', 0.5);
   const saddle = new THREE.Group();
   saddle.position.copy(p.seatDir.clone().multiplyScalar(p.saddleH));
   const L = vis.length * MM;
+  // 上蓋（坐墊皮）＋碳纖維底殼（略小、略低，從側面看得到一圈底殼）
   add(saddle, saddleGeo(vis), shellMat);
-  if (lattice) add(saddle, saddleGeo(vis), new THREE.MeshPhysicalMaterial({ color: '#141414', roughness: 0.5 })).scale.set(0.985, 0.96, 0.95); // 晶格下方實心底殼
+  add(saddle, saddleGeo(vis), lattice ? new THREE.MeshPhysicalMaterial({ color: '#141414', roughness: 0.5 }) : baseMat, V(0, -0.006, 0)).scale.set(0.985, 0.85, 0.96);
+  // 接縫滾邊
+  add(saddle, new THREE.TubeGeometry(saddleEdge(vis, 0.0005, 0.0005), 160, 0.0012, 6, true), pipingMat);
+  // 後緣防磨片（兩側後角）＋尾端止滑區
+  for (const s of [1, -1]) {
+    const k = add(saddle, new RoundedBoxGeometry(0.03, 0.014, 0.012, 2, 0.004), pipingMat, V(-L * 0.47, -0.012, s * (vis.width * MM * 0.36)));
+    k.rotation.y = s * 0.5;
+  }
+  // 中央減壓溝 / 開孔：深色內襯
+  const sh = SADDLE_SHAPES[vis.shape] ?? SADDLE_SHAPES.standard;
+  if (sh.channel > 0.005) {
+    const cut = add(saddle, new THREE.SphereGeometry(1, 24, 12), rubberMat('#0c0c0c', 0.7), V(-L * 0.02, -0.006, 0));
+    cut.scale.set(L * 0.2, 0.004, 0.011);
+  }
+  // 坐墊弓：前後插入底殼的接座＋弓
   const railMat = metalMaterial(vis.rails, 0.3, 0.9);
   for (const s of [1, -1]) {
     const rail = new THREE.CatmullRomCurve3([V(-L * 0.42, -0.02, s * 0.034), V(-L * 0.25, -0.042, s * 0.022), V(L * 0.12, -0.044, s * 0.02), V(L * 0.36, -0.016, s * 0.008)]);
     add(saddle, new THREE.TubeGeometry(rail, 32, 0.0035, 10, false), railMat);
+    add(saddle, new THREE.CylinderGeometry(0.0065, 0.005, 0.012, 12), baseMat, V(-L * 0.42, -0.016, s * 0.034));
   }
-  add(saddle, new RoundedBoxGeometry(0.045, 0.014, 0.056, 2, 0.004), metalMaterial('#1b1b1b', 0.4, 0.6), V(0.013, -0.047, 0));
+  add(saddle, new RoundedBoxGeometry(0.018, 0.012, 0.02, 2, 0.004), baseMat, V(L * 0.36, -0.014, 0));
+  // 座桿頭夾具：下座＋上夾片＋前後兩根螺絲
+  const clampMat = metalMaterial('#1b1b1b', 0.4, 0.6);
+  add(saddle, new RoundedBoxGeometry(0.05, 0.014, 0.05, 2, 0.004), clampMat, V(0.013, -0.052, 0));
+  add(saddle, new RoundedBoxGeometry(0.044, 0.006, 0.058, 2, 0.002), clampMat, V(0.013, -0.04, 0));
+  for (const dx of [-0.014, 0.04]) add(saddle, new THREE.CylinderGeometry(0.0028, 0.0028, 0.03, 8), metalMaterial('#b0b2b5', 0.25, 1), V(dx, -0.05, 0));
+  if (bike?.kind === 'tri') addRearCages(saddle, L);
   g.add(saddle);
   return g;
+}
+
+/** 三鐵：坐墊後方的雙水壺架（夾在坐墊弓上的碳纖維支架＋兩個水壺架＋水壺） */
+function addRearCages(saddle, L) {
+  const tex = getCarbonTextures();
+  const carbon = new THREE.MeshPhysicalMaterial({ color: '#2a2a2e', map: tex.map, normalMap: tex.normal, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.1 });
+  const clampMat = metalMaterial('#1c1c1c', 0.4, 0.6);
+  const bottleMat = new THREE.MeshPhysicalMaterial({ color: '#f1efe9', roughness: 0.45, clearcoat: 0.4, specularIntensity: 0.4 });
+  const capMat = rubberMat('#151515', 0.5);
+  // 坐墊弓夾座 → 向後延伸的支架
+  const root = V(-L * 0.4, -0.03, 0);
+  add(saddle, new RoundedBoxGeometry(0.03, 0.016, 0.08, 2, 0.004), clampMat, root);
+  const arm = [root.clone(), root.clone().add(V(-0.05, -0.012, 0)), root.clone().add(V(-0.085, -0.02, 0))];
+  add(saddle, sweep(arm, { profile: 'flat', depth: 0.014, width: 0.05, seg: 12 }), carbon);
+  const tilt = 0.32; // 水壺向後傾，方便伸手拿取
+  for (const s of [1, -1]) {
+    const base = root.clone().add(V(-0.095, -0.02, s * 0.042));
+    const cage = new THREE.Group();
+    cage.position.copy(base);
+    cage.rotation.set(s * 0.12, 0, tilt);
+    // 水壺架：背板＋兩道環＋底托
+    const back = new THREE.Mesh(new RoundedBoxGeometry(0.008, 0.15, 0.022, 2, 0.003), carbon); back.position.set(0.04, 0.075, 0);
+    const ringA = new THREE.Mesh(new THREE.TorusGeometry(0.039, 0.0035, 8, 28, Math.PI * 1.6), carbon); ringA.rotation.set(Math.PI / 2, 0, Math.PI * 0.2); ringA.position.y = 0.05;
+    const ringB = ringA.clone(); ringB.position.y = 0.12;
+    const foot = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.006, 0.02, 2, 0.002), carbon); foot.position.set(0.0, -0.002, 0);
+    // 水壺（750ml）：瓶身、瓶肩、瓶蓋與吸嘴
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.0365, 0.0365, 0.17, 28), bottleMat); body.position.y = 0.088;
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.0365, 0.022, 28), bottleMat); neck.position.y = 0.184;
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.018, 24), capMat); cap.position.y = 0.204;
+    const nipple = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.009, 0.014, 16), capMat); nipple.position.y = 0.219;
+    [back, ringA, ringB, foot, body, neck, cap, nipple].forEach((m) => { m.castShadow = true; cage.add(m); });
+    saddle.add(cage);
+  }
 }
 
 /* =====================================================================
@@ -937,13 +1117,13 @@ function soleGeo(L, W) {
   return slab(sh, 0.012, 0.002);
 }
 function cleatGeo(style) {
-  if (style === 'speedplay') { const s = new THREE.Shape(); s.absellipse(0, 0, 0.036, 0.03, 0, Math.PI * 2, false); return slab(s, 0.008, 0.002); }
+  if (style === 'speedplay') { const s = new THREE.Shape(); s.absellipse(0, 0, 0.036, 0.03, 0, Math.PI * 2, false); return slab(s, 0.01, 0.002); }
   const s = new THREE.Shape(); // 三孔扣片：前窄後寬的三角
   const k = style === 'look' ? 1.08 : 1;
   s.moveTo(0.04 * k, 0); s.quadraticCurveTo(0.042 * k, 0.012, 0.02 * k, 0.026); s.lineTo(-0.03 * k, 0.034);
   s.quadraticCurveTo(-0.04 * k, 0.034, -0.04 * k, 0.02); s.lineTo(-0.04 * k, -0.02); s.quadraticCurveTo(-0.04 * k, -0.034, -0.03 * k, -0.034);
   s.lineTo(0.02 * k, -0.026); s.quadraticCurveTo(0.042 * k, -0.012, 0.04 * k, 0);
-  return slab(s, 0.009, 0.002);
+  return slab(s, 0.0105, 0.002);
 }
 const CLEAT_COLOR = { shimano: '#F2C200', look: '#8A8D90', speedplay: '#1E1E1E' };
 
@@ -973,19 +1153,82 @@ export function buildShoes(vis) {
     const dial = add(s, new THREE.CylinderGeometry(0.013, 0.014, 0.012, 24), dialMat, V(-L * 0.08, 0.014 + H * 0.8, mirror * W * 0.36));
     dial.rotation.x = mirror * Math.PI / 2 * 0.7;
     for (const x of [-L * 0.02, L * 0.08]) { const w = add(s, new THREE.TorusGeometry(W * 0.4, 0.0012, 6, 24, Math.PI), wireMat, V(x, 0.014 + H * 0.45, 0)); w.rotation.y = Math.PI / 2; }
-    // 扣片（鞋底前掌）
-    const cx = L * 0.13;
-    add(s, cleatGeo(vis.style), cleatMat, V(cx, -0.004, 0));
+    // 扣片（鞋底前掌，約 1 cm 厚，凸出鞋底）＋固定螺絲
+    const cx = L * 0.13, cy = -0.006;
+    add(s, cleatGeo(vis.style), cleatMat, V(cx, cy, 0));
     const holes = vis.style === 'speedplay' ? [[0.012, 0.012], [0.012, -0.012], [-0.012, 0.012], [-0.012, -0.012]] : [[0.024, 0], [-0.02, 0.018], [-0.02, -0.018]];
-    for (const [dx, dz] of holes) add(s, new THREE.CylinderGeometry(0.0032, 0.0032, 0.002, 12), screwMat, V(cx + dx, -0.0095, dz));
+    for (const [dx, dz] of holes) add(s, new THREE.CylinderGeometry(0.0034, 0.0034, 0.002, 12), screwMat, V(cx + dx, cy - 0.0062, dz));
+    if (vis.style !== 'speedplay') add(s, new RoundedBoxGeometry(0.014, 0.004, 0.03, 2, 0.0015), padMat, V(cx + 0.033, cy - 0.004, 0)); // 前端耐磨墊
+    mergeByMaterial(s);
+    // 鞋頭上翹（toe spring）：前掌以後的鞋面與鞋底往上彎，扣片不變形
+    const x0 = L * 0.18, span = L / 2 - x0;
+    s.traverse((o) => {
+      if (!o.isMesh || o.material === cleatMat || o.material === screwMat) return;
+      const pos = o.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i++) { const x = pos.getX(i); if (x > x0) pos.setY(i, pos.getY(i) + 0.022 * ((x - x0) / span) ** 2); }
+      pos.needsUpdate = true;
+      o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
+    });
     return s;
   };
-  // 一雙鞋整齊並排、平放在車旁地面（鞋尖朝車頭方向）
-  const sole = 0.0105;                                // 鞋底最低點（扣片底面）到原點的距離
+  // 一雙鞋整齊並排在車旁地面：以扣片和後跟著地，所以鞋頭自然翹起
+  const place = (s, z) => {
+    s.rotation.z = 0.05;                              // 後跟往下、鞋頭往上，讓扣片與後跟同時著地
+    s.position.set(0.3, 0, z);
+    s.updateMatrixWorld(true);
+    s.position.y = -new THREE.Box3().setFromObject(s).min.y;
+  };
   const left = shoe(-1), right = shoe(1);
-  left.position.set(0.3, sole, 0.46);
-  right.position.set(0.3, sole, 0.46 + W + 0.022);
+  place(left, 0.46);
+  place(right, 0.46 + W + 0.022);
   g.add(left, right);
+  return g;
+}
+
+/* =====================================================================
+ * 車表（碼表）：前伸式車表座＋本體（螢幕、按鍵依品牌配置）
+ * 位置依把手：一般把手在把手中央前方；休息把在水袋前端或兩支延伸把之間的連接橋
+ * ===================================================================== */
+export function buildComputer(p, vis, ck) {
+  const g = new THREE.Group();
+  if (!vis || vis.brand === 'none' || !ck) return g;
+  const W = vis.w * MM, H = vis.h * MM, D = vis.d * MM;
+  const mountMat = metalMaterial('#1d1d1f', 0.45, 0.6);
+  const body = paintMat(vis.color, { roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+  const screenMat = new THREE.MeshPhysicalMaterial({ color: '#0b1410', roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.02, emissive: new THREE.Color('#0c1c16'), emissiveIntensity: 0.6 });
+  const btnMat = rubberMat('#2a2a2c', 0.5);
+  const accent = paintMat(vis.accent, { roughness: 0.4 });
+
+  // 位置與車表座
+  let c, tilt = 0.22;
+  if (ck.type === 'tt') {
+    const L = ttLayout(p, ck);
+    const bA = L.exts[1].getPoint(0.5), bB = L.exts[-1].getPoint(0.5), mid = bA.clone().lerp(bB, 0.5);
+    c = ck.hydration ? mid.clone().add(V(0.13, -0.012, 0)) : mid.clone().add(V(0.01, 0.006, 0));
+    tilt = ck.hydration ? 0.25 : 0.12;
+  } else {
+    const { barC } = cockpitLayout(p, ck);
+    c = barC.clone().add(V(0.085, 0.018, 0));
+    // 前伸座：夾在把手中央的雙夾環＋往前的臂
+    for (const dz of [-0.014, 0.014]) { const ring = add(g, new THREE.CylinderGeometry(0.0172, 0.0172, 0.01, 20, 1, true), mountMat, barC.clone().add(V(0, 0, dz))); ring.rotation.x = Math.PI / 2; }
+    add(g, sweep([barC.clone().add(V(0.012, 0.002, 0)), barC.clone().add(V(0.05, 0.006, 0)), c.clone().add(V(-0.012, -0.012, 0))], { profile: 'flat', depth: 0.012, width: 0.03, seg: 8 }), mountMat);
+  }
+  const unit = new THREE.Group();
+  unit.position.copy(c);
+  unit.rotation.z = tilt;                                     // 螢幕朝向騎士
+  const part = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; unit.add(m); return m; };
+  part(new THREE.CylinderGeometry(0.016, 0.016, 0.006, 20), mountMat, 0, -D / 2 - 0.003, 0);           // 1/4 轉卡座
+  part(new RoundedBoxGeometry(H, D, W, 3, Math.min(D, W) * 0.3), body, 0, 0, 0);                    // 機身
+  const sw = W * 0.82, sh = Math.min(H * 0.78, sw * 1.45);
+  const btnZone = vis.buttons === 'bottom' || vis.buttons === 'frontbottom';
+  const sx = btnZone ? H * 0.06 : 0;
+  part(new RoundedBoxGeometry(sh, 0.0016, sw, 2, 0.0007), screenMat, sx, D / 2 + 0.0002, 0);       // 螢幕
+  if (vis.buttons === 'side') for (const z of [-1, 1]) for (const x of [H * 0.25, -H * 0.15]) part(new RoundedBoxGeometry(0.012, 0.005, 0.003, 2, 0.001), btnMat, x, 0, z * (W / 2 + 0.0008));
+  if (vis.buttons === 'front') for (const z of [-1, 1]) part(new RoundedBoxGeometry(0.006, 0.003, 0.01, 2, 0.001), btnMat, -H / 2 + 0.008, D / 2, z * W * 0.28);
+  if (btnZone) for (let k = 0; k < 3; k++) part(new RoundedBoxGeometry(0.005, 0.003, 0.011, 2, 0.001), btnMat, -H / 2 + 0.008, D / 2, (k - 1) * W * 0.3);
+  part(new RoundedBoxGeometry(0.004, D * 0.5, W * 0.5, 2, 0.0015), accent, H / 2 + 0.0005, 0, 0);    // 前緣品牌色飾條
+  if (vis.brand === 'garmin') part(new THREE.BoxGeometry(H * 0.5, 0.0008, 0.0025), accent, 0, D / 2 + 0.0004, W / 2 - 0.003);
+  g.add(unit);
   return g;
 }
 
