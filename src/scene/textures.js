@@ -1,0 +1,174 @@
+import * as THREE from 'three';
+
+// Canvas 程式產生的貼圖，全部快取（共用，不隨車款 dispose）
+const cache = new Map();
+let maxAniso = 8;
+export const setMaxAnisotropy = (n) => { maxAniso = n; };
+
+/** 碳纖維一格（tow 寬）實際尺寸與每張貼圖的格數 → 貼圖平鋪實際尺寸 */
+export const CARBON_CELL_M = 0.004;
+const CELLS = 8;
+export const CARBON_TILE_M = CARBON_CELL_M * CELLS; // UV 以「公尺 / 此值」計
+
+function makeTex(canvas, srgb) {
+  const t = new THREE.CanvasTexture(canvas);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = maxAniso;
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  return t;
+}
+
+function heightToNormal(h, size, strength) {
+  const out = new Uint8ClampedArray(size * size * 4);
+  const at = (x, y) => h[((y + size) % size) * size + ((x + size) % size)];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = (at(x + 1, y) - at(x - 1, y)) * strength;
+      const dy = (at(x, y + 1) - at(x, y - 1)) * strength;
+      const len = Math.hypot(dx, dy, 1);
+      const i = (y * size + x) * 4;
+      out[i] = (-dx / len * 0.5 + 0.5) * 255;
+      out[i + 1] = (dy / len * 0.5 + 0.5) * 255; // canvas y 向下 → 翻轉成 OpenGL 慣例
+      out[i + 2] = (1 / len * 0.5 + 0.5) * 255;
+      out[i + 3] = 255;
+    }
+  }
+  return out;
+}
+
+function toCanvas(data, size) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  c.getContext('2d').putImageData(new ImageData(data, size, size), 0, 0);
+  return c;
+}
+
+/** 2x2 斜紋編織：回傳 { map, normal, roughness, aniso } */
+export function getCarbonTextures() {
+  if (cache.has('carbon')) return cache.get('carbon');
+  const size = 512, cell = size / CELLS;
+  const h = new Float32Array(size * size);
+  const color = new Uint8ClampedArray(size * size * 4);
+  const rough = new Uint8ClampedArray(size * size * 4);
+  const aniso = new Uint8ClampedArray(size * size * 4);
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const cx = Math.floor(x / cell), cy = Math.floor(y / cell);
+      const fx = (x % cell) / cell, fy = (y % cell) / cell;
+      const k = (cx + cy) & 3;
+      const warp = k < 2; // 經紗（沿 v）在上
+      const across = warp ? fx : fy;            // 橫跨 tow 寬度
+      const along = warp ? (k + fy) / 2 : (k - 2 + fx) / 2; // 沿浮線長度 0..1
+      const profile = Math.pow(Math.sin(Math.PI * across), 0.45);
+      const taper = Math.pow(Math.sin(Math.PI * along), 0.25);
+      const fiber = 0.035 * Math.sin((warp ? fx : fy) * Math.PI * 2 * 14 + (warp ? cx : cy) * 1.7);
+      const v = profile * (0.7 + 0.3 * taper) + fiber;
+      const i = y * size + x, j = i * 4;
+      h[i] = v;
+
+      const shade = (warp ? 1.0 : 0.42) + 0.1 * v; // 經緯紗明暗差 → 棋盤感
+      color[j] = color[j + 1] = color[j + 2] = shade * 255; color[j + 3] = 255;
+
+      const r = 0.45 + 0.55 * (1 - v);
+      rough[j] = rough[j + 1] = rough[j + 2] = r * 255; rough[j + 3] = 255;
+
+      // anisotropyMap：RG = 方向（tangent 空間 -1..1），B = 強度
+      aniso[j] = (warp ? 0.5 : 1.0) * 255;
+      aniso[j + 1] = (warp ? 1.0 : 0.5) * 255;
+      aniso[j + 2] = Math.max(0, v) * 255;
+      aniso[j + 3] = 255;
+    }
+  }
+
+  const tex = {
+    map: makeTex(toCanvas(color, size), true),
+    normal: makeTex(toCanvas(heightToNormal(h, size, 5), size), false),
+    roughness: makeTex(toCanvas(rough, size), false),
+    aniso: makeTex(toCanvas(aniso, size), false),
+  };
+  cache.set('carbon', tex);
+  return tex;
+}
+
+/* ---------- 輪胎：u = 圓周方向、v = 斷面（0.5 = 胎面中心）---------- */
+export const TIRE_TILE_M = 0.02; // 胎紋沿圓周每張貼圖長度
+export function getTireTextures(tread = 'slick', sidewall = 'black') {
+  const key = `tire-${tread}-${sidewall}`;
+  if (cache.has(key)) return cache.get(key);
+  const W = 128, H = 512;
+  const h = new Float32Array(W * H);
+  const color = new Uint8ClampedArray(W * H * 4);
+  const rough = new Uint8ClampedArray(W * H * 4);
+  const tan = [185, 142, 90], black = [30, 30, 31], tread0 = [24, 24, 25];
+  for (let y = 0; y < H; y++) {
+    const d = Math.abs(y / H - 0.5); // 離胎面中心
+    for (let x = 0; x < W; x++) {
+      let v = 0, c = tread0, r = 0.82;
+      const fileTread = tread === 'fine' ? d < 0.17 : d > 0.07 && d < 0.17;
+      if (d < 0.17) {
+        if (fileTread) {           // 銼刀紋（菱形細紋）
+          const a = Math.sin((x / W) * Math.PI * 2 * 10 + y * 0.35), b = Math.sin((x / W) * Math.PI * 2 * 10 - y * 0.35);
+          v = 0.5 * Math.max(0, Math.min(a, b));
+        } else if (d < 0.004) v = -0.4; // 胎面中心細線
+        r = 0.78;
+      } else if (d < 0.34) {       // 胎壁：放射細紋＋兩道環線
+        v = 0.25 * Math.pow(Math.abs(Math.sin((x / W) * Math.PI * 2 * 24)), 6);
+        if (Math.abs(d - 0.2) < 0.006 || Math.abs(d - 0.31) < 0.004) v += 0.5;
+        c = sidewall === 'tan' && d > 0.19 ? tan : black;
+        r = sidewall === 'tan' ? 0.7 : 0.88;
+      } else { c = black; }
+      const i = y * W + x, j = i * 4;
+      h[i] = v;
+      color[j] = c[0]; color[j + 1] = c[1]; color[j + 2] = c[2]; color[j + 3] = 255;
+      rough[j] = rough[j + 1] = rough[j + 2] = r * 255; rough[j + 3] = 255;
+    }
+  }
+  const mk = (d) => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').putImageData(new ImageData(d, W, H), 0, 0); return c; };
+  const tex = {
+    map: makeTex(mk(color), true),
+    normal: makeTex(mk(heightToNormalWH(h, W, H, 3)), false),
+    roughness: makeTex(mk(rough), false),
+  };
+  cache.set(key, tex);
+  return tex;
+}
+
+function heightToNormalWH(h, W, H, strength) {
+  const out = new Uint8ClampedArray(W * H * 4);
+  const at = (x, y) => h[((y + H) % H) * W + ((x + W) % W)];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const dx = (at(x + 1, y) - at(x - 1, y)) * strength, dy = (at(x, y + 1) - at(x, y - 1)) * strength;
+    const len = Math.hypot(dx, dy, 1), i = (y * W + x) * 4;
+    out[i] = (-dx / len * 0.5 + 0.5) * 255; out[i + 1] = (dy / len * 0.5 + 0.5) * 255; out[i + 2] = (1 / len * 0.5 + 0.5) * 255; out[i + 3] = 255;
+  }
+  return out;
+}
+
+/* ---------- 3D 列印坐墊：六角晶格 ---------- */
+export const LATTICE_TILE_M = 0.028; // 一格約 7mm
+export function getLatticeTextures() {
+  if (cache.has('lattice')) return cache.get('lattice');
+  const S = 256, h = new Float32Array(S * S), color = new Uint8ClampedArray(S * S * 4);
+  const cell = S / 4, rowH = cell * Math.sqrt(3) / 2;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    let best = 1e9;
+    for (let row = -1; row <= Math.ceil(S / rowH) + 1; row++) {
+      const cy = row * rowH, off = row & 1 ? cell / 2 : 0;
+      for (let col = -1; col <= 5; col++) {
+        const cx = col * cell + off;
+        for (const [ox, oy] of [[0, 0], [S, 0], [-S, 0], [0, S], [0, -S]]) best = Math.min(best, Math.hypot(x - cx - ox, y - cy - oy));
+      }
+    }
+    const hole = best < cell * 0.36;
+    const v = hole ? -0.6 : Math.min(1, (best - cell * 0.36) / (cell * 0.12));
+    const i = y * S + x, j = i * 4;
+    h[i] = v;
+    const g = hole ? 10 : 40 + 20 * v;
+    color[j] = color[j + 1] = color[j + 2] = g; color[j + 3] = 255;
+  }
+  const mk = (d) => toCanvas(d, S);
+  const tex = { map: makeTex(mk(color), true), normal: makeTex(mk(heightToNormal(h, S, 3)), false) };
+  cache.set('lattice', tex);
+  return tex;
+}
