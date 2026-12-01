@@ -2,7 +2,7 @@ import { DATA, getState, setState, subscribe, computeSummary, bikeById, sizeOf }
 import { reducedMotion } from '../scene/setupScene.js';
 import { brandEl } from './bikePicker.js';
 
-const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡' };
+const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡', efficiency: '效率' };
 const NT = (n) => 'NT$ ' + Math.round(n).toLocaleString('en-US');
 const signed = (n, unit = '') => (n === 0 ? '±0' : (n > 0 ? '+' : '−') + Math.abs(Math.round(n)).toLocaleString('en-US')) + unit;
 const kg = (g) => (g / 1000).toFixed(2) + ' kg';

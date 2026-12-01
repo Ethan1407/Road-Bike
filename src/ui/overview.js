@@ -2,11 +2,12 @@
 import { DATA, mainStore, computeSummary, partById, blockReason, widthBlockReason, encodeHash } from '../state.js';
 import { priceRows } from './summary.js';
 
-const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡' };
+const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡', efficiency: '效率' };
 const STAT_HINT = {
   aero: '騎快時受風阻影響的程度：深框輪、空力把、窄胎會加分',
   comfort: '長時間騎乘的舒適度：寬胎、一般把手、減壓坐墊會加分',
   climbing: '上坡的輕快程度：整車越輕、齒比越輕越有利',
+  efficiency: '傳動與滾動阻力造成的損耗：陶瓷培林、加大導輪、打蠟鏈條、TPU 內胎或無內胎會加分',
 };
 const NT = (n) => 'NT$ ' + Math.round(n).toLocaleString('en-US');
 const signed = (n, unit = '') => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(Math.round(n)).toLocaleString('en-US') + unit;
@@ -14,7 +15,8 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 /** 參考數據：從零件規格算出，和指標一起看比較有感 */
 function refStats(sum, s) {
-  const gs = partById(s.build.groupset)?.visual, wh = partById(s.build.wheels)?.visual;
+  const g0 = partById(s.build.groupset)?.visual, wh = partById(s.build.wheels)?.visual;
+  const gs = g0 && { ...g0, chainrings: partById(s.build.chainring)?.visual?.rings ?? g0.chainrings, cassette: partById(s.build.cassette)?.visual?.range ?? g0.cassette };
   const rows = [['整車重量', (sum.weight / 1000).toFixed(2) + ' kg']];
   if (gs) {
     rows.push(['最輕齒比（爬坡）', `${gs.chainrings.at(-1)}/${gs.cassette[1]} = ${(gs.chainrings.at(-1) / gs.cassette[1]).toFixed(2)}`]);
@@ -94,7 +96,7 @@ async function drawCard(sum, s, img) {
     g.fillStyle = text; g.font = `600 26px ${mono}`; g.textAlign = 'right'; g.fillText(String(v), W - 64, yy + 22); g.textAlign = 'left';
   });
   // 零件（兩欄）
-  y += 160;
+  y += Object.keys(sum.stats).length * 46 + 26;
   g.strokeStyle = line; g.lineWidth = 2; g.beginPath(); g.moveTo(64, y - 30); g.lineTo(W - 64, y - 30); g.stroke();
   const items = sum.items.filter((x) => x.part && x.price > 0);
   items.forEach((x, i) => {

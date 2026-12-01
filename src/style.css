@@ -597,7 +597,7 @@ body[data-model-approx] .size-approx { display: block; }
 .ov-ref dt { color: var(--muted); }
 .ov-ref dd { text-align: right; }
 .ov-rec h3, .ov-parts h3, .ov-card h3 { font-weight: 800; font-stretch: 112%; font-size: 16px; margin-bottom: 8px; }
-.ov-rec-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 10px; background: var(--line); gap: 3px; max-width: 420px; }
+.ov-rec-tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; border-radius: 10px; background: var(--line); gap: 3px; max-width: 420px; }
 .ov-rec-hint { font-size: 12px; margin: 8px 0; }
 .ov-rec-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .ov-rec-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
@@ -612,3 +612,16 @@ body[data-model-approx] .size-approx { display: block; }
 .ov-card-btns { display: flex; flex-direction: column; gap: 8px; }
 .ov-card[hidden] { display: none; }
 @media (max-width: 760px) { .ov-top { grid-template-columns: 1fr; } .ov-wrap { padding: 16px; } }
+/* 零件群組（性能 / Fit / 煞車輪胎 / 配件） */
+.part-group { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.part-group > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; font-weight: 800; font-stretch: 112%; font-size: 14px; }
+.part-group > summary::-webkit-details-marker { display: none; }
+.part-group > summary::after { content: '+'; font-family: var(--font-mono); font-weight: 400; color: var(--muted); margin-left: 8px; }
+.part-group[open] > summary::after { content: '−'; }
+.part-group .pg-count { margin-left: auto; font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--muted); }
+.part-group .pg-body { padding: 0 10px 4px; }
+.part-group .pg-body .acc:last-child { border-bottom: 0; }
+.light-toggle { all: unset; cursor: pointer; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(246,245,242,.85); border: 1px solid var(--line); backdrop-filter: blur(6px); }
+.light-toggle.on { background: #fff4c2; border-color: #e8c21a; box-shadow: 0 0 14px rgba(255,214,60,.55); }
+.light-toggle[hidden] { display: none; }
+.light-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }

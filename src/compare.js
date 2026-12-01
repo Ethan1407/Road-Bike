@@ -8,7 +8,7 @@ import { initPartsPanel } from './ui/partsPanel.js';
 restoreCustomBikes();
 const LETTER = ['A', 'B'];
 const CAT_NAMES = Object.fromEntries(DATA.categories.map((c) => [c.id, c.name]));
-const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡' };
+const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡', efficiency: '效率' };
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const kg = (g) => (g / 1000).toFixed(2) + ' kg';
 

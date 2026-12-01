@@ -33,6 +33,16 @@ function setFocus(cat) {
 chip.addEventListener('click', () => setFocus(null));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && view.focused) setFocus(null); });
 document.querySelector('.view-reset').addEventListener('click', resetView);
+// 車燈開關：裝了車燈才顯示
+const lightBtn = document.querySelector('.light-toggle');
+lightBtn.addEventListener('click', () => setState({ lightsOn: !getState().lightsOn }));
+subscribe((s) => {
+  const has = partById(s.build.lights)?.visual?.on;
+  lightBtn.hidden = !has;
+  lightBtn.textContent = s.lightsOn ? '車燈 開' : '車燈 關';
+  lightBtn.setAttribute('aria-pressed', String(!!s.lightsOn));
+  lightBtn.classList.toggle('on', !!s.lightsOn);
+});
 
 // ---- UI ----
 const pickBike = (id) => setState(bikePatch(id, getState().tireWidth));
@@ -63,6 +73,7 @@ initSummary(document.getElementById('summary'), { onOverview: () => overview.ope
 // 開發用：?bike=<id>&finish=<id>&parts=<id,id>&color=<n>&cam=x,y,z[,tx,ty]&still（截圖/除錯）
 const q = new URLSearchParams(location.search);
 if (q.has('still')) controls.autoRotate = false;
+if (q.has('lightson')) setTimeout(() => setState({ lightsOn: true }), 300);
 if (q.get('cam')) { const [x, y, z, tx = 0, ty = 0.46, tz = 0] = q.get('cam').split(',').map(Number); controls.object.position.set(x, y, z); controls.target.set(tx, ty, tz); }
 const fromHash = decodeHash(location.hash);
 if (fromHash) setState(fromHash);

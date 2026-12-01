@@ -1,4 +1,4 @@
-import { DATA, mainStore, bikeById, partById, partWeight, blockReason, widthBlockReason } from '../state.js';
+import { DATA, mainStore, bikeById, partById, partWeight, blockReason, widthBlockReason, autoFix } from '../state.js';
 
 const fmtPrice = (n) => `${n < 0 ? '−' : '+'}NT$ ${Math.abs(n).toLocaleString('en-US')}`;
 const fmtGram = (n) => `${n < 0 ? '−' : '+'}${Math.abs(n)} g`;
@@ -14,7 +14,7 @@ function specLine(part) {
     case 'saddle': return `長 ${v.length}mm · 寬 ${v.width}mm`;
     case 'pedals': return v.style === 'none' ? '整車售價通常不含卡踏' : `${{ shimano: 'SPD-SL 系統（黃色扣片）', look: 'Look Keo 系統（灰色扣片）', speedplay: 'Speedplay 四孔扣片' }[v.style]}${v.pod ? ' · 內建功率計' : ''}`;
     case 'computer': return v.brand === 'none' ? '整車通常不含車表' : `${v.screen} 吋螢幕 · ${{ side: '側邊按鍵', front: '正面按鍵', bottom: '下方按鍵', frontbottom: '正面＋下方按鍵' }[v.buttons] ?? ''} · 前伸式車表座`;
-    default: return '';
+    default: return part.spec ?? '';
   }
 }
 
@@ -25,6 +25,17 @@ export function initPartsPanel(root, store = mainStore) {
   wrap.className = 'parts-list';
   root.append(wrap);
 
+  // 分組：主要零件直接列出；性能 / Fit / 煞車輪胎 / 配件 收在可展開的群組裡（預設收合，面板不會太長）
+  const groupEls = {};
+  for (const gr of DATA.groups ?? [{ id: 'main', open: true }]) {
+    if (gr.id === 'main') { groupEls.main = wrap; continue; }
+    const gd = document.createElement('details');
+    gd.className = 'part-group';
+    gd.dataset.group = gr.id;
+    gd.innerHTML = `<summary><span>${gr.name}</span><span class="pg-count"></span></summary><div class="pg-body"></div>`;
+    wrap.append(gd);
+    groupEls[gr.id] = gd.querySelector('.pg-body');
+  }
   const sections = DATA.categories.map((cat, i) => {
     const d = document.createElement('details');
     d.className = 'acc';
@@ -33,15 +44,17 @@ export function initPartsPanel(root, store = mainStore) {
     d.innerHTML = `<summary><span class="acc-title">${cat.name}</span><span class="acc-current"></span></summary>
       ${cat.id === 'tires' ? '<div class="width-row" role="group" aria-label="輪胎寬度"></div>' : ''}
       <div class="acc-body"></div>`;
-    wrap.append(d);
+    (groupEls[cat.group] ?? wrap).append(d);
     return d;
   });
+  // 群組放在主要零件之後
+  wrap.querySelectorAll('.part-group').forEach((gd) => wrap.append(gd));
 
   wrap.addEventListener('click', (e) => {
     const row = e.target.closest('.part-row');
     const w = e.target.closest('[data-width]');
     const s = store.get();
-    if (row && !row.disabled) store.set({ build: { ...s.build, [row.dataset.cat]: row.dataset.id } });
+    if (row && !row.disabled) store.set({ build: autoFix(bikeById(s.bikeId), { ...s.build, [row.dataset.cat]: row.dataset.id }) });
     if (w && !w.disabled) store.set({ tireWidth: +w.dataset.width });
   });
 
@@ -74,8 +87,17 @@ export function initPartsPanel(root, store = mainStore) {
       }).join('');
     }
   };
+  const renderGroups = (st) => {
+    wrap.querySelectorAll('.part-group').forEach((gd) => {
+      const cats = DATA.categories.filter((c) => c.group === gd.dataset.group);
+      const changed = cats.filter((c) => { const pt = partById(st.build[c.id]); return pt && !pt.default && pt.price > 0; }).length;
+      gd.querySelector('.pg-count').textContent = changed ? `已改 ${changed} 項` : `${cats.length} 類`;
+    });
+  };
   store.subscribe(render);
+  store.subscribe(renderGroups);
   render(store.get());
+  renderGroups(store.get());
 
   const focusCategory = (cat) => {
     for (const sec of sections) {
@@ -84,6 +106,8 @@ export function initPartsPanel(root, store = mainStore) {
       sec.classList.toggle('acc-focus', on);
     }
     const target = sections.find((x) => x.dataset.cat === cat);
+    const pg = target?.closest('.part-group');
+    if (pg) pg.open = true;
     target?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
   return { focusCategory, render: () => render(store.get()) };
