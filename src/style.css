@@ -625,3 +625,10 @@ body[data-model-approx] .size-approx { display: block; }
 .light-toggle.on { background: #fff4c2; border-color: #e8c21a; box-shadow: 0 0 14px rgba(255,214,60,.55); }
 .light-toggle[hidden] { display: none; }
 .light-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+/* 零件選項：換上後各指標的變化 */
+.pr-fx { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; font-size: 10.5px; }
+.pr-fx em { font-style: normal; font-weight: 600; padding: 1px 6px; border-radius: 999px; }
+.pr-fx .good { color: #23663f; background: rgba(47,125,79,.12); }
+.pr-fx .bad { color: #b33a12; background: rgba(255,90,31,.12); }
+.pr-fx.muted { color: var(--muted); }
+.chip-fx { margin-left: 4px; font-size: 9.5px; opacity: .75; }

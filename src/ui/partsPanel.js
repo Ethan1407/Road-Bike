@@ -1,4 +1,12 @@
-import { DATA, mainStore, bikeById, partById, partWeight, blockReason, widthBlockReason, autoFix } from '../state.js';
+import { DATA, mainStore, bikeById, partById, partWeight, blockReason, widthBlockReason, autoFix, computeSummary } from '../state.js';
+
+const STAT_NAMES = { aero: '空力', comfort: '舒適', climbing: '爬坡', efficiency: '效率' };
+/** 換上這個零件後各指標的實際變化（用換上後的總結算，含 0–10 上下限與連動自動換掉的零件） */
+function statDelta(s, bike, base, patch) {
+  const next = computeSummary({ ...s, ...patch, build: patch.build ? autoFix(bike, patch.build) : s.build });
+  return Object.keys(STAT_NAMES).map((k) => [k, (next.stats[k] ?? 0) - (base.stats[k] ?? 0)]).filter(([, d]) => d);
+}
+const fxHtml = (d) => d.length ? `<span class="pr-fx">${d.map(([k, v]) => `<em class="${v > 0 ? 'good' : 'bad'}">${STAT_NAMES[k]} ${v > 0 ? '+' : '−'}${Math.abs(v)}</em>`).join('')}</span>` : '<span class="pr-fx muted">指標不變</span>';
 
 const fmtPrice = (n) => `${n < 0 ? '−' : '+'}NT$ ${Math.abs(n).toLocaleString('en-US')}`;
 const fmtGram = (n) => `${n < 0 ? '−' : '+'}${Math.abs(n)} g`;
@@ -9,7 +17,7 @@ function specLine(part) {
   switch (part.category) {
     case 'groupset': return `大盤 ${v.chainrings.join('/')}T · 飛輪 ${v.cassette[0]}-${v.cassette[1]}T · ${v.speeds} 速`;
     case 'wheels': return `框高 ${v.rimDepth}mm · ${v.material === 'carbon' ? '碳纖維' : '鋁合金'} · ${v.rearDisc ? '後輪全封閉碟輪' : `${v.spokes} 輻條`}`;
-    case 'cockpit': return v.type === 'tt' ? `基座把 ${v.barWidth}mm · 延伸把 ${v.extLength}mm · 墊高 ${v.padStack}mm` : `把寬 ${v.barWidth}mm · 龍頭 ${v.stemLength}mm`;
+    case 'cockpit': return v.type === 'tt' ? `${part.spec ?? ''} · 墊高 ${v.riserHeight}mm` : v.clip ? part.spec : `把寬 ${v.barWidth}mm · 龍頭 ${v.stemLength}mm`;
     case 'tires': return `${v.tread === 'slick' ? '光頭' : '細紋'}胎面 · ${v.sidewall === 'tan' ? '黃皮' : '黑色'}胎側 · ${part.sizes.map((s) => s.width).join('/')}c · 價格為前後一對`;
     case 'saddle': return `長 ${v.length}mm · 寬 ${v.width}mm`;
     case 'pedals': return v.style === 'none' ? '整車售價通常不含卡踏' : `${{ shimano: 'SPD-SL 系統（黃色扣片）', look: 'Look Keo 系統（灰色扣片）', speedplay: 'Speedplay 四孔扣片' }[v.style]}${v.pod ? ' · 內建功率計' : ''}`;
@@ -61,6 +69,7 @@ export function initPartsPanel(root, store = mainStore) {
   const render = (s) => {
     const bike = bikeById(s.bikeId);
     if (!bike) return;
+    const base = computeSummary(s);
     for (const sec of sections) {
       const cat = sec.dataset.cat;
       const cur = partById(s.build[cat]);
@@ -69,7 +78,9 @@ export function initPartsPanel(root, store = mainStore) {
       if (cat === 'tires') {
         sec.querySelector('.width-row').innerHTML = DATA.tireWidths.map((tw) => {
           const reason = widthBlockReason(bike, tw.width);
-          return `<button class="chip ${tw.width === s.tireWidth ? 'active' : ''}" data-width="${tw.width}" ${reason ? `disabled title="${reason}"` : ''}>${tw.name}</button>`;
+          const d = tw.width === s.tireWidth || reason ? [] : statDelta(s, bike, base, { tireWidth: tw.width });
+          const tip = reason || (d.length ? d.map(([k, v]) => `${STAT_NAMES[k]} ${v > 0 ? '+' : '−'}${Math.abs(v)}`).join('、') : '');
+          return `<button class="chip ${tw.width === s.tireWidth ? 'active' : ''}" data-width="${tw.width}" ${reason ? 'disabled' : ''} ${tip ? `title="${tip}"` : ''}>${tw.name}${d.length ? `<span class="chip-fx">${d.map(([k, v]) => `${STAT_NAMES[k][0]}${v > 0 ? '+' : '−'}${Math.abs(v)}`).join(' ')}</span>` : ''}</button>`;
         }).join('') + (widthBlockReason(bike, 30) ? `<span class="width-note">${widthBlockReason(bike, 30)}</span>` : '');
       }
 
@@ -82,7 +93,7 @@ export function initPartsPanel(root, store = mainStore) {
           ? `<span class="pr-sel">已選 · NT$ ${part.price.toLocaleString('en-US')}</span><span>${partWeight(part, s.tireWidth)} g</span>`
           : `<span class="${dp > 0 ? 'up' : 'down'}">${dp === 0 ? '±NT$ 0' : fmtPrice(dp)}</span><span class="${dw > 0 ? 'up' : 'down'}">${dw === 0 ? '±0 g' : fmtGram(dw)}</span>`;
         return `<button class="part-row ${selected ? 'active' : ''}" data-cat="${cat}" data-id="${part.id}" ${reason ? 'disabled' : ''} aria-pressed="${selected}">
-          <span class="pr-main"><span class="pr-name">${part.name}</span><span class="pr-sub">${specLine(part)}</span>${part.priceRef ? `<span class="pr-ref">${part.price ? `NT$ ${part.price.toLocaleString('en-US')} · ` : ''}${part.priceRef}</span>` : ''}${reason ? `<span class="pr-reason">${reason}</span>` : ''}</span>
+          <span class="pr-main"><span class="pr-name">${part.name}</span><span class="pr-sub">${specLine(part)}</span>${selected || reason ? '' : fxHtml(statDelta(s, bike, base, { build: { ...s.build, [cat]: part.id } }))}${part.priceRef ? `<span class="pr-ref">${part.price ? `NT$ ${part.price.toLocaleString('en-US')} · ` : ''}${part.priceRef}</span>` : ''}${reason ? `<span class="pr-reason">${reason}</span>` : ''}</span>
           <span class="pr-diff mono">${diff}</span></button>`;
       }).join('');
     }
