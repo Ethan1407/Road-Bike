@@ -15,6 +15,7 @@ npm run build    # 輸出到 dist/
 - 換零件時會播放拆裝動畫（舊零件拆下 → 新零件裝上 → 六角扳手鎖螺絲）；系統設定「減少動態效果」時直接替換。
 - 地上的卡鞋扣片跟著卡踏系統變（SPD-SL 黃色、Look Keo 灰色、Speedplay 四孔）。
 - 左右欄可用頂端的箭頭整欄收合，總結卡（在左欄）點標題列可收合，偏好會記住。
+- 總結卡的「查看總覽・分享圖卡」：大圖、指標＋參考數據（齒比、框高、胎寬、Stack/Reach）、「想提升哪一項？」換件建議（可一鍵換上），以及 1080×1350 的 IG 貼文圖卡（分享／下載）。
 - 車款搜尋框：輸入型號篩選；資料庫沒有的型號可按「產生 3D 車架」，程式依名稱判斷類型（空力 / 爬坡 / 耐力 / 全能 / 三鐵）推估外型、幾何與價格，會標示「程式推估」，不是原廠資料。
 
 ## 車款比較（compare.html）
@@ -25,7 +26,7 @@ npm run build    # 輸出到 dist/
 
 | 想改什麼 | 檔案 | 欄位 |
 |---|---|---|
-| 車架組價格 / 重量 | `src/data/bikes.json` | `basePrice`（NT$）、`frameWeight`（g） |
+| 車架組價格 / 重量 | `src/data/bikes.json` | `basePrice`（NT$）、`priceRef`（價格來源，顯示在價格明細）、`frameWeight`（g） |
 | 零件價格 / 重量 | `src/data/parts.json` | `price`、`weight`、`priceRef`（價格來源說明）；輪胎 `price` 為前後一對、重量改 `sizes[].weight`（依寬度） |
 | 指標（空力/舒適/爬坡） | 車款 `stats`（0–10）、零件 `effect`（-3～+3）、輪胎寬度 `tireWidths[].effect` | 結果會限制在 0–10 |
 | 配色 | 車款 `colors[]` | `primary`、`secondary`（hex）、`pattern`：`solid` 單色 / `fade` 漸層、`metallic` 0–1、`pearl` 珍珠虹彩 |
@@ -57,20 +58,22 @@ npm run build    # 輸出到 dist/
    - `downTubeWidth`、`topTubeWidth`（mm）
    - `droppedSeatstay` + `seatstayDrop`（0–1，後上叉接在座管的高度比例）
    - `seatTubeCutout`（座管後方開孔）、`wavyForks`（波浪前叉 / 後下叉）、`asymmetric`（傳動側後下叉加粗）、`integratedCockpit`
-   - 三鐵：`tri`（上管補給盒、更深的管型）、`storage`（五通上方收納盒）
+   - 管型比例：`depthScale`（前後深度，爬坡車 0.8、空力車 1.1–1.15）、`widthScale`、`seatTubeScale`、`downTubeProfile`（下管另用 `flat` 等）、`downTubeWide`（下管寬扁倍率）、`slimStays`（細後上叉）
+   - 招牌特徵：`noseCone`（頭管鼻錐，Tarmac SL8）、`seatTubeCutout`（IsoFlow 開孔，Madone）、`integratedFork`（一體式前叉）、`compactRear`（傾斜上管小後三角）、`isp`（一體式座管＋座管帽）、`dSpacer`（D 形墊圈）、`dropoutCovers`（前叉後勾護蓋）、`onda`（明顯 S 形波浪前叉／後叉，搭配 `wavyForks`）、`bbKeel`（五通前伸龍骨）、`integratedClamp`（整合式座管束，否則顯示座管束環）、`cockpitStyle: "pace"`（一體把中央凹槽）
+   - 三鐵：`tri`（上管補給盒、前後很深而側向窄的管型）、`storage`（五通上方收納盒）、`beam`（無座管、無後上叉，上管當主樑撐座桿）、`horizontalStays`（水平後上叉）
 3. 有 `.glb` 模型就放進 `public/models/`，把路徑填在 `modelFile`；沒有就填 `null`，會用程式生成車架。
 
 ## 新增零件
 
-在 `parts.json` 的 `parts` 加一筆，`category` 填 `groupset | wheels | cockpit | tires | saddle | pedals`，`visual` 照同類零件的欄位填（例如輪組的 `rimDepth`、套件的 `chainrings` / `cassette` / `style`），3D 會自動依參數生成。
+在 `parts.json` 的 `parts` 加一筆，`category` 填 `groupset | wheels | cockpit | tires | saddle | pedals | computer`，`visual` 照同類零件的欄位填（例如輪組的 `rimDepth`、套件的 `chainrings` / `cassette` / `style`），3D 會自動依參數生成。
 
 ## 分享網址格式
 
-`#車款/尺寸/套件/輪組/把手/輪胎-寬度/坐墊/卡踏/配色編號+塗裝`，塗裝 `p` 烤漆、`g` 裸碳亮面、`m` 裸碳霧面。例：`#tarmac-sl8/56/duraace/c50/split/corsa-pro-28/short/pd-r9100/0p`
+`#車款/尺寸/套件/輪組/把手/輪胎-寬度/坐墊/卡踏/配色編號+塗裝/車表`，塗裝 `p` 烤漆、`g` 裸碳亮面、`m` 裸碳霧面（車表放最後，舊連結沒有也能開）。例：`#tarmac-sl8/56/duraace/c50/split/corsa-pro-28/short/pd-r9100/0p/edge-1050`
 
 ## 效能
 
-- 每個零件內材質相同的 mesh 會合併（`mergeByMaterial`），輻條與鏈條用 InstancedMesh；整車約 60 個 draw call（含陰影）。
+- 每個零件內材質相同的 mesh 會合併（`mergeByMaterial`），輻條與鏈條用 InstancedMesh；整車約 95–115 個 draw call（含陰影；鏈條、輪框貼紙、卡鞋、車表等細節加入後）。
 - 換零件只重建該零件並釋放舊 geometry / material；貼圖由 `textures.js` 快取共用。
 - 開發時加 `?perf` 會自動輪換所有車款與零件，在 console 印出 draw call 與 GPU 記憶體，可用來檢查記憶體是否累積。
 
