@@ -40,6 +40,7 @@ export function createBikeView(container, store, opts = {}) {
     syncParts(now, start, false);
     scene.add(built.group);
     if (focused) { built.setFocus(focused); built.focus.value = 1; }
+    built.setLights(now.lightsOn);
     opts.onBuilt?.(built);
   }
   function syncParts(s, prev, animate = true) {
@@ -47,6 +48,7 @@ export function createBikeView(container, store, opts = {}) {
       if (id !== prev.build[c] || (c === 'tires' && s.tireWidth !== prev.tireWidth)) current.setPart(c, partFor(c, id, s), animate);
     }
   }
+  store.subscribe((s, prev) => { if (s.lightsOn !== prev.lightsOn) current?.setLights(s.lightsOn); });
   store.subscribe((s, prev) => {
     if (!s.bikeId) return;
     if (s.bikeId !== prev.bikeId || s.sizeLabel !== prev.sizeLabel) rebuild(s);

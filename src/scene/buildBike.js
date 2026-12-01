@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { getCarbonTextures } from './textures.js';
-import { sweep, shaped, lerp, metalMaterial, PART_BUILDERS, buildShifters, buildShoes, buildComputer, tireOuterR, mergeByMaterial, CRANK_PHI, CRANK_LEN, BEAD_R } from './parts.js';
+import { sweep, shaped, lerp, metalMaterial, PART_BUILDERS, buildShifters, buildShoes, buildComputer, buildLights, tireOuterR, mergeByMaterial, CRANK_PHI, CRANK_LEN, BEAD_R } from './parts.js';
 import { reducedMotion } from './setupScene.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -181,10 +181,7 @@ function buildProceduralFrame(bike, size, mats) {
   if (s.isp) {
     add(sweep([stTop.clone().addScaledVector(p.seatDir, -0.03), p.postTop], { profile: 'aero', depth: [0.04, 0.034], width: [0.03, 0.026], seg: 6 }), mats.accent);
   } else {
-    add(sweep([p.seatJ.clone().addScaledVector(p.seatDir, -0.05), p.postTop], {
-      profile: aero ? 'aero' : 'round',
-      depth: aero ? 0.036 : 0.0272, width: aero ? 0.022 : 0.0272, seg: 4,
-    }));
+    // 座管本體改由「座管」零件（parts.js buildSeatpost）生成，可換避震／偏移座管
     if (!s.integratedClamp && !s.beam && !s.seatTubeCutout) {
       const clamp = new THREE.Mesh(new THREE.CylinderGeometry(aero ? 0.024 : 0.019, aero ? 0.024 : 0.019, 0.014, 24), mats.accent);
       clamp.position.copy(stTop.clone().addScaledVector(p.seatDir, -0.004));
@@ -536,12 +533,20 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     cockpit: [V(0.12, 0.14, 0), () => p.htTop.clone().addScaledVector(p.steer, -0.05).add(V(0.02, 0, 0))],
     saddle: [p.seatDir.clone().multiplyScalar(0.2), () => p.postTop.clone().add(V(0, -0.02, 0.025))],
     pedals: [V(0, 0, 0.22), () => crankEnd],
+    seatpost: [p.seatDir.clone().multiplyScalar(0.16), () => p.seatJ.clone().addScaledVector(p.seatDir, 0.01).add(V(-0.02, 0, 0.02))],
     shifters: [V(0.08, 0.1, 0), null],
+    bottles: [V(0, 0, 0.3), null],
+    lights: [V(0, 0.08, 0.2), null],
     computer: [V(0.06, 0.12, 0), null],             // 1/4 轉卡座，不用工具
     shoes: [V(0, 0.12, 0), null],
   };
 
   const slots = {}, visuals = {};
+  p.mods = visuals;      // 零件 builder 透過 p.mods 讀取改裝選項（曲柄長度、大盤、功率計、導輪、座管、把寬…）
+  p.look = look;
+  // 改裝分類 → 需要跟著重建的零件插槽
+  const REBUILD = { crank: ['groupset', 'pedals'], chainring: ['groupset'], powermeter: ['groupset'], pulley: ['groupset'], rotor: ['groupset'], seatpost: ['saddle'], cockpit: [], barwidth: ['cockpit'], stem: ['cockpit'], bartape: ['cockpit'], tapethick: ['cockpit'] };
+  const parts = {}; // category → 目前的零件物件（重建時用）
   let swapChain = Promise.resolve(), batch = null;
   /** 一次換裝：同一批零件（例如套件＋連動的煞變把）同時拆、同時裝，最後才出現工具 */
   async function runSwap(items, tool) {
@@ -594,19 +599,32 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
   /** 只替換該分類的 mesh；煞變把同時依賴套件與把手 → 兩者任一改變就重建（同一批動畫）；卡鞋跟著卡踏系統 */
   function setPart(category, part, animate = false) {
     const builder = PART_BUILDERS[category];
-    if (!part || (!builder && category !== 'computer')) return;
+    if (!part) return;
     if (fromModel) built.modelSlots[category === 'tires' ? 'wheels' : category]?.forEach((m) => { m.visible = false; });
     visuals[category] = part.visual;
+    parts[category] = part;
     batch = animate ? [] : null;
     if (builder) mount(category, mergeByMaterial(builder(p, part.visual, bike)), animate);
     if ((category === 'groupset' || category === 'cockpit') && visuals.groupset && visuals.cockpit) {
       mount('shifters', mergeByMaterial(buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
+    }
+    // 車燈：前燈在把手、尾燈在座管 → 換車燈、把手、座管都要重建
+    if (['lights', 'cockpit', 'seatpost', 'barwidth', 'stem'].includes(category) && visuals.lights && visuals.cockpit) {
+      mount('lights', mergeByMaterial(buildLights(p, visuals.lights, visuals.cockpit, bike)), animate);
+      applyLights();
     }
     // 車表裝在把手上：換車表或換把手都要重建
     if ((category === 'computer' || category === 'cockpit') && visuals.computer && visuals.cockpit) {
       mount('computer', mergeByMaterial(buildComputer(p, visuals.computer, visuals.cockpit)), animate);
     }
     if (category === 'pedals') mount('shoes', mergeByMaterial(buildShoes(part.visual)), animate);
+    // 改裝選項：重建受影響的插槽（例如換曲柄長度 → 曲柄組與卡踏）
+    for (const dep of REBUILD[category] ?? []) {
+      if (!parts[dep] || !PART_BUILDERS[dep]) continue;
+      mount(dep, mergeByMaterial(PART_BUILDERS[dep](p, parts[dep].visual, bike)), animate);
+      if (dep === 'cockpit' && visuals.groupset) mount('shifters', mergeByMaterial(buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
+      if (dep === 'cockpit' && visuals.computer) mount('computer', mergeByMaterial(buildComputer(p, visuals.computer, visuals.cockpit)), animate);
+    }
     if (category === 'tires') bikeG.position.y = tireOuterR(part.visual.width) - WHEEL_R; // 胎高改變 → 整車貼地
     if (batch?.length) {
       const items = batch;
@@ -617,6 +635,16 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     applyFocus();
   }
 
+  // ---- 車燈開關：前燈暖白、尾燈紅，發光材質＋光暈＋點光源 ----
+  let lightsOn = false;
+  function applyLights() {
+    group.traverse((o) => {
+      if (!o.userData.lamp) return;
+      if (o.isPointLight) o.intensity = lightsOn ? (o.color.r > o.color.g * 2 ? 0.25 : 0.6) : 0;
+      else if (o.isSprite) o.visible = lightsOn;
+      else if (o.material) o.material.emissiveIntensity = lightsOn ? 6 : 0;
+    });
+  }
   // ---- 聚焦與點選 ----
   let focusCat = null;
   const slotOf = (o) => { while (o && o.parent !== partsRoot && o.parent !== shoesRoot && o !== built.frame) o = o.parent; return o; };
@@ -638,12 +666,17 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     focus,
     setPart,
     setFocus(cat) { focusCat = cat; applyFocus(); },
+    setLights(on) { lightsOn = !!on; applyLights(); },
     /** 射線點到哪一類零件（wheels / tires / groupset / cockpit / saddle / pedals / frame），沒點到回傳 null */
     pick(raycaster) {
       for (const hit of raycaster.intersectObject(group, true)) { if (!hit.object.visible) continue; const c = catOf(slotOf(hit.object)); if (c) return c; }
       return null;
     },
-    setLook: (l) => applyLook(mats, l),
+    setLook(l) {
+      applyLook(mats, l);
+      p.look = l;
+      if (visuals.bartape?.color === 'frame' && parts.cockpit) setPart('cockpit', parts.cockpit, false); // 把帶跟車架同色
+    },
     dispose() { disposeTree(group); group.removeFromParent(); },
   };
 }
