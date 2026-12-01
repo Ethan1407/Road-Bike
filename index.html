@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BikeLab — 公路車 3D 選購模擬</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#">Bike<span>Lab</span></a>
+    <nav class="nav-links"><span class="nav-tag">Configurator</span><button class="share-btn">分享組合</button></nav>
+  </header>
+
+  <main class="layout">
+    <aside class="col-left" id="bike-picker" aria-label="車款選擇">
+      <button class="col-collapse" data-side="left" aria-label="收合左欄" aria-expanded="true"><span class="col-rail-label">車款・尺寸</span></button>
+      <h2 class="col-title">車款</h2>
+      <div class="placeholder">車款卡片（階段 6）</div>
+      <div id="size-picker">
+        <h2 class="col-title">尺寸</h2>
+        <div class="placeholder">尺寸選擇＋推薦（階段 6）</div>
+      </div>
+    </aside>
+
+    <section class="viewer" id="viewer" aria-label="3D 預覽">
+      <div class="viewer-meta" id="viewer-meta"></div>
+      <div class="viewer-tools">
+        <button class="focus-chip" hidden></button>
+        <button class="view-reset" title="重設視角">⟲ 重設視角</button>
+      </div>
+      <p class="viewer-hint">拖曳旋轉・右鍵或 Shift＋拖曳平移・滾輪縮放・點擊零件可直接更換</p>
+    </section>
+
+    <aside class="col-right" id="drawer" aria-label="零件與總結">
+      <button class="col-collapse" data-side="right" aria-label="收合右欄" aria-expanded="true"><span class="col-rail-label">零件・總結</span></button>
+      <button class="drawer-handle" aria-label="展開 / 收合零件面板"></button>
+      <div id="parts-panel">
+        <h2 class="col-title">零件</h2>
+        <div class="placeholder">零件面板（階段 6）</div>
+      </div>
+      <div id="summary" class="summary-card">
+        <div class="placeholder">總結卡（階段 6）</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>價格與規格為參考值，實際以各品牌官方公告為準。本站與各品牌無任何合作關係，品牌名稱與商標屬各品牌所有。</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
