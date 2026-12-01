@@ -102,4 +102,6 @@ export function restoreCustomBikes() {
   try { JSON.parse(localStorage.getItem(KEY) || '[]').reverse().forEach((n) => { const b = generateBike(n); if (b) registerBike(b); }); } catch {}
 }
 // 分享網址裡的 custom-xxx：由 slug 重建（同名稱 → 同一台車）
-addBikeResolver((id) => (id.startsWith(PREFIX) ? generateBike(nameOfSlug(id.slice(PREFIX.length))) : null));
+// 白名單：只接受 custom- 後面是字母、數字、點、連字號（最長 40 字）的 id；其他（例如 <script>）一律不處理
+const CUSTOM_ID = /^custom-[\p{L}\p{N}.\-]{1,40}$/u;
+addBikeResolver((id) => (CUSTOM_ID.test(id) ? generateBike(nameOfSlug(id.slice(PREFIX.length))) : null));

@@ -34,8 +34,11 @@ export function initSizePicker(root, store = mainStore) {
     const h = +f.get('h'), i = +f.get('i') || null;
     const bike = bikeById(store.get().bikeId);
     const r = recommendSize(bike, h, i);
+    if (!r) { recommended = []; out.textContent = '請輸入 100–230 cm 之間的身高'; render(store.get()); return; }
     recommended = r.sizes;
-    out.innerHTML = r.between
+    out.innerHTML = r.outOfRange
+      ? `<p>你的身高超出這台車的尺寸範圍，最接近的是 <b>${r.sizes[0]}</b>，建議到車店試騎或考慮其他車款。</p>`
+      : r.between
       ? `<p>建議 <b>${r.sizes[0]}</b> 或 <b>${r.sizes[1]}</b>，你剛好落在兩個尺寸之間：</p>
          <ul><li>選小一號（${r.sizes[0]}）→ 姿勢較競技、操控靈活</li><li>選大一號（${r.sizes[1]}）→ 姿勢較舒適、直線穩定</li></ul>`
       : `<p>建議尺寸 <b>${r.sizes[0]}</b></p>`;
