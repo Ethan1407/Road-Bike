@@ -2,31 +2,53 @@
 import bikesData from './data/bikes.json';
 import partsData from './data/parts.json';
 
-const state = {
-  bikeId: null,
-  sizeLabel: null,
-  colorIndex: 0,
-  finishId: 'paint', // bikes.json finishes[].id
-  build: {},         // { groupset, wheels, cockpit, tires, saddle } → part id
-  tireWidth: 28,     // 輪胎寬度（c）
-  saved: [],         // 比較用，最多 2 組（階段 7）
-};
-
-const listeners = new Set();
-export const getState = () => state;
-export function setState(patch) {
-  const prev = { ...state, build: { ...state.build } };
-  Object.assign(state, patch);
-  listeners.forEach((fn) => fn(state, prev));
+/** 狀態容器：設定頁用一個（mainStore），比較頁左右各一個 */
+export function createStore(init = {}) {
+  const state = {
+    bikeId: null,
+    sizeLabel: null,
+    colorIndex: 0,
+    finishId: 'paint', // bikes.json finishes[].id
+    build: {},         // { groupset, wheels, cockpit, tires, saddle, pedals } → part id
+    tireWidth: 28,     // 輪胎寬度（c）
+    saved: [],         // 組合比較（最多 2 組）
+    ...init,
+  };
+  const listeners = new Set();
+  return {
+    get: () => state,
+    set(patch) {
+      const prev = { ...state, build: { ...state.build } };
+      Object.assign(state, patch);
+      listeners.forEach((fn) => fn(state, prev));
+    },
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  };
 }
-export function subscribe(fn) {
-  listeners.add(fn);
-  return () => listeners.delete(fn);
-}
+export const mainStore = createStore();
+export const getState = mainStore.get;
+export const setState = mainStore.set;
+export const subscribe = mainStore.subscribe;
 
 /* ---------- 查詢 ---------- */
 export const DATA = { ...bikesData, ...partsData };
-export const bikeById = (id) => bikesData.bikes.find((b) => b.id === id);
+const resolvers = [];
+/** 讓其他模組（customBike.js）處理找不到的 id，例如分享網址裡的自訂車款 */
+export const addBikeResolver = (fn) => resolvers.push(fn);
+export const registerBike = (bike) => { if (!bikesData.bikes.some((b) => b.id === bike.id)) bikesData.bikes.push(bike); return bike; };
+export const bikeById = (id) => {
+  const hit = bikesData.bikes.find((b) => b.id === id);
+  if (hit || !id) return hit;
+  for (const fn of resolvers) { const b = fn(id); if (b) return registerBike(b); }
+  return undefined;
+};
+/** 依車款預設組合＋輪胎寬度（受輪胎間隙限制）產生「選這台車」的狀態 */
+export function bikePatch(id, prevWidth = 28) {
+  const b = bikeById(id);
+  let tireWidth = b.defaultTireWidth ?? prevWidth;
+  while (widthBlockReason(b, tireWidth) && tireWidth > 25) tireWidth -= tireWidth === 30 ? 2 : 3;
+  return { bikeId: id, sizeLabel: b.defaultSize, colorIndex: 0, finishId: 'paint', build: { ...b.defaultBuild }, tireWidth };
+}
 export const partById = (id) => partsData.parts.find((x) => x.id === id);
 export const sizeOf = (bike, label) => bike.sizes.find((s) => s.label === label) ?? bike.sizes.find((s) => s.label === bike.defaultSize);
 
@@ -48,7 +70,8 @@ export function blockReason(bike, build, category, candidateId) {
     if (r.type !== 'disallow') continue;
     const whenBike = r.when.bike?.includes(bike.id);
     const whenPart = r.when.part?.some((id) => ids.includes(id));
-    if (!(whenBike || whenPart)) continue;
+    const whenKind = r.when.kind?.includes(bike.kind ?? 'road'); // kind：road（預設）| tri
+    if (!(whenBike || whenPart || whenKind)) continue;
     const involved = r.disallow.includes(candidateId) || r.when.part?.includes(candidateId);
     if (involved && r.disallow.some((id) => ids.includes(id))) return reasonText(r);
   }
@@ -62,7 +85,7 @@ export function widthBlockReason(bike, width) {
 /* ---------- 價格 / 重量 / 指標 ---------- */
 export const SIZE_STEP_G = 40; // 每差一號約 ±40g（approx）
 
-export function computeSummary(s = state) {
+export function computeSummary(s = mainStore.get()) {
   const bike = bikeById(s.bikeId);
   if (!bike) return null;
   const size = sizeOf(bike, s.sizeLabel);

@@ -1,92 +1,261 @@
 {
   "categories": [
-    { "id": "groupset", "name": "套件" },
-    { "id": "wheels", "name": "輪組" },
-    { "id": "cockpit", "name": "把手" },
-    { "id": "tires", "name": "輪胎" },
-    { "id": "saddle", "name": "坐墊" },
-    { "id": "pedals", "name": "卡踏" }
+    {
+      "id": "groupset",
+      "name": "套件"
+    },
+    {
+      "id": "wheels",
+      "name": "輪組"
+    },
+    {
+      "id": "cockpit",
+      "name": "把手"
+    },
+    {
+      "id": "tires",
+      "name": "輪胎"
+    },
+    {
+      "id": "saddle",
+      "name": "坐墊"
+    },
+    {
+      "id": "pedals",
+      "name": "卡踏"
+    }
   ],
   "parts": [
     {
       "id": "105di2",
       "category": "groupset",
       "name": "Shimano 105 Di2",
-      "price": 45000,
+      "price": 37000,
       "weight": 2950,
       "approx": true,
-      "visual": { "style": "shimano", "crankColor": "#2B2B2D", "accent": "#1D1D1F", "metalness": 0.8, "roughness": 0.45, "chainrings": [ 52, 36 ], "cassette": [ 11, 34 ], "speeds": 12 },
-      "effect": { "aero": 0, "comfort": 0, "climbing": -1 }
+      "visual": {
+        "style": "shimano",
+        "crankColor": "#2B2B2D",
+        "accent": "#1D1D1F",
+        "metalness": 0.8,
+        "roughness": 0.45,
+        "chainrings": [
+          52,
+          36
+        ],
+        "cassette": [
+          11,
+          34
+        ],
+        "speeds": 12
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": -1
+      },
+      "priceRef": "台灣車行 105 Di2 小全套約 NT$29,500–33,000，另加大盤飛輪鏈條估算"
     },
     {
       "id": "ultegra",
       "category": "groupset",
       "name": "Shimano Ultegra Di2",
-      "price": 75000,
+      "price": 65680,
       "weight": 2550,
       "approx": true,
-      "visual": { "style": "shimano", "crankColor": "#3A3B3E", "accent": "#5A5C60", "metalness": 0.9, "roughness": 0.3, "chainrings": [ 52, 36 ], "cassette": [ 11, 30 ], "speeds": 12 },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+      "visual": {
+        "style": "shimano",
+        "crankColor": "#3A3B3E",
+        "accent": "#5A5C60",
+        "metalness": 0.9,
+        "roughness": 0.3,
+        "chainrings": [
+          52,
+          36
+        ],
+        "cassette": [
+          11,
+          30
+        ],
+        "speeds": 12
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      },
+      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Ultegra Di2 油壓碟煞整套"
     },
     {
       "id": "duraace",
       "category": "groupset",
       "name": "Shimano Dura-Ace Di2",
-      "price": 125000,
+      "price": 107390,
       "weight": 2350,
       "approx": true,
-      "visual": { "style": "shimano", "crankColor": "#2A2B2E", "accent": "#8A8D92", "metalness": 1.0, "roughness": 0.15, "chainrings": [ 54, 40 ], "cassette": [ 11, 30 ], "speeds": 12 },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 1 }
+      "visual": {
+        "style": "shimano",
+        "crankColor": "#2A2B2E",
+        "accent": "#8A8D92",
+        "metalness": 1,
+        "roughness": 0.15,
+        "chainrings": [
+          54,
+          40
+        ],
+        "cassette": [
+          11,
+          30
+        ],
+        "speeds": 12
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1
+      },
+      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Dura-Ace Di2 油壓碟煞整套"
     },
     {
       "id": "red-axs",
       "category": "groupset",
       "name": "SRAM Red AXS",
-      "price": 135000,
+      "price": 120000,
       "weight": 2500,
       "approx": true,
-      "visual": { "style": "sram", "crankColor": "#111111", "accent": "#D01F2C", "metalness": 0.85, "roughness": 0.35, "chainrings": [ 50, 37 ], "cassette": [ 10, 33 ], "speeds": 12 },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 1 }
+      "visual": {
+        "style": "sram",
+        "crankColor": "#111111",
+        "accent": "#D01F2C",
+        "metalness": 0.85,
+        "roughness": 0.35,
+        "chainrings": [
+          50,
+          37
+        ],
+        "cassette": [
+          10,
+          33
+        ],
+        "speeds": 12
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1
+      },
+      "priceRef": "台灣經銷 E1 小全套 NT$91,350；大全套市價約 NT$118,000–125,000"
     },
     {
       "id": "alloy",
       "category": "wheels",
       "name": "鋁合金入門輪（低框 25mm）",
-      "price": 12000,
+      "price": 9000,
       "weight": 1750,
       "approx": true,
-      "visual": { "rimDepth": 25, "rimWidth": 21, "material": "alloy", "rimColor": "#2E2F31", "spokes": 28, "hubColor": "#3A3A3A" },
-      "effect": { "aero": -2, "comfort": 1, "climbing": -1 }
+      "visual": {
+        "rimDepth": 25,
+        "rimWidth": 21,
+        "material": "alloy",
+        "rimColor": "#2E2F31",
+        "spokes": 28,
+        "hubColor": "#3A3A3A"
+      },
+      "effect": {
+        "aero": -2,
+        "comfort": 1,
+        "climbing": -1
+      },
+      "priceRef": "入門鋁合金碟煞輪組市價估算（未查到單一型號官方價）"
     },
     {
       "id": "c35",
       "category": "wheels",
-      "name": "碳纖維 35mm",
-      "price": 45000,
-      "weight": 1350,
+      "name": "Shimano Ultegra C36（碳纖維 36mm）",
+      "price": 42000,
+      "weight": 1488,
       "approx": true,
-      "visual": { "rimDepth": 35, "rimWidth": 23, "material": "carbon", "rimColor": "#161616", "spokes": 24, "hubColor": "#1E1E1E" },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 2 }
+      "visual": {
+        "rimDepth": 36,
+        "rimWidth": 23,
+        "material": "carbon",
+        "rimColor": "#161616",
+        "spokes": 24,
+        "hubColor": "#1E1E1E"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 2
+      },
+      "priceRef": "WH-R8170-C36-TL 台灣車行 NT$40,375–42,500"
     },
     {
       "id": "c50",
       "category": "wheels",
-      "name": "碳纖維 50mm",
-      "price": 55000,
-      "weight": 1450,
+      "name": "Shimano Dura-Ace C50（碳纖維 50mm）",
+      "price": 62000,
+      "weight": 1461,
       "approx": true,
-      "visual": { "rimDepth": 50, "rimWidth": 24, "material": "carbon", "rimColor": "#161616", "spokes": 24, "hubColor": "#1E1E1E" },
-      "effect": { "aero": 1, "comfort": 0, "climbing": 1 }
+      "visual": {
+        "rimDepth": 50,
+        "rimWidth": 24,
+        "material": "carbon",
+        "rimColor": "#161616",
+        "spokes": 24,
+        "hubColor": "#1E1E1E"
+      },
+      "effect": {
+        "aero": 1,
+        "comfort": 0,
+        "climbing": 1
+      },
+      "priceRef": "WH-R9270-C50-TL 台灣車行 NT$57,400–65,840"
     },
     {
       "id": "c65",
       "category": "wheels",
-      "name": "碳纖維 65mm 深框",
-      "price": 60000,
-      "weight": 1620,
+      "name": "Shimano Dura-Ace C60（碳纖維 60mm 深框）",
+      "price": 66000,
+      "weight": 1609,
       "approx": true,
-      "visual": { "rimDepth": 65, "rimWidth": 25, "material": "carbon", "rimColor": "#161616", "spokes": 24, "hubColor": "#1E1E1E" },
-      "effect": { "aero": 3, "comfort": -1, "climbing": -1 }
+      "visual": {
+        "rimDepth": 60,
+        "rimWidth": 25,
+        "material": "carbon",
+        "rimColor": "#161616",
+        "spokes": 24,
+        "hubColor": "#1E1E1E"
+      },
+      "effect": {
+        "aero": 3,
+        "comfort": -1,
+        "climbing": -1
+      },
+      "priceRef": "Dura-Ace C60 依 C50 台灣售價與國外價差估算"
+    },
+    {
+      "id": "disc",
+      "category": "wheels",
+      "name": "Zipp 858 NSW 前輪＋碟輪後輪",
+      "price": 100000,
+      "weight": 1950,
+      "approx": true,
+      "visual": {
+        "rimDepth": 80,
+        "rimWidth": 26,
+        "material": "carbon",
+        "rimColor": "#161616",
+        "spokes": 20,
+        "hubColor": "#1E1E1E",
+        "rearDisc": true
+      },
+      "effect": {
+        "aero": 4,
+        "comfort": -2,
+        "climbing": -3
+      },
+      "priceRef": "國外售價約 US$3,000（858 前輪＋碟輪）換算估計，台灣無公開定價"
     },
     {
       "id": "split",
@@ -95,98 +264,245 @@
       "price": 6000,
       "weight": 560,
       "approx": true,
-      "visual": { "type": "split", "stemLength": 110, "barWidth": 420, "reach": 80, "drop": 125, "color": "#1C1C1C", "tape": "#1A1A1A" },
-      "effect": { "aero": -1, "comfort": 1, "climbing": 0 }
+      "visual": {
+        "type": "split",
+        "stemLength": 110,
+        "barWidth": 420,
+        "reach": 80,
+        "drop": 125,
+        "color": "#1C1C1C",
+        "tape": "#1A1A1A"
+      },
+      "effect": {
+        "aero": -1,
+        "comfort": 1,
+        "climbing": 0
+      },
+      "priceRef": "鋁合金龍頭＋彎把市價估算"
     },
     {
       "id": "integrated",
       "category": "cockpit",
-      "name": "一體式碳把",
-      "price": 25000,
+      "name": "一體式碳把（原廠整合走線）",
+      "price": 22000,
       "weight": 380,
       "approx": true,
-      "visual": { "type": "integrated", "stemLength": 110, "barWidth": 400, "reach": 80, "drop": 125, "color": "#151515", "tape": "#1A1A1A" },
-      "effect": { "aero": 2, "comfort": -1, "climbing": 0 }
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A"
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "原廠碳纖維一體把市價約 NT$18,000–25,000（估算）"
+    },
+    {
+      "id": "tt-bar",
+      "category": "cockpit",
+      "name": "三鐵休息把（基座把＋延伸把）",
+      "price": 35000,
+      "weight": 950,
+      "approx": true,
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
+        "padStack": 70,
+        "extLength": 340,
+        "reach": 0,
+        "drop": 0,
+        "color": "#151515",
+        "tape": "#1A1A1A"
+      },
+      "effect": {
+        "aero": 3,
+        "comfort": -2,
+        "climbing": -1
+      },
+      "priceRef": "碳纖維休息把市價估算"
     },
     {
       "id": "gp5000",
       "category": "tires",
       "name": "Continental GP5000 S TR",
-      "price": 8400,
+      "price": 4800,
       "approx": true,
-      "visual": { "tread": "fine", "sidewall": "black" },
+      "visual": {
+        "tread": "fine",
+        "sidewall": "black"
+      },
       "sizes": [
-        { "width": 25, "weight": 500 },
-        { "width": 28, "weight": 560 },
-        { "width": 30, "weight": 600 }
+        {
+          "width": 25,
+          "weight": 500
+        },
+        {
+          "width": 28,
+          "weight": 560
+        },
+        {
+          "width": 30,
+          "weight": 600
+        }
       ],
-      "effect": { "aero": 0, "comfort": 0, "climbing": 1 }
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1
+      },
+      "priceRef": "台灣售價每條約 NT$2,000–2,500，價格為前後一對"
     },
     {
       "id": "corsa-pro",
       "category": "tires",
       "name": "Vittoria Corsa Pro",
-      "price": 9200,
+      "price": 5200,
       "approx": true,
-      "visual": { "tread": "fine", "sidewall": "tan" },
+      "visual": {
+        "tread": "fine",
+        "sidewall": "tan"
+      },
       "sizes": [
-        { "width": 25, "weight": 500 },
-        { "width": 28, "weight": 540 },
-        { "width": 30, "weight": 580 }
+        {
+          "width": 25,
+          "weight": 500
+        },
+        {
+          "width": 28,
+          "weight": 540
+        },
+        {
+          "width": 30,
+          "weight": 580
+        }
       ],
-      "effect": { "aero": 0, "comfort": 1, "climbing": 1 }
+      "effect": {
+        "aero": 0,
+        "comfort": 1,
+        "climbing": 1
+      },
+      "priceRef": "PChome / 車行每條約 NT$2,480–2,800，價格為前後一對"
     },
     {
       "id": "pzero",
       "category": "tires",
       "name": "Pirelli P Zero Race TLR",
-      "price": 8000,
+      "price": 4800,
       "approx": true,
-      "visual": { "tread": "slick", "sidewall": "black" },
+      "visual": {
+        "tread": "slick",
+        "sidewall": "black"
+      },
       "sizes": [
-        { "width": 25, "weight": 520 },
-        { "width": 28, "weight": 580 },
-        { "width": 30, "weight": 620 }
+        {
+          "width": 25,
+          "weight": 520
+        },
+        {
+          "width": 28,
+          "weight": 580
+        },
+        {
+          "width": 30,
+          "weight": 620
+        }
       ],
-      "effect": { "aero": 1, "comfort": 0, "climbing": 0 }
+      "effect": {
+        "aero": 1,
+        "comfort": 0,
+        "climbing": 0
+      },
+      "priceRef": "車行每條 NT$2,080–2,500，價格為前後一對"
     },
     {
       "id": "pro-one",
       "category": "tires",
       "name": "Schwalbe Pro One TLE",
-      "price": 7600,
+      "price": 4800,
       "approx": true,
-      "visual": { "tread": "fine", "sidewall": "black" },
+      "visual": {
+        "tread": "fine",
+        "sidewall": "black"
+      },
       "sizes": [
-        { "width": 25, "weight": 520 },
-        { "width": 28, "weight": 580 },
-        { "width": 30, "weight": 640 }
+        {
+          "width": 25,
+          "weight": 520
+        },
+        {
+          "width": 28,
+          "weight": 580
+        },
+        {
+          "width": 30,
+          "weight": 640
+        }
       ],
-      "effect": { "aero": 0, "comfort": 1, "climbing": 0 }
+      "effect": {
+        "aero": 0,
+        "comfort": 1,
+        "climbing": 0
+      },
+      "priceRef": "車行每條約 NT$2,380–2,410，價格為前後一對"
     },
     {
       "id": "training",
       "category": "tires",
       "name": "入門訓練胎（鋼絲胎）",
-      "price": 2000,
+      "price": 1200,
       "approx": true,
-      "visual": { "tread": "fine", "sidewall": "black" },
+      "visual": {
+        "tread": "fine",
+        "sidewall": "black"
+      },
       "sizes": [
-        { "width": 25, "weight": 620 },
-        { "width": 28, "weight": 700 },
-        { "width": 30, "weight": 760 }
+        {
+          "width": 25,
+          "weight": 620
+        },
+        {
+          "width": 28,
+          "weight": 700
+        },
+        {
+          "width": 30,
+          "weight": 760
+        }
       ],
-      "effect": { "aero": 0, "comfort": -1, "climbing": -1 }
+      "effect": {
+        "aero": 0,
+        "comfort": -1,
+        "climbing": -1
+      },
+      "priceRef": "入門鋼絲胎每條約 NT$500–700（估算），價格為前後一對"
     },
     {
       "id": "standard",
       "category": "saddle",
       "name": "一般款",
-      "price": 4500,
+      "price": 3500,
       "weight": 230,
       "approx": true,
-      "visual": { "shape": "standard", "length": 275, "width": 143, "color": "#1A1A1A", "rails": "#8A8D92" },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+      "visual": {
+        "shape": "standard",
+        "length": 275,
+        "width": 143,
+        "color": "#1A1A1A",
+        "rails": "#8A8D92"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      },
+      "priceRef": "一般運動坐墊市價估算"
     },
     {
       "id": "short",
@@ -195,18 +511,62 @@
       "price": 6500,
       "weight": 200,
       "approx": true,
-      "visual": { "shape": "short", "length": 245, "width": 143, "color": "#1A1A1A", "rails": "#2A2A2A" },
-      "effect": { "aero": 0, "comfort": 1, "climbing": 0 }
+      "visual": {
+        "shape": "short",
+        "length": 245,
+        "width": 143,
+        "color": "#1A1A1A",
+        "rails": "#2A2A2A"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 1,
+        "climbing": 0
+      },
+      "priceRef": "短鼻競賽坐墊市價估算"
     },
     {
       "id": "3d",
       "category": "saddle",
-      "name": "3D 列印款",
-      "price": 12000,
+      "name": "3D 列印款（如 S-Works Power Mirror）",
+      "price": 14500,
       "weight": 190,
       "approx": true,
-      "visual": { "shape": "3d", "length": 250, "width": 143, "color": "#202020", "rails": "#1A1A1A", "lattice": true },
-      "effect": { "aero": 0, "comfort": 2, "climbing": 0 }
+      "visual": {
+        "shape": "3d",
+        "length": 250,
+        "width": 143,
+        "color": "#202020",
+        "rails": "#1A1A1A",
+        "lattice": true
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 2,
+        "climbing": 0
+      },
+      "priceRef": "Specialized 台灣官網 NT$14,500"
+    },
+    {
+      "id": "tri-saddle",
+      "category": "saddle",
+      "name": "三鐵分岔鼻款",
+      "price": 6000,
+      "weight": 260,
+      "approx": true,
+      "visual": {
+        "shape": "tri",
+        "length": 250,
+        "width": 140,
+        "color": "#1A1A1A",
+        "rails": "#2A2A2A"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 1,
+        "climbing": 0
+      },
+      "priceRef": "三鐵分岔鼻坐墊市價估算"
     },
     {
       "id": "no-pedals",
@@ -215,58 +575,115 @@
       "price": 0,
       "weight": 0,
       "approx": true,
-      "visual": { "style": "none" },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+      "visual": {
+        "style": "none"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      }
     },
     {
       "id": "pd-r8000",
       "category": "pedals",
       "name": "Shimano Ultegra PD-R8000",
-      "price": 5200,
+      "price": 4200,
       "weight": 248,
       "approx": true,
-      "visual": { "style": "shimano", "body": "#1e1f22", "plate": "#8a8d92", "cleat": "#e8c32a" },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+      "visual": {
+        "style": "shimano",
+        "body": "#1e1f22",
+        "plate": "#8a8d92",
+        "cleat": "#e8c32a"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      },
+      "priceRef": "台灣比價 NT$3,300–4,900"
     },
     {
       "id": "pd-r9100",
       "category": "pedals",
       "name": "Shimano Dura-Ace PD-R9100",
-      "price": 8500,
+      "price": 6800,
       "weight": 228,
       "approx": true,
-      "visual": { "style": "shimano", "body": "#2a2b2e", "plate": "#b9bcc0", "cleat": "#e8c32a" },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+      "visual": {
+        "style": "shimano",
+        "body": "#2a2b2e",
+        "plate": "#b9bcc0",
+        "cleat": "#e8c32a"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      },
+      "priceRef": "台灣比價 NT$5,700–8,050"
     },
     {
       "id": "keo-blade",
       "category": "pedals",
       "name": "Look Keo Blade Carbon",
-      "price": 7200,
+      "price": 5300,
       "weight": 220,
       "approx": true,
-      "visual": { "style": "look", "body": "#151515", "plate": "#c7c9cc", "cleat": "#d32f2f" },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+      "visual": {
+        "style": "look",
+        "body": "#151515",
+        "plate": "#c7c9cc",
+        "cleat": "#d32f2f"
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      },
+      "priceRef": "台灣經銷（AA Bike）NT$5,300"
     },
     {
       "id": "speedplay",
       "category": "pedals",
       "name": "Wahoo Speedplay Zero",
-      "price": 7800,
+      "price": 8000,
       "weight": 222,
       "approx": true,
-      "visual": { "style": "speedplay", "body": "#1a1a1a", "plate": "#a8abaf", "cleat": "#2b2b2b" },
-      "effect": { "aero": 1, "comfort": 1, "climbing": 0 }
+      "visual": {
+        "style": "speedplay",
+        "body": "#1a1a1a",
+        "plate": "#a8abaf",
+        "cleat": "#2b2b2b"
+      },
+      "effect": {
+        "aero": 1,
+        "comfort": 1,
+        "climbing": 0
+      },
+      "priceRef": "Wahoo 日本官網 ¥36,300（附扣片）換算，台灣無公開定價"
     },
     {
-      "id": "rival-pm",
+      "id": "rally-pm",
       "category": "pedals",
-      "name": "SRAM Rival AXS 功率計卡踏",
-      "price": 18000,
+      "name": "Garmin Rally RK200 功率計卡踏",
+      "price": 35000,
       "weight": 330,
       "approx": true,
-      "visual": { "style": "look", "body": "#111111", "plate": "#2b2b2b", "cleat": "#d01f2c", "pod": true },
-      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+      "visual": {
+        "style": "look",
+        "body": "#111111",
+        "plate": "#2b2b2b",
+        "cleat": "#d01f2c",
+        "pod": true
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0
+      },
+      "priceRef": "美國售價約 US$1,100 換算，台灣無公開定價"
     }
   ],
   "rules": [
@@ -287,23 +704,79 @@
         "split"
       ],
       "reason": "Aeroad CFR 的 D 形轉向管需搭配專用一體式空力把"
+    },
+    {
+      "id": "oem-cockpit",
+      "type": "disallow",
+      "when": {
+        "bike": [
+          "madone-gen8",
+          "dogma-f",
+          "cervelo-s5",
+          "teammachine-slr",
+          "scott-foil-rc"
+        ]
+      },
+      "disallow": [
+        "split"
+      ],
+      "reason": "此車架為專用轉向管與內走線，只能搭配原廠一體式把手"
+    },
+    {
+      "id": "tt-bar-tri-only",
+      "type": "disallow",
+      "when": {
+        "kind": [
+          "road"
+        ]
+      },
+      "disallow": [
+        "tt-bar"
+      ],
+      "reason": "休息把只適用三鐵 / 計時車架"
+    },
+    {
+      "id": "tri-needs-tt-bar",
+      "type": "disallow",
+      "when": {
+        "kind": [
+          "tri"
+        ]
+      },
+      "disallow": [
+        "split",
+        "integrated"
+      ],
+      "reason": "三鐵車架的龍頭與走線為專用設計，需搭配休息把"
     }
   ],
   "tireWidths": [
     {
       "width": 25,
       "name": "25c",
-      "effect": { "aero": 1, "comfort": -1, "climbing": 1 }
+      "effect": {
+        "aero": 1,
+        "comfort": -1,
+        "climbing": 1
+      }
     },
     {
       "width": 28,
       "name": "28c",
-      "effect": { "aero": 0, "comfort": 1, "climbing": 0 }
+      "effect": {
+        "aero": 0,
+        "comfort": 1,
+        "climbing": 0
+      }
     },
     {
       "width": 30,
       "name": "30c",
-      "effect": { "aero": -1, "comfort": 2, "climbing": -1 }
+      "effect": {
+        "aero": -1,
+        "comfort": 2,
+        "climbing": -1
+      }
     }
   ]
 }
