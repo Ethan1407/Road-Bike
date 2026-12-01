@@ -1,0 +1,311 @@
+{
+  "finishes": [
+    { "id": "raw-matte", "name": "裸碳霧面", "usesColor": false, "roughness": 0.55, "clearcoat": 0.3, "clearcoatRoughness": 0.45 },
+    { "id": "raw-gloss", "name": "裸碳亮面", "usesColor": false, "roughness": 0.35, "clearcoat": 1.0, "clearcoatRoughness": 0.05 },
+    {
+      "id": "paint",
+      "name": "烤漆",
+      "usesColor": true,
+      "roughness": 0.4,
+      "clearcoat": 1.0,
+      "clearcoatRoughness": 0.05
+    }
+  ],
+  "bikes": [
+    {
+      "id": "tarmac-sl8",
+      "brand": "Specialized",
+      "model": "Tarmac SL8",
+      "year": 2024,
+      "type": "全能競賽",
+      "modelFile": null,
+      "basePrice": 175000,
+      "frameWeight": 1165,
+      "tireClearance": 32,
+      "approx": true,
+      "defaultSize": "56",
+      "sizes": [
+        {
+          "label": "44",
+          "geometry": { "stack": 491, "reach": 366, "headAngle": 70.5, "seatAngle": 75.5, "seatTube": 432, "topTube": 496, "chainstay": 410, "wheelbase": 970, "bbDrop": 74, "forkRake": 47, "headTube": 100 },
+          "rider": { "heightMin": 150, "heightMax": 159, "inseamMin": 68, "inseamMax": 73 }
+        },
+        {
+          "label": "49",
+          "geometry": { "stack": 504, "reach": 375, "headAngle": 71.75, "seatAngle": 75.5, "seatTube": 445, "topTube": 508, "chainstay": 410, "wheelbase": 975, "bbDrop": 74, "forkRake": 47, "headTube": 105 },
+          "rider": { "heightMin": 158, "heightMax": 166, "inseamMin": 72, "inseamMax": 77 }
+        },
+        {
+          "label": "52",
+          "geometry": { "stack": 517, "reach": 380, "headAngle": 72.5, "seatAngle": 74.0, "seatTube": 466, "topTube": 531, "chainstay": 410, "wheelbase": 978, "bbDrop": 74, "forkRake": 44, "headTube": 115 },
+          "rider": { "heightMin": 165, "heightMax": 171, "inseamMin": 76, "inseamMax": 79 }
+        },
+        {
+          "label": "54",
+          "geometry": { "stack": 534, "reach": 384, "headAngle": 73.0, "seatAngle": 74.0, "seatTube": 487, "topTube": 541, "chainstay": 410, "wheelbase": 982, "bbDrop": 72, "forkRake": 44, "headTube": 131 },
+          "rider": { "heightMin": 170, "heightMax": 176, "inseamMin": 78, "inseamMax": 82 }
+        },
+        {
+          "label": "56",
+          "geometry": { "stack": 555, "reach": 395, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 510, "topTube": 563, "chainstay": 410, "wheelbase": 993, "bbDrop": 72, "forkRake": 44, "headTube": 153 },
+          "rider": { "heightMin": 175, "heightMax": 183, "inseamMin": 81, "inseamMax": 86 }
+        },
+        {
+          "label": "58",
+          "geometry": { "stack": 581, "reach": 402, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 533, "topTube": 577, "chainstay": 410, "wheelbase": 1006, "bbDrop": 72, "forkRake": 44, "headTube": 176 },
+          "rider": { "heightMin": 182, "heightMax": 188, "inseamMin": 85, "inseamMax": 89 }
+        },
+        {
+          "label": "61",
+          "geometry": { "stack": 602, "reach": 408, "headAngle": 74.0, "seatAngle": 73.5, "seatTube": 560, "topTube": 595, "chainstay": 410, "wheelbase": 1016, "bbDrop": 72, "forkRake": 44, "headTube": 200 },
+          "rider": { "heightMin": 187, "heightMax": 196, "inseamMin": 88, "inseamMax": 93 }
+        }
+      ],
+      "shape": { "tubeProfile": "round", "downTubeWidth": 52, "topTubeWidth": 34, "seatstayDrop": 0.72, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": false, "asymmetric": false },
+      "colors": [
+        { "name": "Gloss Carbon", "primary": "#2B2B2E", "secondary": "#0E0E10", "pattern": "fade", "metallic": 0.25 },
+        { "name": "Metallic White / Silver", "primary": "#F1F0EC", "secondary": "#8E949A", "pattern": "fade", "metallic": 0.3, "pearl": true },
+        { "name": "Red Tint", "primary": "#A3161F", "secondary": "#170A0C", "pattern": "fade", "metallic": 0.55 }
+      ],
+      "stats": { "aero": 6, "comfort": 4, "climbing": 6 },
+      "defaultBuild": { "groupset": "duraace", "wheels": "c50", "cockpit": "split", "tires": "corsa-pro", "saddle": "short", "pedals": "pd-r9100" },
+      "defaultTireWidth": 28
+    },
+    {
+      "id": "madone-gen8",
+      "brand": "Trek",
+      "model": "Madone Gen 8",
+      "year": 2025,
+      "type": "空力",
+      "modelFile": null,
+      "basePrice": 165000,
+      "frameWeight": 1370,
+      "tireClearance": 32,
+      "approx": true,
+      "defaultSize": "ML",
+      "sizes": [
+        {
+          "label": "XS",
+          "geometry": { "stack": 517, "reach": 373, "headAngle": 72.1, "seatAngle": 74.6, "seatTube": 464, "topTube": 520, "chainstay": 410, "wheelbase": 978, "bbDrop": 72, "forkRake": 47, "headTube": 105 },
+          "rider": { "heightMin": 155, "heightMax": 163, "inseamMin": 71, "inseamMax": 76 }
+        },
+        {
+          "label": "S",
+          "geometry": { "stack": 532, "reach": 380, "headAngle": 72.8, "seatAngle": 74.2, "seatTube": 484, "topTube": 533, "chainstay": 410, "wheelbase": 979, "bbDrop": 72, "forkRake": 47, "headTube": 124 },
+          "rider": { "heightMin": 162, "heightMax": 170, "inseamMin": 75, "inseamMax": 79 }
+        },
+        {
+          "label": "M",
+          "geometry": { "stack": 545, "reach": 388, "headAngle": 73.0, "seatAngle": 73.7, "seatTube": 504, "topTube": 546, "chainstay": 410, "wheelbase": 985, "bbDrop": 70, "forkRake": 47, "headTube": 137 },
+          "rider": { "heightMin": 169, "heightMax": 176, "inseamMin": 78, "inseamMax": 82 }
+        },
+        {
+          "label": "ML",
+          "geometry": { "stack": 563, "reach": 393, "headAngle": 73.5, "seatAngle": 73.3, "seatTube": 524, "topTube": 559, "chainstay": 410, "wheelbase": 990, "bbDrop": 70, "forkRake": 40, "headTube": 154 },
+          "rider": { "heightMin": 175, "heightMax": 182, "inseamMin": 81, "inseamMax": 86 }
+        },
+        {
+          "label": "L",
+          "geometry": { "stack": 582, "reach": 399, "headAngle": 73.8, "seatAngle": 73.0, "seatTube": 544, "topTube": 573, "chainstay": 410, "wheelbase": 1000, "bbDrop": 68, "forkRake": 40, "headTube": 173 },
+          "rider": { "heightMin": 181, "heightMax": 189, "inseamMin": 85, "inseamMax": 89 }
+        },
+        {
+          "label": "XL",
+          "geometry": { "stack": 601, "reach": 406, "headAngle": 73.8, "seatAngle": 72.8, "seatTube": 564, "topTube": 586, "chainstay": 410, "wheelbase": 1013, "bbDrop": 68, "forkRake": 40, "headTube": 191 },
+          "rider": { "heightMin": 188, "heightMax": 196, "inseamMin": 88, "inseamMax": 93 }
+        }
+      ],
+      "shape": { "tubeProfile": "aero", "downTubeWidth": 62, "topTubeWidth": 36, "seatstayDrop": 0.6, "droppedSeatstay": true, "seatTubeCutout": true, "wavyForks": false, "integratedCockpit": true, "asymmetric": false },
+      "colors": [
+        { "name": "Deep Smoke", "primary": "#4A4D52", "secondary": "#18191B", "pattern": "fade", "metallic": 0.45 },
+        { "name": "Viper Red", "primary": "#C8151D", "secondary": "#4E080C", "pattern": "fade", "metallic": 0.35 },
+        { "name": "Era White", "primary": "#EFEEE9", "secondary": "#C5C9CE", "pattern": "solid", "metallic": 0, "pearl": true }
+      ],
+      "stats": { "aero": 8, "comfort": 4, "climbing": 4 },
+      "defaultBuild": { "groupset": "ultegra", "wheels": "c50", "cockpit": "integrated", "tires": "gp5000", "saddle": "short", "pedals": "pd-r8000" },
+      "defaultTireWidth": 28
+    },
+    {
+      "id": "tcr-advanced-sl",
+      "brand": "Giant",
+      "model": "TCR Advanced SL",
+      "year": 2025,
+      "type": "輕量爬坡",
+      "modelFile": null,
+      "basePrice": 140000,
+      "frameWeight": 1180,
+      "tireClearance": 32,
+      "approx": true,
+      "defaultSize": "M",
+      "sizes": [
+        {
+          "label": "XS",
+          "geometry": { "stack": 510, "reach": 375, "headAngle": 71.0, "seatAngle": 74.5, "seatTube": 445, "topTube": 525, "chainstay": 405, "wheelbase": 977, "bbDrop": 70, "forkRake": 50, "headTube": 110 },
+          "rider": { "heightMin": 155, "heightMax": 165, "inseamMin": 71, "inseamMax": 76 }
+        },
+        {
+          "label": "S",
+          "geometry": { "stack": 528, "reach": 383, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 465, "topTube": 540, "chainstay": 405, "wheelbase": 977, "bbDrop": 70, "forkRake": 45, "headTube": 130 },
+          "rider": { "heightMin": 163, "heightMax": 172, "inseamMin": 75, "inseamMax": 80 }
+        },
+        {
+          "label": "M",
+          "geometry": { "stack": 548, "reach": 393, "headAngle": 73.0, "seatAngle": 73.0, "seatTube": 485, "topTube": 555, "chainstay": 405, "wheelbase": 986, "bbDrop": 70, "forkRake": 45, "headTube": 150 },
+          "rider": { "heightMin": 170, "heightMax": 180, "inseamMin": 79, "inseamMax": 84 }
+        },
+        {
+          "label": "ML",
+          "geometry": { "stack": 567, "reach": 399, "headAngle": 73.0, "seatAngle": 73.0, "seatTube": 505, "topTube": 565, "chainstay": 405, "wheelbase": 996, "bbDrop": 70, "forkRake": 45, "headTube": 170 },
+          "rider": { "heightMin": 178, "heightMax": 186, "inseamMin": 83, "inseamMax": 87 }
+        },
+        {
+          "label": "L",
+          "geometry": { "stack": 586, "reach": 405, "headAngle": 73.5, "seatAngle": 72.5, "seatTube": 525, "topTube": 575, "chainstay": 405, "wheelbase": 1005, "bbDrop": 65, "forkRake": 45, "headTube": 190 },
+          "rider": { "heightMin": 184, "heightMax": 192, "inseamMin": 86, "inseamMax": 90 }
+        },
+        {
+          "label": "XL",
+          "geometry": { "stack": 606, "reach": 416, "headAngle": 73.5, "seatAngle": 72.5, "seatTube": 545, "topTube": 590, "chainstay": 405, "wheelbase": 1016, "bbDrop": 65, "forkRake": 45, "headTube": 205 },
+          "rider": { "heightMin": 190, "heightMax": 200, "inseamMin": 89, "inseamMax": 95 }
+        }
+      ],
+      "shape": { "tubeProfile": "round", "downTubeWidth": 50, "topTubeWidth": 32, "seatstayDrop": 0.82, "droppedSeatstay": false, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": false, "asymmetric": false, "compactRear": true },
+      "colors": [
+        { "name": "Carbon", "primary": "#1E1F22", "secondary": "#3B3E44", "pattern": "solid", "metallic": 0.2 },
+        { "name": "Cold Night", "primary": "#1A2945", "secondary": "#6283B5", "pattern": "fade", "metallic": 0.5 },
+        { "name": "Pearl White", "primary": "#F3F2ED", "secondary": "#A9BCD6", "pattern": "fade", "metallic": 0.1, "pearl": true }
+      ],
+      "stats": { "aero": 4, "comfort": 4, "climbing": 6 },
+      "defaultBuild": { "groupset": "ultegra", "wheels": "c35", "cockpit": "split", "tires": "gp5000", "saddle": "standard", "pedals": "pd-r8000" },
+      "defaultTireWidth": 28
+    },
+    {
+      "id": "aeroad-cfr",
+      "brand": "Canyon",
+      "model": "Aeroad CFR",
+      "year": 2024,
+      "type": "空力",
+      "modelFile": null,
+      "basePrice": 150000,
+      "frameWeight": 1500,
+      "tireClearance": 30,
+      "approx": true,
+      "defaultSize": "M",
+      "sizes": [
+        {
+          "label": "2XS",
+          "geometry": { "stack": 497, "reach": 370, "headAngle": 71.0, "seatAngle": 73.5, "seatTube": 428, "topTube": 520, "chainstay": 410, "wheelbase": 975, "bbDrop": 72, "forkRake": 48, "headTube": 98 },
+          "rider": { "heightMin": 152, "heightMax": 160, "inseamMin": 69, "inseamMax": 74 }
+        },
+        {
+          "label": "XS",
+          "geometry": { "stack": 520, "reach": 378, "headAngle": 72.25, "seatAngle": 73.5, "seatTube": 452, "topTube": 535, "chainstay": 410, "wheelbase": 980, "bbDrop": 72, "forkRake": 48, "headTube": 121 },
+          "rider": { "heightMin": 159, "heightMax": 167, "inseamMin": 73, "inseamMax": 78 }
+        },
+        {
+          "label": "S",
+          "geometry": { "stack": 540, "reach": 385, "headAngle": 73.0, "seatAngle": 73.5, "seatTube": 477, "topTube": 549, "chainstay": 410, "wheelbase": 983, "bbDrop": 70, "forkRake": 45, "headTube": 135 },
+          "rider": { "heightMin": 166, "heightMax": 174, "inseamMin": 77, "inseamMax": 81 }
+        },
+        {
+          "label": "M",
+          "geometry": { "stack": 561, "reach": 392, "headAngle": 73.25, "seatAngle": 73.5, "seatTube": 503, "topTube": 563, "chainstay": 410, "wheelbase": 994, "bbDrop": 70, "forkRake": 45, "headTube": 155 },
+          "rider": { "heightMin": 173, "heightMax": 181, "inseamMin": 80, "inseamMax": 85 }
+        },
+        {
+          "label": "L",
+          "geometry": { "stack": 584, "reach": 400, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 530, "topTube": 578, "chainstay": 410, "wheelbase": 1006, "bbDrop": 70, "forkRake": 45, "headTube": 178 },
+          "rider": { "heightMin": 180, "heightMax": 189, "inseamMin": 84, "inseamMax": 89 }
+        },
+        {
+          "label": "XL",
+          "geometry": { "stack": 607, "reach": 409, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 557, "topTube": 594, "chainstay": 410, "wheelbase": 1022, "bbDrop": 70, "forkRake": 45, "headTube": 200 },
+          "rider": { "heightMin": 188, "heightMax": 198, "inseamMin": 88, "inseamMax": 94 }
+        }
+      ],
+      "shape": { "tubeProfile": "flat", "downTubeWidth": 70, "topTubeWidth": 38, "seatstayDrop": 0.6, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": false, "integratedCockpit": true, "asymmetric": false },
+      "colors": [
+        { "name": "Stealth", "primary": "#1A1A1C", "secondary": "#2E2E31", "pattern": "solid", "metallic": 0.1 },
+        { "name": "Electric Blue", "primary": "#2152DC", "secondary": "#0B1846", "pattern": "fade", "metallic": 0.45 },
+        { "name": "Aero Silver", "primary": "#C9CCD0", "secondary": "#3E4146", "pattern": "fade", "metallic": 0.85 }
+      ],
+      "stats": { "aero": 8, "comfort": 3, "climbing": 4 },
+      "defaultBuild": { "groupset": "duraace", "wheels": "c65", "cockpit": "integrated", "tires": "gp5000", "saddle": "short", "pedals": "speedplay" },
+      "defaultTireWidth": 28
+    },
+    {
+      "id": "dogma-f",
+      "brand": "Pinarello",
+      "model": "Dogma F",
+      "year": 2025,
+      "type": "全能競賽",
+      "modelFile": null,
+      "basePrice": 235000,
+      "frameWeight": 1405,
+      "tireClearance": 28,
+      "approx": true,
+      "defaultSize": "540",
+      "sizes": [
+        {
+          "label": "430",
+          "geometry": { "stack": 492, "reach": 362, "headAngle": 69.5, "seatAngle": 74.9, "seatTube": 430, "topTube": 488, "chainstay": 403, "wheelbase": 965, "bbDrop": 72, "forkRake": 53, "headTube": 90 },
+          "rider": { "heightMin": 150, "heightMax": 157, "inseamMin": 68, "inseamMax": 72 }
+        },
+        {
+          "label": "465",
+          "geometry": { "stack": 512, "reach": 368, "headAngle": 70.5, "seatAngle": 74.9, "seatTube": 465, "topTube": 503, "chainstay": 403, "wheelbase": 970, "bbDrop": 72, "forkRake": 53, "headTube": 108 },
+          "rider": { "heightMin": 156, "heightMax": 163, "inseamMin": 71, "inseamMax": 75 }
+        },
+        {
+          "label": "500",
+          "geometry": { "stack": 525, "reach": 373, "headAngle": 71.5, "seatAngle": 74.4, "seatTube": 500, "topTube": 515, "chainstay": 405, "wheelbase": 976, "bbDrop": 72, "forkRake": 47, "headTube": 118 },
+          "rider": { "heightMin": 162, "heightMax": 168, "inseamMin": 74, "inseamMax": 78 }
+        },
+        {
+          "label": "515",
+          "geometry": { "stack": 535, "reach": 377, "headAngle": 72.5, "seatAngle": 74.0, "seatTube": 515, "topTube": 525, "chainstay": 405, "wheelbase": 976, "bbDrop": 72, "forkRake": 43, "headTube": 126 },
+          "rider": { "heightMin": 166, "heightMax": 172, "inseamMin": 76, "inseamMax": 80 }
+        },
+        {
+          "label": "530",
+          "geometry": { "stack": 548, "reach": 383, "headAngle": 72.8, "seatAngle": 73.7, "seatTube": 530, "topTube": 540, "chainstay": 408, "wheelbase": 986, "bbDrop": 72, "forkRake": 43, "headTube": 139 },
+          "rider": { "heightMin": 170, "heightMax": 176, "inseamMin": 78, "inseamMax": 82 }
+        },
+        {
+          "label": "540",
+          "geometry": { "stack": 560, "reach": 388, "headAngle": 73.4, "seatAngle": 73.4, "seatTube": 540, "topTube": 550, "chainstay": 408, "wheelbase": 990, "bbDrop": 72, "forkRake": 43, "headTube": 151 },
+          "rider": { "heightMin": 174, "heightMax": 179, "inseamMin": 80, "inseamMax": 84 }
+        },
+        {
+          "label": "550",
+          "geometry": { "stack": 568, "reach": 391, "headAngle": 73.4, "seatAngle": 73.4, "seatTube": 550, "topTube": 557, "chainstay": 408, "wheelbase": 995, "bbDrop": 72, "forkRake": 43, "headTube": 160 },
+          "rider": { "heightMin": 177, "heightMax": 182, "inseamMin": 82, "inseamMax": 86 }
+        },
+        {
+          "label": "560",
+          "geometry": { "stack": 583, "reach": 394, "headAngle": 73.7, "seatAngle": 73.0, "seatTube": 560, "topTube": 565, "chainstay": 408, "wheelbase": 1002, "bbDrop": 72, "forkRake": 43, "headTube": 175 },
+          "rider": { "heightMin": 181, "heightMax": 186, "inseamMin": 84, "inseamMax": 88 }
+        },
+        {
+          "label": "575",
+          "geometry": { "stack": 597, "reach": 398, "headAngle": 73.7, "seatAngle": 73.0, "seatTube": 575, "topTube": 575, "chainstay": 408, "wheelbase": 1010, "bbDrop": 72, "forkRake": 43, "headTube": 189 },
+          "rider": { "heightMin": 185, "heightMax": 191, "inseamMin": 86, "inseamMax": 90 }
+        },
+        {
+          "label": "595",
+          "geometry": { "stack": 618, "reach": 405, "headAngle": 74.2, "seatAngle": 72.5, "seatTube": 595, "topTube": 590, "chainstay": 410, "wheelbase": 1025, "bbDrop": 72, "forkRake": 43, "headTube": 210 },
+          "rider": { "heightMin": 190, "heightMax": 198, "inseamMin": 89, "inseamMax": 94 }
+        }
+      ],
+      "shape": { "tubeProfile": "aero", "downTubeWidth": 58, "topTubeWidth": 36, "seatstayDrop": 0.68, "droppedSeatstay": true, "seatTubeCutout": false, "wavyForks": true, "integratedCockpit": true, "asymmetric": true },
+      "colors": [
+        { "name": "Black on Black", "primary": "#141416", "secondary": "#34353A", "pattern": "solid", "metallic": 0.15 },
+        { "name": "Lava Red", "primary": "#E0303A", "secondary": "#5A0D13", "pattern": "fade", "metallic": 0.5 },
+        { "name": "Ice Blue", "primary": "#9CCBE3", "secondary": "#1B2E3B", "pattern": "fade", "metallic": 0.4, "pearl": true }
+      ],
+      "stats": { "aero": 7, "comfort": 4, "climbing": 5 },
+      "defaultBuild": { "groupset": "duraace", "wheels": "c50", "cockpit": "integrated", "tires": "pzero", "saddle": "short", "pedals": "keo-blade" },
+      "defaultTireWidth": 28
+    }
+  ]
+}

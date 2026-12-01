@@ -1,0 +1,309 @@
+{
+  "categories": [
+    { "id": "groupset", "name": "套件" },
+    { "id": "wheels", "name": "輪組" },
+    { "id": "cockpit", "name": "把手" },
+    { "id": "tires", "name": "輪胎" },
+    { "id": "saddle", "name": "坐墊" },
+    { "id": "pedals", "name": "卡踏" }
+  ],
+  "parts": [
+    {
+      "id": "105di2",
+      "category": "groupset",
+      "name": "Shimano 105 Di2",
+      "price": 45000,
+      "weight": 2950,
+      "approx": true,
+      "visual": { "style": "shimano", "crankColor": "#2B2B2D", "accent": "#1D1D1F", "metalness": 0.8, "roughness": 0.45, "chainrings": [ 52, 36 ], "cassette": [ 11, 34 ], "speeds": 12 },
+      "effect": { "aero": 0, "comfort": 0, "climbing": -1 }
+    },
+    {
+      "id": "ultegra",
+      "category": "groupset",
+      "name": "Shimano Ultegra Di2",
+      "price": 75000,
+      "weight": 2550,
+      "approx": true,
+      "visual": { "style": "shimano", "crankColor": "#3A3B3E", "accent": "#5A5C60", "metalness": 0.9, "roughness": 0.3, "chainrings": [ 52, 36 ], "cassette": [ 11, 30 ], "speeds": 12 },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+    },
+    {
+      "id": "duraace",
+      "category": "groupset",
+      "name": "Shimano Dura-Ace Di2",
+      "price": 125000,
+      "weight": 2350,
+      "approx": true,
+      "visual": { "style": "shimano", "crankColor": "#2A2B2E", "accent": "#8A8D92", "metalness": 1.0, "roughness": 0.15, "chainrings": [ 54, 40 ], "cassette": [ 11, 30 ], "speeds": 12 },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 1 }
+    },
+    {
+      "id": "red-axs",
+      "category": "groupset",
+      "name": "SRAM Red AXS",
+      "price": 135000,
+      "weight": 2500,
+      "approx": true,
+      "visual": { "style": "sram", "crankColor": "#111111", "accent": "#D01F2C", "metalness": 0.85, "roughness": 0.35, "chainrings": [ 50, 37 ], "cassette": [ 10, 33 ], "speeds": 12 },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 1 }
+    },
+    {
+      "id": "alloy",
+      "category": "wheels",
+      "name": "鋁合金入門輪（低框 25mm）",
+      "price": 12000,
+      "weight": 1750,
+      "approx": true,
+      "visual": { "rimDepth": 25, "rimWidth": 21, "material": "alloy", "rimColor": "#2E2F31", "spokes": 28, "hubColor": "#3A3A3A" },
+      "effect": { "aero": -2, "comfort": 1, "climbing": -1 }
+    },
+    {
+      "id": "c35",
+      "category": "wheels",
+      "name": "碳纖維 35mm",
+      "price": 45000,
+      "weight": 1350,
+      "approx": true,
+      "visual": { "rimDepth": 35, "rimWidth": 23, "material": "carbon", "rimColor": "#161616", "spokes": 24, "hubColor": "#1E1E1E" },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 2 }
+    },
+    {
+      "id": "c50",
+      "category": "wheels",
+      "name": "碳纖維 50mm",
+      "price": 55000,
+      "weight": 1450,
+      "approx": true,
+      "visual": { "rimDepth": 50, "rimWidth": 24, "material": "carbon", "rimColor": "#161616", "spokes": 24, "hubColor": "#1E1E1E" },
+      "effect": { "aero": 1, "comfort": 0, "climbing": 1 }
+    },
+    {
+      "id": "c65",
+      "category": "wheels",
+      "name": "碳纖維 65mm 深框",
+      "price": 60000,
+      "weight": 1620,
+      "approx": true,
+      "visual": { "rimDepth": 65, "rimWidth": 25, "material": "carbon", "rimColor": "#161616", "spokes": 24, "hubColor": "#1E1E1E" },
+      "effect": { "aero": 3, "comfort": -1, "climbing": -1 }
+    },
+    {
+      "id": "split",
+      "category": "cockpit",
+      "name": "分離式（龍頭＋彎把）",
+      "price": 6000,
+      "weight": 560,
+      "approx": true,
+      "visual": { "type": "split", "stemLength": 110, "barWidth": 420, "reach": 80, "drop": 125, "color": "#1C1C1C", "tape": "#1A1A1A" },
+      "effect": { "aero": -1, "comfort": 1, "climbing": 0 }
+    },
+    {
+      "id": "integrated",
+      "category": "cockpit",
+      "name": "一體式碳把",
+      "price": 25000,
+      "weight": 380,
+      "approx": true,
+      "visual": { "type": "integrated", "stemLength": 110, "barWidth": 400, "reach": 80, "drop": 125, "color": "#151515", "tape": "#1A1A1A" },
+      "effect": { "aero": 2, "comfort": -1, "climbing": 0 }
+    },
+    {
+      "id": "gp5000",
+      "category": "tires",
+      "name": "Continental GP5000 S TR",
+      "price": 8400,
+      "approx": true,
+      "visual": { "tread": "fine", "sidewall": "black" },
+      "sizes": [
+        { "width": 25, "weight": 500 },
+        { "width": 28, "weight": 560 },
+        { "width": 30, "weight": 600 }
+      ],
+      "effect": { "aero": 0, "comfort": 0, "climbing": 1 }
+    },
+    {
+      "id": "corsa-pro",
+      "category": "tires",
+      "name": "Vittoria Corsa Pro",
+      "price": 9200,
+      "approx": true,
+      "visual": { "tread": "fine", "sidewall": "tan" },
+      "sizes": [
+        { "width": 25, "weight": 500 },
+        { "width": 28, "weight": 540 },
+        { "width": 30, "weight": 580 }
+      ],
+      "effect": { "aero": 0, "comfort": 1, "climbing": 1 }
+    },
+    {
+      "id": "pzero",
+      "category": "tires",
+      "name": "Pirelli P Zero Race TLR",
+      "price": 8000,
+      "approx": true,
+      "visual": { "tread": "slick", "sidewall": "black" },
+      "sizes": [
+        { "width": 25, "weight": 520 },
+        { "width": 28, "weight": 580 },
+        { "width": 30, "weight": 620 }
+      ],
+      "effect": { "aero": 1, "comfort": 0, "climbing": 0 }
+    },
+    {
+      "id": "pro-one",
+      "category": "tires",
+      "name": "Schwalbe Pro One TLE",
+      "price": 7600,
+      "approx": true,
+      "visual": { "tread": "fine", "sidewall": "black" },
+      "sizes": [
+        { "width": 25, "weight": 520 },
+        { "width": 28, "weight": 580 },
+        { "width": 30, "weight": 640 }
+      ],
+      "effect": { "aero": 0, "comfort": 1, "climbing": 0 }
+    },
+    {
+      "id": "training",
+      "category": "tires",
+      "name": "入門訓練胎（鋼絲胎）",
+      "price": 2000,
+      "approx": true,
+      "visual": { "tread": "fine", "sidewall": "black" },
+      "sizes": [
+        { "width": 25, "weight": 620 },
+        { "width": 28, "weight": 700 },
+        { "width": 30, "weight": 760 }
+      ],
+      "effect": { "aero": 0, "comfort": -1, "climbing": -1 }
+    },
+    {
+      "id": "standard",
+      "category": "saddle",
+      "name": "一般款",
+      "price": 4500,
+      "weight": 230,
+      "approx": true,
+      "visual": { "shape": "standard", "length": 275, "width": 143, "color": "#1A1A1A", "rails": "#8A8D92" },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+    },
+    {
+      "id": "short",
+      "category": "saddle",
+      "name": "短鼻款",
+      "price": 6500,
+      "weight": 200,
+      "approx": true,
+      "visual": { "shape": "short", "length": 245, "width": 143, "color": "#1A1A1A", "rails": "#2A2A2A" },
+      "effect": { "aero": 0, "comfort": 1, "climbing": 0 }
+    },
+    {
+      "id": "3d",
+      "category": "saddle",
+      "name": "3D 列印款",
+      "price": 12000,
+      "weight": 190,
+      "approx": true,
+      "visual": { "shape": "3d", "length": 250, "width": 143, "color": "#202020", "rails": "#1A1A1A", "lattice": true },
+      "effect": { "aero": 0, "comfort": 2, "climbing": 0 }
+    },
+    {
+      "id": "no-pedals",
+      "category": "pedals",
+      "name": "不含卡踏",
+      "price": 0,
+      "weight": 0,
+      "approx": true,
+      "visual": { "style": "none" },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+    },
+    {
+      "id": "pd-r8000",
+      "category": "pedals",
+      "name": "Shimano Ultegra PD-R8000",
+      "price": 5200,
+      "weight": 248,
+      "approx": true,
+      "visual": { "style": "shimano", "body": "#1e1f22", "plate": "#8a8d92", "cleat": "#e8c32a" },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+    },
+    {
+      "id": "pd-r9100",
+      "category": "pedals",
+      "name": "Shimano Dura-Ace PD-R9100",
+      "price": 8500,
+      "weight": 228,
+      "approx": true,
+      "visual": { "style": "shimano", "body": "#2a2b2e", "plate": "#b9bcc0", "cleat": "#e8c32a" },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+    },
+    {
+      "id": "keo-blade",
+      "category": "pedals",
+      "name": "Look Keo Blade Carbon",
+      "price": 7200,
+      "weight": 220,
+      "approx": true,
+      "visual": { "style": "look", "body": "#151515", "plate": "#c7c9cc", "cleat": "#d32f2f" },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+    },
+    {
+      "id": "speedplay",
+      "category": "pedals",
+      "name": "Wahoo Speedplay Zero",
+      "price": 7800,
+      "weight": 222,
+      "approx": true,
+      "visual": { "style": "speedplay", "body": "#1a1a1a", "plate": "#a8abaf", "cleat": "#2b2b2b" },
+      "effect": { "aero": 1, "comfort": 1, "climbing": 0 }
+    },
+    {
+      "id": "rival-pm",
+      "category": "pedals",
+      "name": "SRAM Rival AXS 功率計卡踏",
+      "price": 18000,
+      "weight": 330,
+      "approx": true,
+      "visual": { "style": "look", "body": "#111111", "plate": "#2b2b2b", "cleat": "#d01f2c", "pod": true },
+      "effect": { "aero": 0, "comfort": 0, "climbing": 0 }
+    }
+  ],
+  "rules": [
+    {
+      "id": "tire-clearance",
+      "type": "tireClearance",
+      "reason": "超過此車架的輪胎間隙（最大 {max}c）"
+    },
+    {
+      "id": "aeroad-cockpit",
+      "type": "disallow",
+      "when": {
+        "bike": [
+          "aeroad-cfr"
+        ]
+      },
+      "disallow": [
+        "split"
+      ],
+      "reason": "Aeroad CFR 的 D 形轉向管需搭配專用一體式空力把"
+    }
+  ],
+  "tireWidths": [
+    {
+      "width": 25,
+      "name": "25c",
+      "effect": { "aero": 1, "comfort": -1, "climbing": 1 }
+    },
+    {
+      "width": 28,
+      "name": "28c",
+      "effect": { "aero": 0, "comfort": 1, "climbing": 0 }
+    },
+    {
+      "width": 30,
+      "name": "30c",
+      "effect": { "aero": -1, "comfort": 2, "climbing": -1 }
+    }
+  ]
+}

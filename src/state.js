@@ -1,0 +1,142 @@
+// 全域狀態＋訂閱，以及所有「由資料算出來」的東西：相容性、價格、重量、指標、尺寸推薦。
+import bikesData from './data/bikes.json';
+import partsData from './data/parts.json';
+
+const state = {
+  bikeId: null,
+  sizeLabel: null,
+  colorIndex: 0,
+  finishId: 'paint', // bikes.json finishes[].id
+  build: {},         // { groupset, wheels, cockpit, tires, saddle } → part id
+  tireWidth: 28,     // 輪胎寬度（c）
+  saved: [],         // 比較用，最多 2 組（階段 7）
+};
+
+const listeners = new Set();
+export const getState = () => state;
+export function setState(patch) {
+  const prev = { ...state, build: { ...state.build } };
+  Object.assign(state, patch);
+  listeners.forEach((fn) => fn(state, prev));
+}
+export function subscribe(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+/* ---------- 查詢 ---------- */
+export const DATA = { ...bikesData, ...partsData };
+export const bikeById = (id) => bikesData.bikes.find((b) => b.id === id);
+export const partById = (id) => partsData.parts.find((x) => x.id === id);
+export const sizeOf = (bike, label) => bike.sizes.find((s) => s.label === label) ?? bike.sizes.find((s) => s.label === bike.defaultSize);
+
+/** 零件重量（輪胎依寬度） */
+export function partWeight(part, tireWidth) {
+  if (!part.sizes) return part.weight;
+  const hit = part.sizes.find((s) => s.width === tireWidth);
+  return (hit ?? part.sizes[Math.floor(part.sizes.length / 2)]).weight;
+}
+
+/* ---------- 相容性 ---------- */
+const reasonText = (rule, vars = {}) => rule.reason.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+
+/** 若在目前組合下換成 candidate 會違反規則 → 回傳原因字串；否則 null */
+export function blockReason(bike, build, category, candidateId) {
+  const next = { ...build, [category]: candidateId };
+  const ids = Object.values(next);
+  for (const r of partsData.rules) {
+    if (r.type !== 'disallow') continue;
+    const whenBike = r.when.bike?.includes(bike.id);
+    const whenPart = r.when.part?.some((id) => ids.includes(id));
+    if (!(whenBike || whenPart)) continue;
+    const involved = r.disallow.includes(candidateId) || r.when.part?.includes(candidateId);
+    if (involved && r.disallow.some((id) => ids.includes(id))) return reasonText(r);
+  }
+  return null;
+}
+export function widthBlockReason(bike, width) {
+  const r = partsData.rules.find((x) => x.type === 'tireClearance');
+  return r && width > bike.tireClearance ? reasonText(r, { max: bike.tireClearance }) : null;
+}
+
+/* ---------- 價格 / 重量 / 指標 ---------- */
+export const SIZE_STEP_G = 40; // 每差一號約 ±40g（approx）
+
+export function computeSummary(s = state) {
+  const bike = bikeById(s.bikeId);
+  if (!bike) return null;
+  const size = sizeOf(bike, s.sizeLabel);
+  const idx = bike.sizes.indexOf(size), defIdx = bike.sizes.findIndex((x) => x.label === bike.defaultSize);
+  const frameWeight = bike.frameWeight + (idx - defIdx) * SIZE_STEP_G;
+
+  const items = partsData.categories.map((c) => {
+    const part = partById(s.build[c.id]);
+    return { category: c, part, price: part?.price ?? 0, weight: part ? partWeight(part, s.tireWidth) : 0 };
+  });
+  const price = bike.basePrice + items.reduce((a, x) => a + x.price, 0);
+  const weight = frameWeight + items.reduce((a, x) => a + x.weight, 0);
+
+  const stats = { ...bike.stats };
+  const widthFx = partsData.tireWidths.find((w) => w.width === s.tireWidth)?.effect ?? {};
+  for (const fx of [...items.map((x) => x.part?.effect ?? {}), widthFx]) {
+    for (const k of Object.keys(stats)) stats[k] += fx[k] ?? 0;
+  }
+  for (const k of Object.keys(stats)) stats[k] = Math.max(0, Math.min(10, stats[k]));
+
+  return { bike, size, frameWeight, items, price, weight, stats };
+}
+
+/* ---------- 尺寸推薦 ---------- */
+const dist = (v, lo, hi) => (v < lo ? lo - v : v > hi ? v - hi : 0);
+
+/**
+ * @returns { sizes: label[]（1 或 2 個）, between: boolean }
+ * 身高必填、跨下長選填。落在兩個尺寸之間（兩者都適合、或卡在兩者的空隙）→ between
+ */
+export function recommendSize(bike, height, inseam) {
+  const score = (s) => dist(height, s.rider.heightMin, s.rider.heightMax) + (inseam ? dist(inseam, s.rider.inseamMin, s.rider.inseamMax) * 1.5 : 0);
+  const fits = bike.sizes.filter((s) => score(s) === 0);
+  if (fits.length >= 2) return { sizes: fits.slice(0, 2).map((s) => s.label), between: true };
+  if (fits.length === 1) return { sizes: [fits[0].label], between: false };
+  const ranked = [...bike.sizes].sort((a, b) => score(a) - score(b));
+  const [a, b] = ranked;
+  const ia = bike.sizes.indexOf(a), ib = bike.sizes.indexOf(b);
+  if (Math.abs(ia - ib) === 1 && score(b) - score(a) < 3) {
+    return { sizes: (ia < ib ? [a, b] : [b, a]).map((s) => s.label), between: true };
+  }
+  return { sizes: [a.label], between: false };
+}
+
+/* ---------- 網址分享：#bikeId/尺寸/套件/輪組/把手/輪胎-寬度/坐墊/卡踏/配色+塗裝 ---------- */
+const FINISH_CODE = { paint: 'p', 'raw-gloss': 'g', 'raw-matte': 'm' };
+const ORDER = ['groupset', 'wheels', 'cockpit', 'tires', 'saddle', 'pedals'];
+
+export function encodeHash(s) {
+  if (!s.bikeId) return '';
+  const parts = ORDER.map((c) => (c === 'tires' ? `${s.build.tires}-${s.tireWidth}` : s.build[c]));
+  return '#' + [s.bikeId, s.sizeLabel, ...parts, `${s.colorIndex}${FINISH_CODE[s.finishId] ?? 'p'}`].map(encodeURIComponent).join('/');
+}
+
+/** 解析失敗或不合法的欄位一律忽略（回傳 null 或只含合法欄位的 patch） */
+export function decodeHash(hash) {
+  const seg = hash.replace(/^#/, '').split('/').map(decodeURIComponent);
+  const bike = bikeById(seg[0]);
+  if (!bike) return null;
+  const patch = { bikeId: bike.id, sizeLabel: bike.sizes.some((z) => z.label === seg[1]) ? seg[1] : bike.defaultSize, build: { ...bike.defaultBuild }, tireWidth: bike.defaultTireWidth ?? 28, colorIndex: 0, finishId: 'paint' };
+  ORDER.forEach((cat, i) => {
+    let id = seg[2 + i];
+    if (!id) return;
+    if (cat === 'tires') {
+      const m = id.match(/^(.*)-(\d+)$/);
+      if (m) { id = m[1]; if (partsData.tireWidths.some((w) => w.width === +m[2]) && !widthBlockReason(bike, +m[2])) patch.tireWidth = +m[2]; }
+    }
+    const part = partById(id);
+    if (part?.category === cat && !blockReason(bike, patch.build, cat, id)) patch.build[cat] = id;
+  });
+  const look = seg[2 + ORDER.length]?.match(/^(\d+)([pgm])?$/);
+  if (look) {
+    if (bike.colors[+look[1]]) patch.colorIndex = +look[1];
+    patch.finishId = Object.keys(FINISH_CODE).find((k) => FINISH_CODE[k] === (look[2] ?? 'p'));
+  }
+  return patch;
+}
