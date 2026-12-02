@@ -7,6 +7,7 @@
   "modelFile": null,
   "basePrice": 176000,
   "priceRef": "台灣車行 Teammachine SLR 01 車架組 NT$163,000–176,000",
+  "en": { "type": "Lightweight climbing", "priceRef": "Taiwan shops Teammachine SLR 01 frameset NT$163,000–176,000" },
   "frameWeight": 980,
   "tireClearance": 30,
   "approx": true,
@@ -57,7 +58,10 @@
     "widthScale": 0.92,
     "compactRear": true,
     "slimStays": true,
-    "dSpacer": true
+    "dSpacer": true,
+    "sculptFlanks": {
+      "depth": 0.0022
+    }
   },
   "colors": [
     {

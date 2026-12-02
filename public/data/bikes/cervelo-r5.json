@@ -1,0 +1,102 @@
+{
+  "id": "cervelo-r5",
+  "brand": "Cervélo",
+  "model": "R5",
+  "year": 2025,
+  "type": "輕量爬坡",
+  "modelFile": null,
+  "basePrice": 181000,
+  "priceRef": "美國建議售價 R5 車架組 US$5,500，以 1 USD≈32.9 NTD 換算",
+  "en": {
+    "type": "Lightweight climbing",
+    "priceRef": "US MSRP R5 frameset US$5,500, converted at 1 USD ≈ 32.9 TWD"
+  },
+  "frameWeight": 1050,
+  "tireClearance": 34,
+  "approx": true,
+  "defaultSize": "54",
+  "sizes": [
+    {
+      "label": "48",
+      "geometry": { "stack": 500, "reach": 369, "headAngle": 71, "seatAngle": 74.5, "seatTube": 450, "topTube": 502, "chainstay": 408, "wheelbase": 968, "bbDrop": 72, "forkRake": 47, "headTube": 95 },
+      "rider": { "heightMin": 147, "heightMax": 157, "inseamMin": 68, "inseamMax": 74 }
+    },
+    {
+      "label": "51",
+      "geometry": { "stack": 516, "reach": 376, "headAngle": 71.5, "seatAngle": 74, "seatTube": 464, "topTube": 518, "chainstay": 408, "wheelbase": 976, "bbDrop": 72, "forkRake": 47, "headTube": 111 },
+      "rider": { "heightMin": 158, "heightMax": 165, "inseamMin": 75, "inseamMax": 78 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 535, "reach": 384, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 482, "topTube": 537, "chainstay": 408, "wheelbase": 978, "bbDrop": 72, "forkRake": 44, "headTube": 130 },
+      "rider": { "heightMin": 166, "heightMax": 173, "inseamMin": 79, "inseamMax": 81 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 556, "reach": 391, "headAngle": 73, "seatAngle": 73.5, "seatTube": 500, "topTube": 550, "chainstay": 408, "wheelbase": 987, "bbDrop": 72, "forkRake": 44, "headTube": 151 },
+      "rider": { "heightMin": 174, "heightMax": 182, "inseamMin": 82, "inseamMax": 86 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 577, "reach": 398, "headAngle": 73, "seatAngle": 73, "seatTube": 519, "topTube": 568, "chainstay": 408, "wheelbase": 1000, "bbDrop": 72, "forkRake": 44, "headTube": 172 },
+      "rider": { "heightMin": 183, "heightMax": 190, "inseamMin": 87, "inseamMax": 89 }
+    },
+    {
+      "label": "61",
+      "geometry": { "stack": 598, "reach": 405, "headAngle": 73.5, "seatAngle": 73, "seatTube": 538, "topTube": 582, "chainstay": 408, "wheelbase": 1008, "bbDrop": 72, "forkRake": 44, "headTube": 193 },
+      "rider": { "heightMin": 191, "heightMax": 200, "inseamMin": 90, "inseamMax": 94 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 46,
+    "topTubeWidth": 30,
+    "seatstayDrop": 0.66,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": false,
+    "slimStays": true,
+    "depthScale": 0.8
+  },
+  "colors": [
+    {
+      "name": "Five Black",
+      "primary": "#18181A",
+      "secondary": "#2E2E33",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Ivory",
+      "primary": "#EDE7DA",
+      "secondary": "#B8AE9A",
+      "pattern": "fade",
+      "metallic": 0.2,
+      "pearl": true
+    },
+    {
+      "name": "Midnight",
+      "primary": "#1C2433",
+      "secondary": "#0B0F18",
+      "pattern": "fade",
+      "metallic": 0.45
+    }
+  ],
+  "stats": {
+    "aero": 5,
+    "comfort": 5,
+    "climbing": 8
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c35",
+    "cockpit": "split",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

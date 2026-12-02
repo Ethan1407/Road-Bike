@@ -6,8 +6,11 @@ import { restoreCustomBikes } from './customBike.js';
 import { createBikeView } from './scene/bikeView.js';
 import { createBikeList, fmtNT } from './ui/bikePicker.js';
 import { initPartsPanel } from './ui/partsPanel.js';
+import { t, translateDom } from './i18n.js';
+import { initPrefs } from './ui/prefs.js';
 
 // 啟動：先載入核心資料，失敗顯示錯誤與「重試」
+translateDom();
 function boot() { loadCore().then(start, (e) => showFatalError(e, boot)); }
 boot();
 
@@ -15,8 +18,8 @@ async function start() {
   restoreCustomBikes();
   const LETTER = ['A', 'B'];
   const CAT_NAMES = Object.fromEntries(DATA.categories.map((c) => [c.id, c.name]));
-  const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡', efficiency: '效率' };
-  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const STAT_LABELS = { aero: t('空力'), comfort: t('舒適'), climbing: t('爬坡'), efficiency: t('效率') };
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const kg = (g) => (g / 1000).toFixed(2) + ' kg';
 
   const stores = [createStore(), createStore()];
@@ -31,6 +34,7 @@ async function start() {
   };
   stores.forEach((st, i) => st.subscribe((s, prev) => { if (i === active) proxyListeners.forEach((fn) => fn(s, prev)); }));
   const panel = initPartsPanel(document.getElementById('cmp-parts'), proxy);
+  initPrefs(document.querySelector('.nav-links'), () => stores.forEach((st) => st.set({}))); // 換貨幣 → 兩側價格重新顯示
 
   // ---- 左右兩側 ----
   const sides = [...document.querySelectorAll('.cmp-side')].map((el, i) => {
@@ -58,12 +62,12 @@ async function start() {
     const s = store.get();
     const bike = bikeById(s.bikeId);
     el.classList.toggle('empty', !bike);
-    el.querySelector('.cmp-pick').textContent = bike ? '更換車款' : `＋ 選擇車款 ${LETTER[i]}`;
+    el.querySelector('.cmp-pick').textContent = bike ? t('更換車款') : t('＋ 選擇車款 {x}', { x: LETTER[i] });
     el.querySelector('.cmp-title').innerHTML = bike ? `
       <span class="brand">${esc(bike.brand)}</span>
       <span class="cmp-model">${esc(bike.model)}</span>
-      <label class="cmp-size">尺寸 <select data-size>${bike.sizes.map((z) => `<option ${z.label === s.sizeLabel ? 'selected' : ''}>${esc(z.label)}</option>`).join('')}</select></label>
-      ${bike.custom ? '<span class="custom-note">程式推估</span>' : ''}` : '';
+      <label class="cmp-size">${t('尺寸')} <select data-size>${bike.sizes.map((z) => `<option ${z.label === s.sizeLabel ? 'selected' : ''}>${esc(z.label)}</option>`).join('')}</select></label>
+      ${bike.custom ? `<span class="custom-note">${t('程式推估')}</span>` : ''}` : '';
     const sum = computeSummary(s);
     el.querySelector('.cmp-mini').innerHTML = sum ? `
       <div class="cmp-mini-row mono"><b>${fmtNT(sum.price)}</b><span>${kg(sum.weight)}</span></div>
@@ -73,13 +77,13 @@ async function start() {
   function renderTabs() {
     document.querySelector('.cmp-tabs').innerHTML = stores.map((st, i) => {
       const b = bikeById(st.get().bikeId);
-      return `<button role="tab" class="cmp-tab ${i === active ? 'active' : ''}" aria-selected="${i === active}" data-tab="${i}"><span class="cmp-letter">${LETTER[i]}</span>${b ? esc(b.model) : '尚未選擇'}</button>`;
+      return `<button role="tab" class="cmp-tab ${i === active ? 'active' : ''}" aria-selected="${i === active}" data-tab="${i}"><span class="cmp-letter">${LETTER[i]}</span>${b ? esc(b.model) : t('尚未選擇')}</button>`;
     }).join('');
     const has = !!stores[active].get().bikeId;
     document.getElementById('cmp-parts').hidden = !has;
     document.querySelector('.cmp-empty-hint').hidden = has;
   }
-  document.querySelector('.cmp-tabs').addEventListener('click', (e) => { const t = e.target.closest('[data-tab]'); if (t) setActive(+t.dataset.tab); });
+  document.querySelector('.cmp-tabs').addEventListener('click', (e) => { const tb = e.target.closest('[data-tab]'); if (tb) setActive(+tb.dataset.tab); });
 
   function setActive(i) {
     if (i === active) return;
@@ -98,21 +102,21 @@ async function start() {
     const row = (label, va, vb, fmt, lowerBetter) => {
       const d = vb - va;
       const cls = d === 0 ? 'muted' : (d < 0) === lowerBetter ? 'good' : 'bad';
-      return `<tr><th>${label}</th><td>${fmt(va)}</td><td>${fmt(vb)}</td><td class="${cls}">${d === 0 ? '—' : (d > 0 ? '+' : '−') + fmt(Math.abs(d)).replace(/^NT\$ /, '')}</td></tr>`;
+      return `<tr><th>${label}</th><td>${fmt(va)}</td><td>${fmt(vb)}</td><td class="${cls}">${d === 0 ? '—' : (d > 0 ? '+' : '−') + fmt(Math.abs(d)).replace(/^(NT|US)\$ /, '')}</td></tr>`;
     };
     const n = (v) => String(+v.toFixed(1));
     const mm = (v) => `${Math.round(v)}`;
-    box.innerHTML = `<h3>數據比較</h3>
+    box.innerHTML = `<h3>${t('數據比較')}</h3>
       <table class="geo-table mono"><thead><tr><th></th><th>A</th><th>B</th><th>B − A</th></tr></thead><tbody>
-      ${row('總價', a.price, b.price, fmtNT, true)}
-      ${row('重量 (g)', a.weight, b.weight, mm, true)}
+      ${row(t('總價'), a.price, b.price, fmtNT, true)}
+      ${row(t('重量 (g)'), a.weight, b.weight, mm, true)}
       ${Object.keys(STAT_LABELS).map((k) => row(STAT_LABELS[k], a.stats[k], b.stats[k], n, false)).join('')}
       ${row('Stack', a.size.geometry.stack, b.size.geometry.stack, mm, null)}
       ${row('Reach', a.size.geometry.reach, b.size.geometry.reach, mm, null)}
-      ${row('座管角', a.size.geometry.seatAngle, b.size.geometry.seatAngle, n, null)}
-      ${row('頭管角', a.size.geometry.headAngle, b.size.geometry.headAngle, n, null)}
+      ${row(t('座管角'), a.size.geometry.seatAngle, b.size.geometry.seatAngle, n, null)}
+      ${row(t('頭管角'), a.size.geometry.headAngle, b.size.geometry.headAngle, n, null)}
       </tbody></table>
-      <p class="sum-note">綠色＝B 較有利（較便宜、較輕、指標較高）；幾何沒有好壞，只標示差異。</p>`;
+      <p class="sum-note">${t('綠色＝B 較有利（較便宜、較輕、指標較高）；幾何沒有好壞，只標示差異。')}</p>`;
   }
 
   // ---- 選車視窗 ----
@@ -121,7 +125,7 @@ async function start() {
   async function pickInto(side, id) {
     const st = stores[side];
     try { await loadBike(id); }
-    catch (e) { showToastError(`無法載入車款：${e.message}`, () => pickInto(side, id)); return; }
+    catch (e) { showToastError(t('無法載入車款：{msg}', { msg: e.message }), () => pickInto(side, id)); return; }
     st.set(bikePatch(id, st.get().tireWidth));
     dlg.close();
     setActive(side);
@@ -162,9 +166,9 @@ async function start() {
   renderDiff();
   document.querySelector('.share-btn').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
-    try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製連結'; }
-    catch { prompt('複製這個連結分享比較：', location.href); }
-    setTimeout(() => { btn.textContent = '分享比較'; }, 1600);
+    try { await navigator.clipboard.writeText(location.href); btn.textContent = t('已複製連結'); }
+    catch { prompt(t('複製這個連結分享比較：'), location.href); }
+    setTimeout(() => { btn.textContent = t('分享比較'); }, 1600);
   });
 
   // 開發用：?a=<bikeId>&b=<bikeId>

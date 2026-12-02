@@ -7,6 +7,7 @@
   "modelFile": null,
   "basePrice": 194000,
   "priceRef": "台灣車行 S5 MY26 車架組 NT$194,000（2024 款 NT$180,000）",
+  "en": { "type": "Aero race", "priceRef": "Taiwan shops S5 MY26 frameset NT$194,000 (2024 model NT$180,000)" },
   "frameWeight": 1250,
   "tireClearance": 34,
   "approx": true,
@@ -56,7 +57,10 @@
     "depthScale": 1.15,
     "integratedFork": true,
     "integratedClamp": true,
-    "dropoutCovers": true
+    "dropoutCovers": true,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
   },
   "colors": [
     {

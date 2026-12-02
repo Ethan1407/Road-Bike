@@ -8,6 +8,7 @@
   "modelFile": null,
   "basePrice": 189000,
   "priceRef": "台灣官網未單賣 Shiv Disc 車架組（整車 NT$378,500）；參考同級 S-Works Shiv TT Disc Module NT$189,000",
+  "en": { "type": "Triathlon / TT", "priceRef": "Shiv Disc frameset not sold separately in Taiwan (complete bike NT$378,500); based on the comparable S-Works Shiv TT Disc Module NT$189,000" },
   "frameWeight": 1800,
   "tireClearance": 30,
   "approx": true,
@@ -45,7 +46,10 @@
     "integratedCockpit": true,
     "asymmetric": false,
     "tri": true,
-    "storage": true
+    "storage": true,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
   },
   "colors": [
     {

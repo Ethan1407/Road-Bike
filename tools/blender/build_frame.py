@@ -187,6 +187,23 @@ def prism(poly, half, bm=None):
     for i in range(n):
         bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
 
+def obox(center, ax_u, ax_v, ax_w, su, sv, sw, bm):
+    """任意方向的長方體（布林刀具用）：中心、三個正交軸（網頁座標）、三個邊長。"""
+    u, v, w = ax_u.normalized() * (su / 2), ax_v.normalized() * (sv / 2), ax_w.normalized() * (sw / 2)
+    cs = [center + u * a + v * b + w * c for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+    vs = [bm.verts.new(to_blender(p)) for p in cs]
+    for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+        bm.faces.new([vs[i] for i in q])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+
+def flank_cut(a, b, half_w, depth, R=0.16, t0=0.18, t1=0.8):
+    """從管件兩側削出微凹的側面：大圓柱沿管件中段、側向偏移到只吃進表面 depth。"""
+    for side in (1, -1):
+        cut = bmesh.new()
+        off = V(0, 0, side * (half_w + R - depth))
+        sweep([a.lerp(b, t0) + off, a.lerp(b, t1) + off], 2 * R, 2 * R, 'round', seg=8, rad=48, bm=cut)
+        CUTTERS.append(cut)
+
 def rounded_inset(tri, inset, r, steps=8):
     """三角形往內縮 inset 後，三個角以半徑 r 倒圓（IsoFlow 開孔的形狀）。"""
     c = (tri[0] + tri[1] + tri[2]) / 3
@@ -232,6 +249,14 @@ def build_frame(p):
         nA = p['ht_top'] + st * 0.004 + stn * 0.022
         nB = p['ht_bot'] + st * -0.006 + stn * 0.034
         sweep([nA, nA.lerp(nB, 0.5) + stn * 0.004, nB], [0.05, 0.068, 0.074], [0.034, 0.042, 0.05], 'blade', seg=24)
+    if S.get('noseCone') and S.get('noseFacets', True):
+        # 鼻錐刻面（Blender 專屬）：兩個斜切平面把鼻錐兩側切平，交會成銳利的前緣
+        for side in (1, -1):
+            n = (stn * math.sin(math.radians(28)) + V(0, 0, side * math.cos(math.radians(28)))).normalized()
+            edge = p['ht_top'].lerp(p['ht_bot'], 0.5) + stn * 0.05 + V(0, 0, side * 0.006)
+            cut = bmesh.new()
+            obox(edge + n * 0.03 + st * -0.006, st, n.cross(st), n, (p['g']['headTube'] * MM) * 0.82, 0.12, 0.06, cut)  # 只切頭管段，不切到叉肩
+            CUTTERS.append(cut)
     if S.get('integratedFork'):
         sweep([p['ht_bot'] + st * -0.03, p['ht_bot'] + st * 0.028], [0.078, 0.07], [0.056, 0.09], 'aero' if aero else 'round', seg=12)
 
@@ -261,16 +286,16 @@ def build_frame(p):
           [x * wide for x in lat([dtw * 0.62, dtw * 0.6, dtw * 0.75] if dp == 'aero' else ([dtw * 0.82, dtw * 0.85, dtw * 0.95] if dp == 'flat' else [dtw * 0.8, dtw * 0.85, dtw]))],
           dp, seg=64, flare={'start': (1.5, 0.17), 'end': (1.3, 0.12)})
 
-    if S.get('sculptFlanks'):
-        # Blender 加強：用兩支大圓柱從下管兩側削出微凹的側面（雕刻感），只削中段、兩端保留原本的接點
-        Rc = 0.16
-        half_w = val(lat([dtw * 0.62, dtw * 0.6, dtw * 0.75] if dp == 'aero' else [dtw * 0.82, dtw * 0.85, dtw * 0.95]), 0.5) * wide / 2
-        for side in (1, -1):
-            cut = bmesh.new()
-            a0, b0 = dtA.lerp(dtB, 0.18), dtA.lerp(dtB, 0.8)
-            off = V(0, 0, side * (half_w + Rc - 0.0035))
-            sweep([a0 + off, b0 + off], 2 * Rc, 2 * Rc, 'round', seg=8, rad=48, bm=cut)
-            CUTTERS.append(cut)
+    # 雕刻側面（Blender 專屬）：sculptFlanks: true 或 { "tube": "down"|"beam", "depth": 0.0035 }
+    sf = S.get('sculptFlanks')
+    if sf:
+        cfg = sf if isinstance(sf, dict) else {}
+        depth = cfg.get('depth', 0.0035)
+        if cfg.get('tube', 'down') == 'beam':
+            flank_cut(ttA, ttEnd, val(lat([ttw * 0.85, ttw * 0.7, ttw * 0.62]), 0.5) / 2, depth, t0=0.22, t1=0.85)
+        else:
+            half_w = val(lat([dtw * 0.62, dtw * 0.6, dtw * 0.75] if dp == 'aero' else [dtw * 0.82, dtw * 0.85, dtw * 0.95]), 0.5) * wide / 2
+            flank_cut(dtA, dtB, half_w, depth)
 
     # 座管（ISP 延伸到坐墊下方；Beam 沒有座管）
     stTop = p['post_top'] + p['seat_dir'] * -0.07 if S.get('isp') else p['seat_j'] + p['seat_dir'] * 0.01
@@ -283,6 +308,18 @@ def build_frame(p):
               flare={'start': (1.45, 0.16), 'end': (1.18, 0.1)})
     if S.get('isp'):   # ISP 座管帽（車架的一部分，同色）
         sweep([stTop + p['seat_dir'] * -0.03, p['post_top']], [0.04, 0.034], [0.03, 0.026], 'aero', seg=6)
+        # 座管帽接縫（Blender 專屬）：在座管帽與一體式座管交界切一道細縫，看得出是可調高度的分離件
+        cut = bmesh.new()
+        sd = p['seat_dir']
+        obox(stTop + sd * -0.012, V(-sd.y, sd.x), V(0, 0, 1), sd, 0.1, 0.1, 0.0032, cut)
+        CUTTERS.append(cut)
+    if S.get('integratedClamp') and not S.get('beam') and not S.get('isp'):
+        # 整合式座管束（Blender 專屬）：上管頂面、座管前方的楔形螺絲凹槽
+        sd = p['seat_dir']
+        at = p['seat_j'] + ttDir * -0.035 + V(-ttDir.y, ttDir.x) * (ttw * 0.62)
+        cut = bmesh.new()
+        obox(at, ttDir, V(0, 0, 1), V(-ttDir.y, ttDir.x), 0.026, 0.011, 0.012, cut)
+        CUTTERS.append(cut)
 
     # IsoFlow：上管尾端往後延伸、往下接回座管中段，中間是大開孔；後上叉接在下方連桿
     if S.get('seatTubeCutout'):

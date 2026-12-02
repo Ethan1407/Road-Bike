@@ -1,0 +1,100 @@
+{
+  "id": "canyon-ultimate-cfr",
+  "brand": "Canyon",
+  "model": "Ultimate CFR",
+  "year": 2024,
+  "type": "輕量爬坡",
+  "modelFile": null,
+  "basePrice": 132000,
+  "priceRef": "Canyon 官網 Ultimate CFR 車架組 US$3,999，以 1 USD≈32.9 NTD 換算",
+  "en": {
+    "type": "Lightweight climbing",
+    "priceRef": "Canyon website Ultimate CFR frameset US$3,999, converted at 1 USD ≈ 32.9 TWD"
+  },
+  "frameWeight": 1040,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "2XS",
+      "geometry": { "stack": 500, "reach": 365, "headAngle": 70.25, "seatAngle": 73.5, "seatTube": 450, "topTube": 507, "chainstay": 408, "wheelbase": 970, "bbDrop": 72, "forkRake": 47, "headTube": 95 },
+      "rider": { "heightMin": 145, "heightMax": 155, "inseamMin": 67, "inseamMax": 73 }
+    },
+    {
+      "label": "XS",
+      "geometry": { "stack": 515, "reach": 374, "headAngle": 71.25, "seatAngle": 73.5, "seatTube": 464, "topTube": 521, "chainstay": 408, "wheelbase": 976, "bbDrop": 72, "forkRake": 47, "headTube": 110 },
+      "rider": { "heightMin": 156, "heightMax": 164, "inseamMin": 74, "inseamMax": 77 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 535, "reach": 383, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 482, "topTube": 536, "chainstay": 408, "wheelbase": 977, "bbDrop": 72, "forkRake": 44, "headTube": 130 },
+      "rider": { "heightMin": 165, "heightMax": 173, "inseamMin": 78, "inseamMax": 81 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 555, "reach": 390, "headAngle": 73, "seatAngle": 73.5, "seatTube": 500, "topTube": 548, "chainstay": 408, "wheelbase": 985, "bbDrop": 72, "forkRake": 44, "headTube": 150 },
+      "rider": { "heightMin": 174, "heightMax": 181, "inseamMin": 82, "inseamMax": 85 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 575, "reach": 398, "headAngle": 73.25, "seatAngle": 73.5, "seatTube": 518, "topTube": 562, "chainstay": 408, "wheelbase": 997, "bbDrop": 72, "forkRake": 44, "headTube": 170 },
+      "rider": { "heightMin": 182, "heightMax": 190, "inseamMin": 86, "inseamMax": 89 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 596, "reach": 405, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 536, "topTube": 576, "chainstay": 408, "wheelbase": 1008, "bbDrop": 72, "forkRake": 44, "headTube": 191 },
+      "rider": { "heightMin": 191, "heightMax": 199, "inseamMin": 90, "inseamMax": 94 }
+    },
+    {
+      "label": "2XL",
+      "geometry": { "stack": 618, "reach": 413, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 556, "topTube": 590, "chainstay": 408, "wheelbase": 1022, "bbDrop": 72, "forkRake": 44, "headTube": 213 },
+      "rider": { "heightMin": 200, "heightMax": 209, "inseamMin": 95, "inseamMax": 98 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 46,
+    "topTubeWidth": 30,
+    "seatstayDrop": 0.66,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "slimStays": true,
+    "depthScale": 0.85
+  },
+  "colors": [
+    {
+      "name": "Stealth",
+      "primary": "#121214",
+      "secondary": "#26262A",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Dragon Slayer",
+      "primary": "#C7D3D8",
+      "secondary": "#2B3A42",
+      "pattern": "fade",
+      "metallic": 0.45,
+      "pearl": true
+    }
+  ],
+  "stats": {
+    "aero": 6,
+    "comfort": 4,
+    "climbing": 8
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "c50",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

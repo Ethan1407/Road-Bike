@@ -1,19 +1,20 @@
 import { mainStore, bikeById, sizeOf, recommendSize } from '../state.js';
+import { t } from '../i18n.js';
 
 /** 尺寸按鈕列＋適合身高＋「幫我推薦尺寸」 */
 export function initSizePicker(root, store = mainStore) {
   root.innerHTML = `
     <details class="acc side-acc" open>
-    <summary><span class="acc-title">尺寸</span><span class="acc-current size-current"></span></summary>
-    <div class="size-row" role="group" aria-label="尺寸"></div>
+    <summary><span class="acc-title">${t('尺寸')}</span><span class="acc-current size-current"></span></summary>
+    <div class="size-row" role="group" aria-label="${t('尺寸')}"></div>
     <p class="size-fit mono"></p>
-    <p class="size-approx">模型外觀為近似比例</p>
+    <p class="size-approx">${t('模型外觀為近似比例')}</p>
     <form class="rec" autocomplete="off">
-      <div class="rec-title">幫我推薦尺寸</div>
+      <div class="rec-title">${t('幫我推薦尺寸')}</div>
       <div class="rec-inputs">
-        <label>身高 <input name="h" type="number" min="140" max="210" required placeholder="cm" inputmode="numeric"></label>
-        <label>跨下長 <input name="i" type="number" min="60" max="105" placeholder="選填" inputmode="numeric"></label>
-        <button type="submit" class="rec-btn">推薦</button>
+        <label>${t('身高')} <input name="h" type="number" min="140" max="210" required placeholder="cm" inputmode="numeric"></label>
+        <label>${t('跨下長')} <input name="i" type="number" min="60" max="105" placeholder="${t('選填')}" inputmode="numeric"></label>
+        <button type="submit" class="rec-btn">${t('推薦')}</button>
       </div>
       <div class="rec-out" aria-live="polite"></div>
     </form>
@@ -34,15 +35,15 @@ export function initSizePicker(root, store = mainStore) {
     const h = +f.get('h'), i = +f.get('i') || null;
     const bike = bikeById(store.get().bikeId);
     const r = recommendSize(bike, h, i);
-    if (!r) { recommended = []; out.textContent = '請輸入 100–230 cm 之間的身高'; render(store.get()); return; }
+    if (!r) { recommended = []; out.textContent = t('請輸入 100–230 cm 之間的身高'); render(store.get()); return; }
     recommended = r.sizes;
     out.innerHTML = r.outOfRange
-      ? `<p>你的身高超出這台車的尺寸範圍，最接近的是 <b>${r.sizes[0]}</b>，建議到車店試騎或考慮其他車款。</p>`
+      ? `<p>${t('你的身高超出這台車的尺寸範圍，最接近的是 <b>{a}</b>，建議到車店試騎或考慮其他車款。', { a: r.sizes[0] })}</p>`
       : r.between
-      ? `<p>建議 <b>${r.sizes[0]}</b> 或 <b>${r.sizes[1]}</b>，你剛好落在兩個尺寸之間：</p>
-         <ul><li>選小一號（${r.sizes[0]}）→ 姿勢較競技、操控靈活</li><li>選大一號（${r.sizes[1]}）→ 姿勢較舒適、直線穩定</li></ul>`
-      : `<p>建議尺寸 <b>${r.sizes[0]}</b></p>`;
-    out.innerHTML += '<p class="rec-warn">僅供參考，正式購買前建議進行專業 Fitting</p>';
+      ? `<p>${t('建議 <b>{a}</b> 或 <b>{b}</b>，你剛好落在兩個尺寸之間：', { a: r.sizes[0], b: r.sizes[1] })}</p>
+         <ul><li>${t('選小一號（{a}）→ 姿勢較競技、操控靈活', { a: r.sizes[0] })}</li><li>${t('選大一號（{b}）→ 姿勢較舒適、直線穩定', { b: r.sizes[1] })}</li></ul>`
+      : `<p>${t('建議尺寸 <b>{a}</b>', { a: r.sizes[0] })}</p>`;
+    out.innerHTML += `<p class="rec-warn">${t('僅供參考，正式購買前建議進行專業 Fitting')}</p>`;
     if (!recommended.includes(store.get().sizeLabel)) store.set({ sizeLabel: recommended[0] });
     else render(store.get());
   });
@@ -55,7 +56,7 @@ export function initSizePicker(root, store = mainStore) {
     row.innerHTML = bike.sizes.map((z) => `<button class="size-btn ${z.label === s.sizeLabel ? 'active' : ''} ${recommended.includes(z.label) ? 'rec-mark' : ''}" data-size="${z.label}" aria-pressed="${z.label === s.sizeLabel}">${z.label}</button>`).join('');
     const z = sizeOf(bike, s.sizeLabel);
     root.querySelector('.size-current').textContent = s.sizeLabel;
-    fit.textContent = `建議身高 ${z.rider.heightMin}–${z.rider.heightMax} cm · 跨下長 ${z.rider.inseamMin}–${z.rider.inseamMax} cm`;
+    fit.textContent = t('建議身高 {h1}–{h2} cm · 跨下長 {i1}–{i2} cm', { h1: z.rider.heightMin, h2: z.rider.heightMax, i1: z.rider.inseamMin, i2: z.rider.inseamMax });
   };
   store.subscribe(render);
   render(store.get());

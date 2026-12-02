@@ -7,6 +7,7 @@
   "modelFile": null,
   "basePrice": 168000,
   "priceRef": "台灣經銷商 Madone SLR Gen 8 車架組（標準塗裝）NT$168,000",
+  "en": {"type": "Aero", "priceRef": "Taiwan dealers Madone SLR Gen 8 frameset (standard paint) NT$168,000"},
   "frameWeight": 1370,
   "tireClearance": 32,
   "approx": true,

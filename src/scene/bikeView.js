@@ -2,6 +2,7 @@
 // 換車款/尺寸 → 整台重建；換塗裝/配色 → 只改材質；換零件 → 只換該插槽（含拆裝動畫）
 import * as THREE from 'three';
 import { setupScene, reducedMotion, requestRender } from './setupScene.js';
+import { t } from '../i18n.js';
 import { setMaxAnisotropy } from './textures.js';
 import { buildBike } from './buildBike.js';
 import { DATA, bikeById, partById } from '../state.js';
@@ -32,7 +33,7 @@ export function createBikeView(container, store, opts = {}) {
   const loading = document.createElement('div');
   loading.className = 'view-loading';
   loading.setAttribute('role', 'status');
-  loading.textContent = '載入中…';
+  loading.textContent = t('載入中…');
   loading.hidden = true;
   container.append(loading);
   const canvas = renderer.domElement;

@@ -1,0 +1,101 @@
+{
+  "id": "specialized-aethos",
+  "brand": "Specialized",
+  "model": "Aethos",
+  "year": 2025,
+  "type": "輕量爬坡",
+  "modelFile": null,
+  "basePrice": 165000,
+  "priceRef": "美國建議售價 S-Works Aethos 車架組約 US$5,000，換算估計",
+  "en": {
+    "type": "Lightweight climbing",
+    "priceRef": "US MSRP S-Works Aethos frameset approx. US$5,000, converted estimate"
+  },
+  "frameWeight": 890,
+  "tireClearance": 32,
+  "approx": true,
+  "defaultSize": "56",
+  "sizes": [
+    {
+      "label": "49",
+      "geometry": { "stack": 526, "reach": 373, "headAngle": 71.75, "seatAngle": 74, "seatTube": 473, "topTube": 518, "chainstay": 408, "wheelbase": 974, "bbDrop": 72, "forkRake": 47, "headTube": 121 },
+      "rider": { "heightMin": 155, "heightMax": 164, "inseamMin": 72, "inseamMax": 77 }
+    },
+    {
+      "label": "52",
+      "geometry": { "stack": 540, "reach": 380, "headAngle": 72.5, "seatAngle": 74, "seatTube": 486, "topTube": 529, "chainstay": 408, "wheelbase": 975, "bbDrop": 72, "forkRake": 44, "headTube": 135 },
+      "rider": { "heightMin": 165, "heightMax": 171, "inseamMin": 78, "inseamMax": 80 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 556, "reach": 384, "headAngle": 73, "seatAngle": 74, "seatTube": 500, "topTube": 538, "chainstay": 408, "wheelbase": 980, "bbDrop": 72, "forkRake": 44, "headTube": 151 },
+      "rider": { "heightMin": 172, "heightMax": 178, "inseamMin": 81, "inseamMax": 84 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 573, "reach": 394, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 516, "topTube": 558, "chainstay": 408, "wheelbase": 990, "bbDrop": 72, "forkRake": 44, "headTube": 168 },
+      "rider": { "heightMin": 179, "heightMax": 187, "inseamMin": 85, "inseamMax": 88 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 595, "reach": 402, "headAngle": 73.5, "seatAngle": 73.5, "seatTube": 536, "topTube": 572, "chainstay": 408, "wheelbase": 1004, "bbDrop": 72, "forkRake": 44, "headTube": 190 },
+      "rider": { "heightMin": 188, "heightMax": 196, "inseamMin": 89, "inseamMax": 92 }
+    },
+    {
+      "label": "61",
+      "geometry": { "stack": 617, "reach": 409, "headAngle": 74, "seatAngle": 73.5, "seatTube": 555, "topTube": 586, "chainstay": 408, "wheelbase": 1013, "bbDrop": 72, "forkRake": 44, "headTube": 212 },
+      "rider": { "heightMin": 197, "heightMax": 207, "inseamMin": 93, "inseamMax": 97 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 46,
+    "topTubeWidth": 30,
+    "seatstayDrop": 0.66,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": false,
+    "slimStays": true,
+    "depthScale": 0.8
+  },
+  "colors": [
+    {
+      "name": "Satin Carbon",
+      "primary": "#2A2A2C",
+      "secondary": "#141416",
+      "pattern": "fade",
+      "metallic": 0.2
+    },
+    {
+      "name": "Gloss Brushed Chrome",
+      "primary": "#B9BCC0",
+      "secondary": "#4A4D52",
+      "pattern": "fade",
+      "metallic": 0.85
+    },
+    {
+      "name": "Dove Grey",
+      "primary": "#C8C4BC",
+      "secondary": "#7A766E",
+      "pattern": "fade",
+      "metallic": 0.2
+    }
+  ],
+  "stats": {
+    "aero": 4,
+    "comfort": 6,
+    "climbing": 9
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "c35",
+    "cockpit": "split",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

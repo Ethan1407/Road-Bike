@@ -1,0 +1,95 @@
+{
+  "id": "roubaix-sl8",
+  "brand": "Specialized",
+  "model": "Roubaix SL8",
+  "year": 2024,
+  "type": "長途耐力",
+  "modelFile": null,
+  "basePrice": 165000,
+  "priceRef": "美國建議售價 S-Works Roubaix SL8 車架組約 US$5,000，換算估計",
+  "en": {
+    "type": "Endurance",
+    "priceRef": "US MSRP S-Works Roubaix SL8 frameset approx. US$5,000, converted estimate"
+  },
+  "frameWeight": 1100,
+  "tireClearance": 40,
+  "approx": true,
+  "defaultSize": "56",
+  "sizes": [
+    {
+      "label": "49",
+      "geometry": { "stack": 562, "reach": 368, "headAngle": 71.25, "seatAngle": 74.5, "seatTube": 506, "topTube": 518, "chainstay": 408, "wheelbase": 986, "bbDrop": 72, "forkRake": 47, "headTube": 157 },
+      "rider": { "heightMin": 159, "heightMax": 168, "inseamMin": 74, "inseamMax": 79 }
+    },
+    {
+      "label": "52",
+      "geometry": { "stack": 580, "reach": 373, "headAngle": 72, "seatAngle": 74, "seatTube": 522, "topTube": 534, "chainstay": 408, "wheelbase": 986, "bbDrop": 72, "forkRake": 44, "headTube": 175 },
+      "rider": { "heightMin": 169, "heightMax": 175, "inseamMin": 80, "inseamMax": 82 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 597, "reach": 378, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 537, "topTube": 549, "chainstay": 408, "wheelbase": 991, "bbDrop": 72, "forkRake": 44, "headTube": 192 },
+      "rider": { "heightMin": 176, "heightMax": 182, "inseamMin": 83, "inseamMax": 86 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 617, "reach": 385, "headAngle": 73, "seatAngle": 73.5, "seatTube": 555, "topTube": 562, "chainstay": 408, "wheelbase": 999, "bbDrop": 72, "forkRake": 44, "headTube": 212 },
+      "rider": { "heightMin": 183, "heightMax": 191, "inseamMin": 87, "inseamMax": 90 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 640, "reach": 392, "headAngle": 73, "seatAngle": 73, "seatTube": 576, "topTube": 582, "chainstay": 408, "wheelbase": 1013, "bbDrop": 72, "forkRake": 44, "headTube": 235 },
+      "rider": { "heightMin": 192, "heightMax": 199, "inseamMin": 91, "inseamMax": 94 }
+    },
+    {
+      "label": "61",
+      "geometry": { "stack": 662, "reach": 399, "headAngle": 73.5, "seatAngle": 73, "seatTube": 596, "topTube": 595, "chainstay": 408, "wheelbase": 1021, "bbDrop": 72, "forkRake": 44, "headTube": 257 },
+      "rider": { "heightMin": 200, "heightMax": 210, "inseamMin": 95, "inseamMax": 99 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 50,
+    "topTubeWidth": 32,
+    "seatstayDrop": 0.7,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": false,
+    "slimStays": true,
+    "depthScale": 0.85
+  },
+  "colors": [
+    {
+      "name": "Gloss Carbon",
+      "primary": "#2B2B2E",
+      "secondary": "#0E0E10",
+      "pattern": "fade",
+      "metallic": 0.25
+    },
+    {
+      "name": "Sea Foam",
+      "primary": "#9FC8BE",
+      "secondary": "#2A4A44",
+      "pattern": "fade",
+      "metallic": 0.4,
+      "pearl": true
+    }
+  ],
+  "stats": {
+    "aero": 5,
+    "comfort": 9,
+    "climbing": 6
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c35",
+    "cockpit": "split",
+    "tires": "corsa-pro",
+    "saddle": "standard",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 30
+}

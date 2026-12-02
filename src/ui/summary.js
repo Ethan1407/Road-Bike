@@ -2,11 +2,13 @@ import { DATA, getState, setState, subscribe, computeSummary, bikeById, sizeOf }
 import { reducedMotion } from '../scene/setupScene.js';
 import { loadBike } from '../dataLoader.js';
 import { showToastError } from './loadError.js';
-const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+import { t } from '../i18n.js';
+import { money, moneyDelta, currency, rateNote } from '../currency.js';
+const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 import { brandEl } from './bikePicker.js';
 
-const STAT_LABELS = { aero: '空力', comfort: '舒適', climbing: '爬坡', efficiency: '效率' };
-const NT = (n) => 'NT$ ' + Math.round(n).toLocaleString('en-US');
+const STAT_LABELS = { aero: t('空力'), comfort: t('舒適'), climbing: t('爬坡'), efficiency: t('效率') };
+const NT = money;
 const signed = (n, unit = '') => (n === 0 ? '±0' : (n > 0 ? '+' : '−') + Math.abs(Math.round(n)).toLocaleString('en-US')) + unit;
 const kg = (g) => (g / 1000).toFixed(2) + ' kg';
 const MAX_SAVED = 2;
@@ -14,9 +16,9 @@ const MAX_SAVED = 2;
 /** 數字滾動：從舊值補間到新值，結束時輕微跳動 */
 function tweenNumber(el, from, to, fmt) {
   if (reducedMotion || from === to) { el.textContent = fmt(to); return; }
-  const t0 = performance.now(), dur = 500;
+  const start = performance.now(), dur = 500;
   const step = (now) => {
-    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
     el.textContent = fmt(from + (to - from) * e);
     if (k < 1) requestAnimationFrame(step);
     else { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
@@ -40,32 +42,32 @@ export function initSummary(root, { onOverview } = {}) {
   root.innerHTML = `
     <button class="sum-top" aria-expanded="true" aria-controls="sum-body">
       <span class="sum-head"><span class="sum-brand"></span><span class="sum-model"></span></span>
-      <span class="sum-price"><span class="sum-label">總價</span><span class="sum-price-num mono">—</span></span>
+      <span class="sum-price"><span class="sum-label">${t('總價')}</span><span class="sum-price-num mono">—</span></span>
       <span class="sum-chevron" aria-hidden="true"></span>
     </button>
-    <button class="sum-overview">查看總覽・分享圖卡</button>
+    <button class="sum-overview">${t('查看總覽・分享圖卡')}</button>
     <div class="sum-body" id="sum-body">
     <div class="sum-grid mono">
-      <div><span class="sum-label">整車重量</span><b class="sum-weight">—</b></div>
-      <div><span class="sum-label">尺寸</span><b class="sum-size">—</b></div>
-      <div><span class="sum-label">Stack / Reach <button class="info-btn" aria-expanded="false" aria-controls="geo-info" title="什麼是 Stack / Reach？">?</button></span><b class="sum-geo">—</b></div>
+      <div><span class="sum-label">${t('整車重量')}</span><b class="sum-weight">—</b></div>
+      <div><span class="sum-label">${t('尺寸')}</span><b class="sum-size">—</b></div>
+      <div><span class="sum-label">Stack / Reach <button class="info-btn" aria-expanded="false" aria-controls="geo-info" title="${t('什麼是 Stack / Reach？')}">?</button></span><b class="sum-geo">—</b></div>
     </div>
     <div class="geo-info" id="geo-info" hidden>
       ${GEO_DIAGRAM}
-      <p><b>Stack</b>：五通（BB）中心到頭管頂端的<b>垂直</b>高度。越高 → 騎姿越直立、越舒適。</p>
-      <p><b>Reach</b>：五通中心到頭管頂端的<b>水平</b>距離。越長 → 身體越前伸、越有競賽感。</p>
-      <p class="muted">不同品牌的「56」大小可能差很多，比較車架實際大小時看 Stack / Reach 最準。</p>
+      <p>${t('<b>Stack</b>：五通（BB）中心到頭管頂端的<b>垂直</b>高度。越高 → 騎姿越直立、越舒適。')}</p>
+      <p>${t('<b>Reach</b>：五通中心到頭管頂端的<b>水平</b>距離。越長 → 身體越前伸、越有競賽感。')}</p>
+      <p class="muted">${t('不同品牌的「56」大小可能差很多，比較車架實際大小時看 Stack / Reach 最準。')}</p>
     </div>
     <div class="sum-stats">${Object.entries(STAT_LABELS).map(([k, l]) => `
       <div class="stat" data-stat="${k}"><span class="stat-label">${l}</span><span class="stat-bar"><i></i></span><span class="stat-val mono">0</span></div>`).join('')}
     </div>
-    <details class="sum-spec"><summary>價格明細</summary><ul class="price-list"></ul></details>
+    <details class="sum-spec"><summary>${t('價格明細')}</summary><ul class="price-list"></ul></details>
     <div class="cmp-bar">
-      <button class="cmp-add">＋ 加入比較</button>
+      <button class="cmp-add">${t('＋ 加入比較')}</button>
       <div class="cmp-chips"></div>
-      <button class="cmp-open" disabled>比較</button>
+      <button class="cmp-open" disabled>${t('比較')}</button>
     </div>
-    <p class="sum-note">價格、重量皆為參考值（approx）</p>
+    <p class="sum-note">${t('價格、重量皆為參考值（approx）')} <span class="rate-note"></span></p>
     </div>`;
 
   // 收合狀態（每位使用者自己的偏好，存不了也沒關係）
@@ -119,8 +121,9 @@ export function initSummary(root, { onOverview } = {}) {
     const full = s.saved.length >= MAX_SAVED;
     const add = root.querySelector('.cmp-add');
     add.disabled = full;
-    add.textContent = full ? '比較清單已滿' : '＋ 加入比較';
-    root.querySelector('.cmp-chips').innerHTML = s.saved.map((x, i) => `<span class="cmp-chip">${'AB'[i]} · ${bikeById(x.bikeId).model} ${x.sizeLabel}<button data-remove="${i}" aria-label="移除">×</button></span>`).join('');
+    add.textContent = full ? t('比較清單已滿') : t('＋ 加入比較');
+    root.querySelector('.rate-note').textContent = currency() === 'USD' ? `· ${rateNote()}` : '';
+    root.querySelector('.cmp-chips').innerHTML = s.saved.map((x, i) => `<span class="cmp-chip">${'AB'[i]} · ${esc(bikeById(x.bikeId).model)} ${esc(x.sizeLabel)}<button data-remove="${i}" aria-label="${t('移除')}">×</button></span>`).join('');
     root.querySelector('.cmp-open').disabled = s.saved.length === 0;
     if (dialog.isOpen()) dialog.render();
     last = sum;
@@ -133,17 +136,17 @@ const snapshot = (s) => ({ bikeId: s.bikeId, sizeLabel: s.sizeLabel, build: { ..
 
 /** 價格明細：車架組＋每項零件（名稱、重量、價格）＋合計 */
 export function priceRows(sum, s) {
-  const frameRef = sum.bike.priceRef ?? (sum.bike.custom ? '程式推估價格' : '');
-  const rows = [{ cat: '車架組', name: `${sum.bike.model} · ${sum.size.label}（車架＋前叉＋座管）`, w: sum.frameWeight, p: sum.bike.basePrice, ref: frameRef }];
+  const frameRef = sum.bike.priceRef ?? (sum.bike.custom ? t('程式推估價格') : '');
+  const rows = [{ cat: t('車架組'), name: esc(`${sum.bike.model} · ${sum.size.label}`) + t('（車架＋前叉＋座管）'), w: sum.frameWeight, p: sum.bike.basePrice, ref: frameRef }];
   for (const x of sum.items) {
     rows.push({ cat: x.category.name, name: x.part ? x.part.name + (x.category.id === 'tires' ? ` · ${s.tireWidth}c × 2` : '') : '—', w: x.weight, p: x.price, ref: x.part?.priceRef ?? '' });
   }
   // 窄欄用兩行排版：第一行「項目 … 價格」，第二行「品名 · 重量」，來源收在最下面一行小字
   return rows.map((r) => `<li>
-      <div class="pl-top"><span class="pl-cat">${r.cat}</span><span class="pl-price mono">${r.p ? NT(r.p) : 'NT$ 0'}</span></div>
+      <div class="pl-top"><span class="pl-cat">${r.cat}</span><span class="pl-price mono">${NT(r.p || 0)}</span></div>
       <div class="pl-name"><span>${r.name}</span><span class="pl-w mono">${r.w ? r.w + ' g' : '—'}</span></div>
-      ${r.ref ? `<div class="price-ref" title="${r.ref}">${r.ref}</div>` : ''}</li>`).join('') +
-    `<li class="pl-total"><span>合計</span><span class="mono">${kg(sum.weight)}</span><span class="mono">${NT(sum.price)}</span></li>`;
+      ${r.ref ? `<div class="price-ref" title="${esc(r.ref)}">${esc(r.ref)}</div>` : ''}</li>`).join('') +
+    `<li class="pl-total"><span>${t('合計')}</span><span class="mono">${kg(sum.weight)}</span><span class="mono">${NT(sum.price)}</span></li>`;
 }
 
 /* =====================================================================
@@ -153,10 +156,10 @@ function createCompareDialog() {
   const dlg = document.createElement('dialog');
   dlg.className = 'cmp-dialog';
   dlg.innerHTML = `<div class="cmp-wrap">
-    <header class="cmp-header"><h2>組合比較</h2><button class="cmp-close" aria-label="關閉">×</button></header>
+    <header class="cmp-header"><h2>${t('組合比較')}</h2><button class="cmp-close" aria-label="${t('關閉')}">×</button></header>
     <div class="cmp-cols"></div>
     <section class="geo-cmp">
-      <h3>幾何比較</h3>
+      <h3>${t('幾何比較')}</h3>
       <div class="geo-pick"><label>A <select data-geo="0"></select></label><label>B <select data-geo="1"></select></label></div>
       <div class="geo-body"></div>
     </section></div>`;
@@ -178,7 +181,7 @@ function createCompareDialog() {
     if (!sel) return;
     const [bikeId, sizeLabel] = sel.value.split('|');
     geoSel[+sel.dataset.geo] = { bikeId, sizeLabel };
-    loadBike(bikeId).then(renderGeo, (e) => showToastError(`無法載入車款：${e.message}`)); // 其他車款的幾何要先載入
+    loadBike(bikeId).then(renderGeo, (e) => showToastError(t('無法載入車款：{msg}', { msg: e.message }))); // 其他車款的幾何要先載入
   });
 
   /** 有 2 組 → A vs B；只有 1 組 → 已存 vs 目前 */
@@ -192,8 +195,8 @@ function createCompareDialog() {
     const sums = cols.map((c) => computeSummary(c));
     const [a, b] = sums;
     const delta = b && a ? `<div class="cmp-delta mono">
-        <div><span class="sum-label">價差（B − A）</span><b class="${b.price > a.price ? 'up' : 'down'}">${signed(b.price - a.price)}</b></div>
-        <div><span class="sum-label">重量差</span><b class="${b.weight > a.weight ? 'up' : 'down'}">${signed(b.weight - a.weight, ' g')}</b></div>
+        <div><span class="sum-label">${t('價差（B − A）')}</span><b class="${b.price > a.price ? 'up' : 'down'}">${b.price === a.price ? '±0' : moneyDelta(b.price - a.price)}</b></div>
+        <div><span class="sum-label">${t('重量差')}</span><b class="${b.weight > a.weight ? 'up' : 'down'}">${signed(b.weight - a.weight, ' g')}</b></div>
         ${Object.keys(STAT_LABELS).map((k) => `<div><span class="sum-label">${STAT_LABELS[k]}</span><b>${signed(b.stats[k] - a.stats[k])}</b></div>`).join('')}
       </div>` : '';
     dlg.querySelector('.cmp-cols').innerHTML = `<div class="cmp-grid">${sums.map((sum, i) => {
@@ -201,13 +204,13 @@ function createCompareDialog() {
       const color = sum.bike.colors[c.colorIndex];
       const finish = DATA.finishes.find((f) => f.id === c.finishId);
       return `<article class="cmp-col">
-        <div class="cmp-tag">${c.current ? '目前組合' : 'AB'[i]}</div>
+        <div class="cmp-tag">${c.current ? t('目前組合') : 'AB'[i]}</div>
         <div class="brand">${sum.bike.brand}</div><h4>${sum.bike.model} · ${sum.size.label}</h4>
         <div class="cmp-color"><span class="swatch-mini" style="--c1:${color.primary};--c2:${color.secondary}"></span>${finish.usesColor ? color.name : finish.name}</div>
         <div class="cmp-price mono">${NT(sum.price)}</div><div class="mono muted">${kg(sum.weight)}</div>
         <div class="sum-stats">${Object.entries(sum.stats).map(([k, v]) => `<div class="stat"><span class="stat-label">${STAT_LABELS[k]}</span><span class="stat-bar"><i style="width:${v * 10}%"></i></span><span class="stat-val mono">${v}</span></div>`).join('')}</div>
         <ul class="cmp-parts">${sum.items.map((x) => `<li><span>${x.category.name}</span>${x.part?.name ?? '—'}${x.category.id === 'tires' ? ` ${c.tireWidth}c` : ''}</li>`).join('')}</ul>
-        ${c.current ? '' : `<button class="rec-btn" data-apply="${i}">套用此組合</button>`}
+        ${c.current ? '' : `<button class="rec-btn" data-apply="${i}">${t('套用此組合')}</button>`}
       </article>`;
     }).join('')}</div>${delta}`;
 
@@ -246,7 +249,7 @@ function geoChart(picks) {
   const Y = (v) => H - pad.b - ((v - ry[0]) / (ry[1] - ry[0])) * (H - pad.t - pad.b);
   const ticks = (lo, hi, step) => { const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(v); return out; };
   const series = ['var(--accent)', 'var(--text)'];
-  let svg = `<svg viewBox="0 0 ${W} ${H}" class="geo-chart" role="img" aria-label="Stack Reach 比較圖">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" class="geo-chart" role="img" aria-label="${t('Stack Reach 比較圖')}">`;
   svg += ticks(rx[0], rx[1], 10).map((v) => `<line x1="${X(v)}" x2="${X(v)}" y1="${pad.t}" y2="${H - pad.b}" class="grid"/><text x="${X(v)}" y="${H - pad.b + 14}" class="tick" text-anchor="middle">${v}</text>`).join('');
   svg += ticks(ry[0], ry[1], 20).map((v) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${pad.l - 6}" y="${Y(v) + 3}" class="tick" text-anchor="end">${v}</text>`).join('');
   svg += `<text x="${W - pad.r}" y="${H - 4}" class="axis" text-anchor="end">Reach (mm) →</text><text x="${pad.l}" y="${pad.t - 2}" class="axis">↑ Stack (mm)</text>`;
@@ -265,7 +268,7 @@ function geoChart(picks) {
   return `<div class="geo-legend">${legend}</div>${svg}`;
 }
 
-const GEO_ROWS = [['stack', 'Stack', 'mm'], ['reach', 'Reach', 'mm'], ['headAngle', '頭管角', '°'], ['seatAngle', '座管角', '°'], ['topTube', '有效上管', 'mm'], ['seatTube', '座管長', 'mm'], ['headTube', '頭管長', 'mm'], ['chainstay', '後下叉', 'mm'], ['wheelbase', '軸距', 'mm'], ['bbDrop', 'BB Drop', 'mm'], ['forkRake', '前叉偏移', 'mm']];
+const GEO_ROWS = [['stack', 'Stack', 'mm'], ['reach', 'Reach', 'mm'], ['headAngle', t('頭管角'), '°'], ['seatAngle', t('座管角'), '°'], ['topTube', t('有效上管'), 'mm'], ['seatTube', t('座管長'), 'mm'], ['headTube', t('頭管長'), 'mm'], ['chainstay', t('後下叉'), 'mm'], ['wheelbase', t('軸距'), 'mm'], ['bbDrop', 'BB Drop', 'mm'], ['forkRake', t('前叉偏移'), 'mm']];
 function geoTable([a, b]) {
   return `<table class="geo-table mono"><thead><tr><th></th><th>A · ${a.bike.model} ${a.size.label}</th><th>B · ${b.bike.model} ${b.size.label}</th><th>B − A</th></tr></thead><tbody>${GEO_ROWS.map(([k, label, u]) => {
     const d = +(b.size.geometry[k] - a.size.geometry[k]).toFixed(2);

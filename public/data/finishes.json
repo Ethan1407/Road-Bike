@@ -5,7 +5,10 @@
     "usesColor": false,
     "roughness": 0.55,
     "clearcoat": 0.3,
-    "clearcoatRoughness": 0.45
+    "clearcoatRoughness": 0.45,
+    "en": {
+      "name": "Raw carbon matte"
+    }
   },
   {
     "id": "raw-gloss",
@@ -13,7 +16,10 @@
     "usesColor": false,
     "roughness": 0.35,
     "clearcoat": 1,
-    "clearcoatRoughness": 0.05
+    "clearcoatRoughness": 0.05,
+    "en": {
+      "name": "Raw carbon gloss"
+    }
   },
   {
     "id": "paint",
@@ -21,6 +27,9 @@
     "usesColor": true,
     "roughness": 0.4,
     "clearcoat": 1,
-    "clearcoatRoughness": 0.05
+    "clearcoatRoughness": 0.05,
+    "en": {
+      "name": "Paint"
+    }
   }
 ]

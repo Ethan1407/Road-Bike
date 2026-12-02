@@ -1,0 +1,92 @@
+{
+  "id": "vanrysel-rcr-f",
+  "brand": "Van Rysel",
+  "model": "RCR-F Pro",
+  "year": 2025,
+  "type": "空力競賽",
+  "modelFile": null,
+  "basePrice": 72000,
+  "priceRef": "RCR-F 只賣整車；依 105 Di2 整車售價扣除零件估算",
+  "en": {
+    "type": "Aero race",
+    "priceRef": "The RCR-F is sold complete only; frameset estimated from the 105 Di2 complete bike minus parts"
+  },
+  "frameWeight": 1150,
+  "tireClearance": 32,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 520, "reach": 372, "headAngle": 71.5, "seatAngle": 74, "seatTube": 468, "topTube": 515, "chainstay": 408, "wheelbase": 973, "bbDrop": 72, "forkRake": 47, "headTube": 115 },
+      "rider": { "heightMin": 153, "heightMax": 163, "inseamMin": 71, "inseamMax": 77 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 540, "reach": 380, "headAngle": 72, "seatAngle": 74, "seatTube": 486, "topTube": 529, "chainstay": 408, "wheelbase": 980, "bbDrop": 72, "forkRake": 44, "headTube": 135 },
+      "rider": { "heightMin": 164, "heightMax": 172, "inseamMin": 78, "inseamMax": 81 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 560, "reach": 388, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 504, "topTube": 548, "chainstay": 408, "wheelbase": 990, "bbDrop": 72, "forkRake": 44, "headTube": 155 },
+      "rider": { "heightMin": 173, "heightMax": 181, "inseamMin": 82, "inseamMax": 85 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 580, "reach": 395, "headAngle": 73, "seatAngle": 73.5, "seatTube": 522, "topTube": 561, "chainstay": 408, "wheelbase": 998, "bbDrop": 72, "forkRake": 44, "headTube": 175 },
+      "rider": { "heightMin": 182, "heightMax": 189, "inseamMin": 86, "inseamMax": 89 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 600, "reach": 402, "headAngle": 73, "seatAngle": 73, "seatTube": 540, "topTube": 579, "chainstay": 408, "wheelbase": 1011, "bbDrop": 72, "forkRake": 44, "headTube": 195 },
+      "rider": { "heightMin": 190, "heightMax": 199, "inseamMin": 90, "inseamMax": 94 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 58,
+    "topTubeWidth": 34,
+    "seatstayDrop": 0.55,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "integratedClamp": true,
+    "depthScale": 1.05,
+    "sculptFlanks": {
+      "depth": 0.003
+    }
+  },
+  "colors": [
+    {
+      "name": "Black",
+      "primary": "#161618",
+      "secondary": "#2C2C31",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Sand",
+      "primary": "#C9B99A",
+      "secondary": "#6E6049",
+      "pattern": "fade",
+      "metallic": 0.2
+    }
+  ],
+  "stats": {
+    "aero": 7,
+    "comfort": 5,
+    "climbing": 6
+  },
+  "defaultBuild": {
+    "groupset": "105di2",
+    "wheels": "c35",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

@@ -1,0 +1,94 @@
+{
+  "id": "giant-defy-sl",
+  "brand": "Giant",
+  "model": "Defy Advanced SL",
+  "year": 2024,
+  "type": "長途耐力",
+  "modelFile": null,
+  "basePrice": 125000,
+  "priceRef": "美國建議售價 Defy Advanced SL 車架組約 US$3,800，換算估計",
+  "en": {
+    "type": "Endurance",
+    "priceRef": "US MSRP Defy Advanced SL frameset approx. US$3,800, converted estimate"
+  },
+  "frameWeight": 1100,
+  "tireClearance": 38,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 551, "reach": 368, "headAngle": 71, "seatAngle": 74, "seatTube": 496, "topTube": 520, "chainstay": 408, "wheelbase": 984, "bbDrop": 72, "forkRake": 47, "headTube": 146 },
+      "rider": { "heightMin": 157, "heightMax": 166, "inseamMin": 73, "inseamMax": 78 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 570, "reach": 373, "headAngle": 71.5, "seatAngle": 73.5, "seatTube": 513, "topTube": 536, "chainstay": 408, "wheelbase": 991, "bbDrop": 72, "forkRake": 47, "headTube": 165 },
+      "rider": { "heightMin": 167, "heightMax": 174, "inseamMin": 79, "inseamMax": 82 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 592, "reach": 380, "headAngle": 72, "seatAngle": 73, "seatTube": 533, "topTube": 555, "chainstay": 408, "wheelbase": 997, "bbDrop": 72, "forkRake": 44, "headTube": 187 },
+      "rider": { "heightMin": 175, "heightMax": 182, "inseamMin": 83, "inseamMax": 86 }
+    },
+    {
+      "label": "ML",
+      "geometry": { "stack": 613, "reach": 387, "headAngle": 72.5, "seatAngle": 73, "seatTube": 552, "topTube": 568, "chainstay": 408, "wheelbase": 1005, "bbDrop": 72, "forkRake": 44, "headTube": 208 },
+      "rider": { "heightMin": 183, "heightMax": 191, "inseamMin": 87, "inseamMax": 90 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 635, "reach": 394, "headAngle": 73, "seatAngle": 72.5, "seatTube": 572, "topTube": 588, "chainstay": 408, "wheelbase": 1014, "bbDrop": 72, "forkRake": 44, "headTube": 230 },
+      "rider": { "heightMin": 192, "heightMax": 200, "inseamMin": 91, "inseamMax": 94 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 657, "reach": 401, "headAngle": 73, "seatAngle": 72.5, "seatTube": 591, "topTube": 602, "chainstay": 408, "wheelbase": 1027, "bbDrop": 72, "forkRake": 44, "headTube": 252 },
+      "rider": { "heightMin": 201, "heightMax": 210, "inseamMin": 95, "inseamMax": 99 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 50,
+    "topTubeWidth": 32,
+    "seatstayDrop": 0.7,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": false,
+    "slimStays": true,
+    "depthScale": 0.85
+  },
+  "colors": [
+    {
+      "name": "Carbon",
+      "primary": "#1A1A1C",
+      "secondary": "#2E2E32",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Mineral",
+      "primary": "#7E8C80",
+      "secondary": "#2E3A31",
+      "pattern": "fade",
+      "metallic": 0.35
+    }
+  ],
+  "stats": {
+    "aero": 4,
+    "comfort": 9,
+    "climbing": 6
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c35",
+    "cockpit": "split",
+    "tires": "gp5000",
+    "saddle": "standard",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 30
+}

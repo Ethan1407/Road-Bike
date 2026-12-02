@@ -1,0 +1,88 @@
+{
+  "id": "speedmax-cf-slx",
+  "brand": "Canyon",
+  "model": "Speedmax CF SLX",
+  "year": 2021,
+  "type": "三鐵 / 計時",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 115000,
+  "priceRef": "上一代 Speedmax CF SLX 車架組約 US$3,500，換算估計",
+  "en": {
+    "type": "Triathlon / TT",
+    "priceRef": "Previous-generation Speedmax CF SLX frameset approx. US$3,500, converted estimate"
+  },
+  "frameWeight": 1800,
+  "tireClearance": 28,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 505, "reach": 420, "headAngle": 72.5, "seatAngle": 78.5, "seatTube": 444, "topTube": 519, "chainstay": 405, "wheelbase": 1008, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 167, "heightMax": 179, "inseamMin": 78, "inseamMax": 84 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 530, "reach": 435, "headAngle": 73, "seatAngle": 78.5, "seatTube": 466, "topTube": 539, "chainstay": 405, "wheelbase": 1027, "bbDrop": 70, "forkRake": 50, "headTube": 100 },
+      "rider": { "heightMin": 180, "heightMax": 190, "inseamMin": 85, "inseamMax": 89 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 555, "reach": 450, "headAngle": 73, "seatAngle": 78.5, "seatTube": 488, "topTube": 559, "chainstay": 405, "wheelbase": 1049, "bbDrop": 70, "forkRake": 50, "headTube": 125 },
+      "rider": { "heightMin": 191, "heightMax": 201, "inseamMin": 90, "inseamMax": 94 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 575, "reach": 465, "headAngle": 73.5, "seatAngle": 78.5, "seatTube": 506, "topTube": 578, "chainstay": 405, "wheelbase": 1066, "bbDrop": 70, "forkRake": 50, "headTube": 145 },
+      "rider": { "heightMin": 202, "heightMax": 212, "inseamMin": 95, "inseamMax": 100 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": true,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "Stealth",
+      "primary": "#141416",
+      "secondary": "#2A2A2E",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Frozen Blue",
+      "primary": "#8FB4CF",
+      "secondary": "#1F3A52",
+      "pattern": "fade",
+      "metallic": 0.4
+    }
+  ],
+  "stats": {
+    "aero": 9,
+    "comfort": 4,
+    "climbing": 3
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "disc",
+    "cockpit": "tt-sbend",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

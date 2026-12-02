@@ -8,6 +8,7 @@
   "modelFile": null,
   "basePrice": 176000,
   "priceRef": "Canyon 不單賣 Speedmax CFR 車架組；依整車售價（US$12,499 起）扣除零件估算",
+  "en": { "type": "Triathlon / TT", "priceRef": "Canyon doesn't sell the Speedmax CFR frameset alone; estimated from complete bikes (from US$12,499) minus parts" },
   "frameWeight": 1700,
   "tireClearance": 30,
   "approx": true,
@@ -50,7 +51,10 @@
     "integratedCockpit": true,
     "asymmetric": false,
     "tri": true,
-    "storage": true
+    "storage": true,
+    "sculptFlanks": {
+      "depth": 0.004
+    }
   },
   "colors": [
     {

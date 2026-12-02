@@ -7,6 +7,7 @@
   "modelFile": null,
   "basePrice": 173000,
   "priceRef": "momo／捷世樂 SuperSix EVO LAB71 車架組 NT$173,000",
+  "en": { "type": "All-round race", "priceRef": "Taiwan retail / distributor SuperSix EVO LAB71 frameset NT$173,000" },
   "frameWeight": 1080,
   "tireClearance": 30,
   "approx": true,
@@ -54,7 +55,10 @@
     "integratedCockpit": false,
     "asymmetric": false,
     "depthScale": 0.85,
-    "integratedClamp": true
+    "integratedClamp": true,
+    "sculptFlanks": {
+      "depth": 0.0025
+    }
   },
   "colors": [
     {

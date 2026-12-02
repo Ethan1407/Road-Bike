@@ -7,6 +7,7 @@
   "modelFile": null,
   "basePrice": 126000,
   "priceRef": "Canyon 官網 Aeroad CFR Frame and Brake Kit 約 US$3,449–4,099，以 1 USD≈32 NTD 換算",
+  "en": { "type": "Aero", "priceRef": "Canyon website Aeroad CFR Frame and Brake Kit approx. US$3,449–4,099, converted at 1 USD ≈ 32 TWD" },
   "frameWeight": 1500,
   "tireClearance": 30,
   "approx": true,
@@ -58,7 +59,10 @@
     "dropoutCovers": true,
     "integratedClamp": true,
     "depthScale": 1.12,
-    "cockpitStyle": "pace"
+    "cockpitStyle": "pace",
+    "sculptFlanks": {
+      "depth": 0.004
+    }
   },
   "colors": [
     {

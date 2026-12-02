@@ -8,6 +8,7 @@
   "modelFile": null,
   "basePrice": 230000,
   "priceRef": "台灣無代理；原廠 Marquise 標價 US$7,199（含客製選項，以 1 USD≈32 NTD 換算）",
+  "en": { "type": "Triathlon (beam, no seat tube)", "priceRef": "No Taiwan distributor; Marquise list price US$7,199 (incl. custom options, converted at 1 USD ≈ 32 TWD)" },
   "frameWeight": 2000,
   "tireClearance": 28,
   "approx": true,
@@ -51,7 +52,11 @@
     "asymmetric": false,
     "tri": true,
     "beam": true,
-    "storage": false
+    "storage": false,
+    "sculptFlanks": {
+      "tube": "beam",
+      "depth": 0.0033
+    }
   },
   "colors": [
     {

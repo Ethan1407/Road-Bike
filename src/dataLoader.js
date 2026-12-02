@@ -1,13 +1,14 @@
 // 資料載入：public/data/ 的靜態 JSON，按需 fetch 並快取在記憶體（同一個檔案只抓一次；失敗可重試）
 import { DATA, setCoreData, registerBike, indexById, bikeById } from './logic/data.js';
+import { localize, t } from './i18n.js';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
 
 async function getJSON(path) {
   const res = await fetch(BASE + path);
-  if (!res.ok) throw new Error(`${path}：伺服器回應 ${res.status}`);
-  try { return await res.json(); }
-  catch (e) { throw new Error(`${path}：JSON 格式錯誤（${e.message}）`); }
+  if (!res.ok) throw new Error(t('{path}：伺服器回應 {status}', { path, status: res.status }));
+  try { return localize(await res.json()); }   // 英文模式：套用各物件的 en 欄位
+  catch (e) { throw new Error(t('{path}：JSON 格式錯誤（{msg}）', { path, msg: e.message })); }
 }
 
 let core = null;
@@ -26,9 +27,9 @@ export function loadBike(id) {
   if (loaded) return Promise.resolve(loaded);
   if (!indexById(id)) {                                  // 不在清單：可能是網址裡的自訂車款（resolver 會白名單驗證）
     const custom = bikeById(id);
-    return custom ? Promise.resolve(custom) : Promise.reject(new Error(`找不到車款「${String(id).slice(0, 40)}」`));
+    return custom ? Promise.resolve(custom) : Promise.reject(new Error(t('找不到車款「{id}」', { id: String(id).slice(0, 40) })));
   }
-  if (!/^[a-z0-9-]{1,60}$/.test(id)) return Promise.reject(new Error('車款 id 格式不正確'));
+  if (!/^[a-z0-9-]{1,60}$/.test(id)) return Promise.reject(new Error(t('車款 id 格式不正確')));
   if (!bikes.has(id)) {
     bikes.set(id, getJSON(`bikes/${id}.json`).then(registerBike).catch((e) => { bikes.delete(id); throw e; }));
   }

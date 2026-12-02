@@ -1,0 +1,83 @@
+{
+  "id": "colnago-tt1",
+  "brand": "Colnago",
+  "model": "TT1",
+  "year": 2022,
+  "type": "計時（UCI）",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 275000,
+  "priceRef": "Colnago 美國官網 TT1 US$8,354 起，以 1 USD≈32.9 NTD 換算",
+  "en": {
+    "type": "Time trial (UCI)",
+    "priceRef": "Colnago US website TT1 from US$8,354, converted at 1 USD ≈ 32.9 TWD"
+  },
+  "frameWeight": 1700,
+  "tireClearance": 28,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 502, "reach": 397, "headAngle": 72, "seatAngle": 77, "seatTube": 442, "topTube": 508, "chainstay": 400, "wheelbase": 984, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 157, "heightMax": 168, "inseamMin": 73, "inseamMax": 79 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 527, "reach": 412, "headAngle": 72, "seatAngle": 77, "seatTube": 464, "topTube": 529, "chainstay": 400, "wheelbase": 1007, "bbDrop": 70, "forkRake": 50, "headTube": 97 },
+      "rider": { "heightMin": 169, "heightMax": 180, "inseamMin": 80, "inseamMax": 85 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 552, "reach": 427, "headAngle": 72, "seatAngle": 77, "seatTube": 486, "topTube": 550, "chainstay": 400, "wheelbase": 1030, "bbDrop": 70, "forkRake": 50, "headTube": 122 },
+      "rider": { "heightMin": 181, "heightMax": 191, "inseamMin": 86, "inseamMax": 90 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": false,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "UAE Team",
+      "primary": "#F2F2F2",
+      "secondary": "#161616",
+      "pattern": "fade",
+      "metallic": 0.25
+    },
+    {
+      "name": "Black",
+      "primary": "#141416",
+      "secondary": "#2B2B30",
+      "pattern": "fade",
+      "metallic": 0.3
+    }
+  ],
+  "stats": {
+    "aero": 9,
+    "comfort": 3,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "disc",
+    "cockpit": "tt-ski",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

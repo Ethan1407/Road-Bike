@@ -5,6 +5,7 @@
     {
       "id": "tri",
       "label": "三鐵 / 計時",
+      "en": { "label": "Triathlon / TT" },
       "keywords": ["tt", "tri", "triathlon", "time trial", "三鐵", "計時", "speed concept", "speedmax", "shiv", "p5", "p3", "pr5", "trinity", "plasma", "speedmachine", "timemachine", "ordu", "e-119", "ia", "aerus", "x-pro", "v-pro", "pr0", "chrono", "tm01", "andean", "ventum one"],
       "kind": "tri",
       "basePrice": 190000, "frameWeight": 1750, "tireClearance": 30,
@@ -17,6 +18,7 @@
     {
       "id": "aero",
       "label": "空力競賽",
+      "en": { "label": "Aero race" },
       "keywords": ["aero", "空力", "propel", "venge", "madone", "systemsix", "foil", "s5", "s3", "aeroad", "noah", "ostro", "oltre", "dogma", "reacto", "orca aero", "air", "aerolight", "nitrogen", "zero.7", "sb01", "aeronaut", "v-strada", "filante", "diamant"],
       "basePrice": 180000, "frameWeight": 1200, "tireClearance": 32,
       "geo": { "labels": ["XS", "S", "M", "L", "XL"], "stack": [510, 530, 552, 573, 595], "reach": [376, 384, 392, 399, 405], "ha": [71.5, 72.5, 73, 73.25, 73.5], "sa": [74, 73.5, 73.5, 73, 73] },
@@ -28,6 +30,7 @@
     {
       "id": "endurance",
       "label": "長途耐力",
+      "en": { "label": "Endurance" },
       "keywords": ["endurance", "耐力", "長途", "舒適", "domane", "roubaix", "defy", "synapse", "endurace", "infinito", "caad", "avant", "addict", "scultura endurance", "fenix", "c68 allroad", "granfondo", "gran fondo", "gravel", "grizl", "checkpoint", "diverge", "revolt", "allroad", "comfort"],
       "basePrice": 120000, "frameWeight": 1150, "tireClearance": 35,
       "geo": { "labels": ["XS", "S", "M", "L", "XL"], "stack": [545, 565, 588, 610, 632], "reach": [365, 372, 380, 386, 392], "ha": [71, 71.5, 72, 72.5, 72.5], "sa": [74, 73.5, 73.5, 73, 73] },
@@ -39,6 +42,7 @@
     {
       "id": "climbing",
       "label": "輕量爬坡",
+      "en": { "label": "Lightweight climbing" },
       "keywords": ["light", "lightweight", "輕量", "爬坡", "climb", "emonda", "émonda", "aethos", "supersix", "tcr", "ultimate", "teammachine", "v4", "v3", "r5", "scultura", "helium", "addict rc", "zero slr", "orca", "f10", "750", "evo", "slr", "sl8", "sl7"],
       "basePrice": 170000, "frameWeight": 950, "tireClearance": 30,
       "geo": { "labels": ["XS", "S", "M", "L", "XL"], "stack": [505, 525, 547, 566, 588], "reach": [372, 380, 387, 394, 400], "ha": [71, 72, 72.75, 73, 73.25], "sa": [74.5, 74, 73.5, 73.5, 73] },
@@ -50,6 +54,7 @@
     {
       "id": "allround",
       "label": "全能競賽",
+      "en": { "label": "All-round race" },
       "keywords": [],
       "basePrice": 150000, "frameWeight": 1050, "tireClearance": 32,
       "geo": { "labels": ["XS", "S", "M", "L", "XL"], "stack": [505, 528, 550, 572, 594], "reach": [374, 382, 390, 397, 403], "ha": [71.25, 72.25, 73, 73.25, 73.5], "sa": [74.5, 74, 73.5, 73.25, 73] },

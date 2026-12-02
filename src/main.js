@@ -1,3 +1,5 @@
+import { t, translateDom } from './i18n.js';
+import { initPrefs } from './ui/prefs.js';
 import { DATA, mainStore, getState, setState, subscribe, bikeById, partById, bikePatch, encodeHash, decodeHash, hashBikeId, indexById } from './state.js';
 import { loadCore, loadBike } from './dataLoader.js';
 import { DEFAULT_BIKE } from './config.js';
@@ -13,6 +15,7 @@ import { createOverview } from './ui/overview.js';
 import * as THREE from 'three';
 
 // 啟動：先載入核心資料（public/data/），成功才初始化介面；失敗顯示錯誤與「重試」，不會白畫面
+translateDom();
 function boot() { loadCore().then(start, (e) => showFatalError(e, boot)); }
 boot();
 
@@ -34,7 +37,7 @@ async function start() {
     view.setFocus(cat);
     chip.hidden = !cat;
     if (!cat) return;
-    chip.textContent = `聚焦：${CAT_NAMES[cat]}　×`;
+    chip.textContent = t('聚焦：{name}　×', { name: CAT_NAMES[cat] });
     openRight();
     drawer.classList.add('open');
     panel.focusCategory(cat);
@@ -48,7 +51,7 @@ async function start() {
   subscribe((s) => {
     const has = partById(s.build.lights)?.visual?.on;
     lightBtn.hidden = !has;
-    lightBtn.textContent = s.lightsOn ? '車燈 開' : '車燈 關';
+    lightBtn.textContent = s.lightsOn ? t('車燈 開') : t('車燈 關');
     lightBtn.setAttribute('aria-pressed', String(!!s.lightsOn));
     lightBtn.classList.toggle('on', !!s.lightsOn);
   });
@@ -56,13 +59,14 @@ async function start() {
   // ---- UI ----
   const pickBike = async (id) => {
     try { await loadBike(id); }
-    catch (e) { showToastError(`無法載入車款：${e.message}`, () => pickBike(id)); return; }
+    catch (e) { showToastError(t('無法載入車款：{msg}', { msg: e.message }), () => pickBike(id)); return; }
     setState(bikePatch(id, getState().tireWidth));
   };
   const picker = initBikePicker(document.getElementById('bike-picker'), pickBike);
   initViewerMeta(document.getElementById('viewer-meta'), DATA);
   initSizePicker(document.getElementById('size-picker'));
   const panel = initPartsPanel(document.getElementById('parts-panel'));
+  initPrefs(document.querySelector('.nav-links'), () => setState({})); // 換貨幣 → 所有價格重新顯示
   /** 3D 截圖（總覽與分享圖卡用）：暫時改成固定的側面視角與尺寸，畫一張後還原 */
   function capture() {
     const { renderer, scene, camera, controls } = view;
@@ -111,9 +115,9 @@ async function start() {
   });
   document.querySelector('.share-btn')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
-    try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製連結'; }
-    catch { prompt('複製這個連結分享組合：', location.href); }
-    setTimeout(() => { btn.textContent = '分享組合'; }, 1600);
+    try { await navigator.clipboard.writeText(location.href); btn.textContent = t('已複製連結'); }
+    catch { prompt(t('複製這個連結分享組合：'), location.href); }
+    setTimeout(() => { btn.textContent = t('分享組合'); }, 1600);
   });
 
   // ---- 手機版抽屜：點把手或上下拖曳開合 ----
@@ -153,7 +157,7 @@ async function start() {
     document.querySelectorAll('.col-collapse').forEach((b) => {
       const c = !!collapsed[b.dataset.side];
       b.setAttribute('aria-expanded', String(!c));
-      b.setAttribute('aria-label', `${c ? '展開' : '收合'}${b.dataset.side === 'left' ? '左' : '右'}欄`);
+      b.setAttribute('aria-label', t(`${c ? '展開' : '收合'}${b.dataset.side === 'left' ? '左' : '右'}欄`));
     });
   };
   document.querySelectorAll('.col-collapse').forEach((b) => b.addEventListener('click', () => {

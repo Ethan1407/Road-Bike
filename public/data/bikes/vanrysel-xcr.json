@@ -1,0 +1,88 @@
+{
+  "id": "vanrysel-xcr",
+  "brand": "Van Rysel",
+  "model": "XCR",
+  "year": 2024,
+  "type": "計時（UCI）",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 110000,
+  "priceRef": "英國整車售價約 £6,000；車架組依整車扣除零件估算",
+  "en": {
+    "type": "Time trial (UCI)",
+    "priceRef": "Complete bike approx. £6,000 in the UK; frameset estimated by subtracting parts"
+  },
+  "frameWeight": 1800,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 505, "reach": 420, "headAngle": 72.5, "seatAngle": 77, "seatTube": 444, "topTube": 532, "chainstay": 422, "wheelbase": 1026, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 167, "heightMax": 178, "inseamMin": 78, "inseamMax": 84 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 525, "reach": 435, "headAngle": 73, "seatAngle": 77, "seatTube": 462, "topTube": 552, "chainstay": 422, "wheelbase": 1043, "bbDrop": 70, "forkRake": 50, "headTube": 95 },
+      "rider": { "heightMin": 179, "heightMax": 188, "inseamMin": 85, "inseamMax": 88 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 545, "reach": 450, "headAngle": 73, "seatAngle": 77, "seatTube": 480, "topTube": 571, "chainstay": 422, "wheelbase": 1064, "bbDrop": 70, "forkRake": 50, "headTube": 115 },
+      "rider": { "heightMin": 189, "heightMax": 199, "inseamMin": 89, "inseamMax": 94 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 565, "reach": 465, "headAngle": 73.5, "seatAngle": 77, "seatTube": 497, "topTube": 591, "chainstay": 422, "wheelbase": 1080, "bbDrop": 70, "forkRake": 50, "headTube": 135 },
+      "rider": { "heightMin": 200, "heightMax": 210, "inseamMin": 95, "inseamMax": 99 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": false,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "Decathlon AG2R Blue",
+      "primary": "#1C3E8F",
+      "secondary": "#0A1638",
+      "pattern": "fade",
+      "metallic": 0.45
+    },
+    {
+      "name": "Black",
+      "primary": "#141416",
+      "secondary": "#2A2A2E",
+      "pattern": "fade",
+      "metallic": 0.3
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 3,
+    "climbing": 3
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "disc",
+    "cockpit": "tt-mantis",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

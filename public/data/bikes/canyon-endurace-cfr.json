@@ -1,0 +1,94 @@
+{
+  "id": "canyon-endurace-cfr",
+  "brand": "Canyon",
+  "model": "Endurace CFR",
+  "year": 2024,
+  "type": "長途耐力",
+  "modelFile": null,
+  "basePrice": 109000,
+  "priceRef": "Canyon 官網 Endurace CFR 車架組約 US$3,299，換算估計",
+  "en": {
+    "type": "Endurance",
+    "priceRef": "Canyon website Endurace CFR frameset approx. US$3,299, converted estimate"
+  },
+  "frameWeight": 1050,
+  "tireClearance": 35,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 543, "reach": 369, "headAngle": 70.5, "seatAngle": 73.5, "seatTube": 489, "topTube": 524, "chainstay": 408, "wheelbase": 987, "bbDrop": 72, "forkRake": 47, "headTube": 138 },
+      "rider": { "heightMin": 156, "heightMax": 166, "inseamMin": 73, "inseamMax": 78 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 563, "reach": 377, "headAngle": 71.5, "seatAngle": 73.5, "seatTube": 507, "topTube": 538, "chainstay": 408, "wheelbase": 992, "bbDrop": 72, "forkRake": 47, "headTube": 158 },
+      "rider": { "heightMin": 167, "heightMax": 175, "inseamMin": 79, "inseamMax": 82 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 583, "reach": 384, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 525, "topTube": 551, "chainstay": 408, "wheelbase": 993, "bbDrop": 72, "forkRake": 44, "headTube": 178 },
+      "rider": { "heightMin": 176, "heightMax": 183, "inseamMin": 83, "inseamMax": 86 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 603, "reach": 392, "headAngle": 73, "seatAngle": 73.5, "seatTube": 543, "topTube": 565, "chainstay": 408, "wheelbase": 1002, "bbDrop": 72, "forkRake": 44, "headTube": 198 },
+      "rider": { "heightMin": 184, "heightMax": 192, "inseamMin": 87, "inseamMax": 90 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 623, "reach": 399, "headAngle": 73, "seatAngle": 73.5, "seatTube": 561, "topTube": 578, "chainstay": 408, "wheelbase": 1015, "bbDrop": 72, "forkRake": 44, "headTube": 218 },
+      "rider": { "heightMin": 193, "heightMax": 200, "inseamMin": 91, "inseamMax": 94 }
+    },
+    {
+      "label": "2XL",
+      "geometry": { "stack": 645, "reach": 407, "headAngle": 73.25, "seatAngle": 73.5, "seatTube": 581, "topTube": 592, "chainstay": 408, "wheelbase": 1027, "bbDrop": 72, "forkRake": 44, "headTube": 240 },
+      "rider": { "heightMin": 201, "heightMax": 211, "inseamMin": 95, "inseamMax": 99 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 50,
+    "topTubeWidth": 32,
+    "seatstayDrop": 0.7,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": false,
+    "slimStays": true,
+    "depthScale": 0.85
+  },
+  "colors": [
+    {
+      "name": "Black Stealth",
+      "primary": "#141416",
+      "secondary": "#2A2A2E",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Sea Salt",
+      "primary": "#C9D6D2",
+      "secondary": "#5B706B",
+      "pattern": "fade",
+      "metallic": 0.25
+    }
+  ],
+  "stats": {
+    "aero": 5,
+    "comfort": 8,
+    "climbing": 7
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c35",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "standard",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 30
+}

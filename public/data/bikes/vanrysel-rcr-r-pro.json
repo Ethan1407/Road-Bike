@@ -1,0 +1,92 @@
+{
+  "id": "vanrysel-rcr-r-pro",
+  "brand": "Van Rysel",
+  "model": "RCR-R Pro",
+  "year": 2026,
+  "type": "全能競賽",
+  "modelFile": null,
+  "basePrice": 105000,
+  "priceRef": "整車歐洲售價 €3,299–8,499（2027 年 1 月上市）；車架組依整車扣除零件估算",
+  "en": {
+    "type": "All-round race",
+    "priceRef": "Complete bikes €3,299–8,499 in Europe (on sale January 2027); frameset estimated by subtracting parts"
+  },
+  "frameWeight": 705,
+  "tireClearance": 32,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 510, "reach": 375, "headAngle": 71.5, "seatAngle": 74.5, "seatTube": 459, "topTube": 511, "chainstay": 408, "wheelbase": 973, "bbDrop": 72, "forkRake": 47, "headTube": 105 },
+      "rider": { "heightMin": 153, "heightMax": 163, "inseamMin": 71, "inseamMax": 77 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 527, "reach": 383, "headAngle": 72, "seatAngle": 74, "seatTube": 474, "topTube": 528, "chainstay": 408, "wheelbase": 979, "bbDrop": 72, "forkRake": 44, "headTube": 122 },
+      "rider": { "heightMin": 164, "heightMax": 172, "inseamMin": 78, "inseamMax": 81 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 549, "reach": 391, "headAngle": 72.75, "seatAngle": 73.5, "seatTube": 494, "topTube": 548, "chainstay": 408, "wheelbase": 987, "bbDrop": 72, "forkRake": 44, "headTube": 144 },
+      "rider": { "heightMin": 173, "heightMax": 181, "inseamMin": 82, "inseamMax": 85 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 571, "reach": 398, "headAngle": 73, "seatAngle": 73.5, "seatTube": 514, "topTube": 561, "chainstay": 408, "wheelbase": 998, "bbDrop": 72, "forkRake": 44, "headTube": 166 },
+      "rider": { "heightMin": 182, "heightMax": 189, "inseamMin": 86, "inseamMax": 89 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 593, "reach": 404, "headAngle": 73.25, "seatAngle": 73, "seatTube": 534, "topTube": 579, "chainstay": 408, "wheelbase": 1008, "bbDrop": 72, "forkRake": 44, "headTube": 188 },
+      "rider": { "heightMin": 190, "heightMax": 199, "inseamMin": 90, "inseamMax": 94 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 52,
+    "topTubeWidth": 32,
+    "seatstayDrop": 0.62,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "integratedClamp": true,
+    "depthScale": 0.9,
+    "sculptFlanks": {
+      "depth": 0.0025
+    }
+  },
+  "colors": [
+    {
+      "name": "Decathlon AG2R Blue",
+      "primary": "#1C3E8F",
+      "secondary": "#0A1638",
+      "pattern": "fade",
+      "metallic": 0.45
+    },
+    {
+      "name": "Carbon",
+      "primary": "#161618",
+      "secondary": "#2C2C31",
+      "pattern": "fade",
+      "metallic": 0.3
+    }
+  ],
+  "stats": {
+    "aero": 7,
+    "comfort": 5,
+    "climbing": 8
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "c50",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

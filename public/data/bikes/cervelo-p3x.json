@@ -8,6 +8,7 @@
   "modelFile": null,
   "basePrice": 200000,
   "priceRef": "台灣無車架組定價；原廠整車 US$8,000 起，扣除零件估算（舊款成車 KLIGHT 建議售價 NT$277,000）",
+  "en": { "type": "Triathlon (beam, no seat tube)", "priceRef": "No Taiwan frameset price; estimated from complete bikes starting at US$8,000 minus parts (previous complete bike MSRP NT$277,000 from the Taiwan distributor)" },
   "frameWeight": 2100,
   "tireClearance": 30,
   "approx": true,
@@ -46,7 +47,11 @@
     "asymmetric": false,
     "tri": true,
     "beam": true,
-    "storage": true
+    "storage": true,
+    "sculptFlanks": {
+      "tube": "beam",
+      "depth": 0.003
+    }
   },
   "colors": [
     {

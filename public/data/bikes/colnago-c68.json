@@ -1,0 +1,100 @@
+{
+  "id": "colnago-c68",
+  "brand": "Colnago",
+  "model": "C68 Road",
+  "year": 2024,
+  "type": "長途耐力",
+  "modelFile": null,
+  "basePrice": 204000,
+  "priceRef": "美國建議售價 C68 Road 車架組約 US$6,200，換算估計",
+  "en": {
+    "type": "Endurance",
+    "priceRef": "US MSRP C68 Road frameset approx. US$6,200, converted estimate"
+  },
+  "frameWeight": 1100,
+  "tireClearance": 32,
+  "approx": true,
+  "defaultSize": "52s",
+  "sizes": [
+    {
+      "label": "42s",
+      "geometry": { "stack": 511, "reach": 370, "headAngle": 71, "seatAngle": 74.5, "seatTube": 460, "topTube": 506, "chainstay": 408, "wheelbase": 972, "bbDrop": 72, "forkRake": 47, "headTube": 106 },
+      "rider": { "heightMin": 150, "heightMax": 160, "inseamMin": 70, "inseamMax": 75 }
+    },
+    {
+      "label": "45s",
+      "geometry": { "stack": 529, "reach": 377, "headAngle": 72, "seatAngle": 74, "seatTube": 476, "topTube": 523, "chainstay": 408, "wheelbase": 973, "bbDrop": 72, "forkRake": 44, "headTube": 124 },
+      "rider": { "heightMin": 161, "heightMax": 167, "inseamMin": 76, "inseamMax": 78 }
+    },
+    {
+      "label": "48s",
+      "geometry": { "stack": 543, "reach": 383, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 489, "topTube": 538, "chainstay": 408, "wheelbase": 979, "bbDrop": 72, "forkRake": 44, "headTube": 138 },
+      "rider": { "heightMin": 168, "heightMax": 173, "inseamMin": 79, "inseamMax": 81 }
+    },
+    {
+      "label": "50s",
+      "geometry": { "stack": 555, "reach": 388, "headAngle": 73, "seatAngle": 73.5, "seatTube": 500, "topTube": 546, "chainstay": 408, "wheelbase": 983, "bbDrop": 72, "forkRake": 44, "headTube": 150 },
+      "rider": { "heightMin": 174, "heightMax": 178, "inseamMin": 82, "inseamMax": 84 }
+    },
+    {
+      "label": "52s",
+      "geometry": { "stack": 571, "reach": 392, "headAngle": 73, "seatAngle": 73, "seatTube": 514, "topTube": 560, "chainstay": 408, "wheelbase": 992, "bbDrop": 72, "forkRake": 44, "headTube": 166 },
+      "rider": { "heightMin": 179, "heightMax": 184, "inseamMin": 85, "inseamMax": 86 }
+    },
+    {
+      "label": "54s",
+      "geometry": { "stack": 585, "reach": 396, "headAngle": 73.5, "seatAngle": 73, "seatTube": 527, "topTube": 569, "chainstay": 408, "wheelbase": 995, "bbDrop": 72, "forkRake": 44, "headTube": 180 },
+      "rider": { "heightMin": 185, "heightMax": 189, "inseamMin": 87, "inseamMax": 89 }
+    },
+    {
+      "label": "56s",
+      "geometry": { "stack": 600, "reach": 401, "headAngle": 73.5, "seatAngle": 72.5, "seatTube": 540, "topTube": 584, "chainstay": 408, "wheelbase": 1005, "bbDrop": 72, "forkRake": 44, "headTube": 195 },
+      "rider": { "heightMin": 190, "heightMax": 198, "inseamMin": 90, "inseamMax": 93 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 50,
+    "topTubeWidth": 32,
+    "seatstayDrop": 0.7,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": true,
+    "slimStays": true,
+    "depthScale": 0.85
+  },
+  "colors": [
+    {
+      "name": "HRWH",
+      "primary": "#E9E4DA",
+      "secondary": "#9B2A2A",
+      "pattern": "fade",
+      "metallic": 0.2,
+      "pearl": true
+    },
+    {
+      "name": "PJBK",
+      "primary": "#141414",
+      "secondary": "#3B3B40",
+      "pattern": "fade",
+      "metallic": 0.35
+    }
+  ],
+  "stats": {
+    "aero": 5,
+    "comfort": 6,
+    "climbing": 7
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "c35",
+    "cockpit": "split",
+    "tires": "gp5000",
+    "saddle": "standard",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

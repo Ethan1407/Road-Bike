@@ -7,6 +7,7 @@
   "modelFile": null,
   "basePrice": 185000,
   "priceRef": "巡揚單車等經銷 V4Rs 車架組 NT$185,000（車隊版 NT$199,000）",
+  "en": { "type": "All-round race", "priceRef": "Taiwan dealers V4Rs frameset NT$185,000 (team edition NT$199,000)" },
   "frameWeight": 1070,
   "tireClearance": 32,
   "approx": true,
@@ -53,7 +54,10 @@
     "wavyForks": false,
     "integratedCockpit": false,
     "asymmetric": true,
-    "depthScale": 1
+    "depthScale": 1,
+    "sculptFlanks": {
+      "depth": 0.0022
+    }
   },
   "colors": [
     {

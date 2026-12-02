@@ -1,0 +1,93 @@
+{
+  "id": "speedmax-cfr-tt",
+  "brand": "Canyon",
+  "model": "Speedmax CFR TT",
+  "year": 2024,
+  "type": "計時（UCI）",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 170000,
+  "priceRef": "UCI 計時版不單賣車架組；依整車售價扣除零件估算",
+  "en": {
+    "type": "Time trial (UCI)",
+    "priceRef": "The UCI TT version is not sold as a frameset; estimated from complete bikes minus parts"
+  },
+  "frameWeight": 1680,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 500, "reach": 410, "headAngle": 72, "seatAngle": 77, "seatTube": 440, "topTube": 521, "chainstay": 405, "wheelbase": 1001, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 162, "heightMax": 172, "inseamMin": 75, "inseamMax": 81 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 515, "reach": 425, "headAngle": 72.5, "seatAngle": 77, "seatTube": 453, "topTube": 539, "chainstay": 405, "wheelbase": 1017, "bbDrop": 70, "forkRake": 50, "headTube": 85 },
+      "rider": { "heightMin": 173, "heightMax": 182, "inseamMin": 82, "inseamMax": 86 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 535, "reach": 440, "headAngle": 73, "seatAngle": 77, "seatTube": 471, "topTube": 559, "chainstay": 405, "wheelbase": 1033, "bbDrop": 70, "forkRake": 50, "headTube": 105 },
+      "rider": { "heightMin": 183, "heightMax": 192, "inseamMin": 87, "inseamMax": 90 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 555, "reach": 455, "headAngle": 73, "seatAngle": 77, "seatTube": 488, "topTube": 579, "chainstay": 405, "wheelbase": 1054, "bbDrop": 70, "forkRake": 50, "headTube": 125 },
+      "rider": { "heightMin": 193, "heightMax": 203, "inseamMin": 91, "inseamMax": 95 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 575, "reach": 470, "headAngle": 73.5, "seatAngle": 77, "seatTube": 506, "topTube": 598, "chainstay": 405, "wheelbase": 1071, "bbDrop": 70, "forkRake": 50, "headTube": 145 },
+      "rider": { "heightMin": 204, "heightMax": 214, "inseamMin": 96, "inseamMax": 101 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": false,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "Stealth",
+      "primary": "#121214",
+      "secondary": "#26262A",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Racing Red",
+      "primary": "#B3121D",
+      "secondary": "#2A070A",
+      "pattern": "fade",
+      "metallic": 0.45
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 3,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "disc",
+    "cockpit": "tt-integrated",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

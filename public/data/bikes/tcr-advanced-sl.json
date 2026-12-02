@@ -7,6 +7,7 @@
   "modelFile": null,
   "basePrice": 100000,
   "priceRef": "捷安特官網只列整車；台灣車架組市價約 NT$90,000–100,000",
+  "en": {"type": "Lightweight climbing", "priceRef": "Giant's website only lists complete bikes; Taiwan frameset market price approx. NT$90,000–100,000"},
   "frameWeight": 1180,
   "tireClearance": 32,
   "approx": true,

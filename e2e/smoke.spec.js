@@ -24,6 +24,7 @@ test('點選一台車後，網址 hash 與總價會更新', async ({ page }) => 
   const priceBefore = await price();
   const id = await page.locator('.bike-card:not(.active)').first().getAttribute('data-id');
   const card = page.locator(`.bike-card[data-id="${id}"]`);
+  await openBrandOf(page, id);
   const model = await card.locator('.bike-model').innerText();
   await card.click();
   await expect.poll(() => page.evaluate(() => location.hash)).toMatch(new RegExp(`^#${id}/`));
@@ -50,6 +51,7 @@ test('單一車款載入失敗時顯示提示，可重試', async ({ page }) => 
   await expect(page.locator('.sum-price-num')).toContainText('NT$');
   let fail = true;
   await page.route('**/data/bikes/dogma-f.json', (route) => (fail ? route.abort() : route.continue()));
+  await openBrandOf(page, 'dogma-f');
   await page.locator('.bike-card[data-id="dogma-f"]').click();
   await expect(page.locator('.load-toast')).toContainText('無法載入車款');
   fail = false;
@@ -67,3 +69,9 @@ test('總覽的「換上」會真的換零件', async ({ page }) => {
   await btn.click();
   await expect.poll(() => page.evaluate(() => location.hash)).not.toBe(before);
 });
+
+/** 車款清單依品牌分組（預設只展開目前車款的品牌）：點卡片前先展開它所在的品牌 */
+async function openBrandOf(page, id) {
+  const group = page.locator(`.brand-group:has(.bike-card[data-id="${id}"])`);
+  if (!(await group.evaluate((d) => d.open))) await group.locator('summary').click();
+}

@@ -1,0 +1,99 @@
+{
+  "id": "giant-propel-sl",
+  "brand": "Giant",
+  "model": "Propel Advanced SL",
+  "year": 2024,
+  "type": "空力競賽",
+  "modelFile": null,
+  "basePrice": 148000,
+  "priceRef": "美國建議售價 Propel Advanced SL 車架組約 US$4,500，換算估計",
+  "en": {
+    "type": "Aero race",
+    "priceRef": "US MSRP Propel Advanced SL frameset approx. US$4,500, converted estimate"
+  },
+  "frameWeight": 1100,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 507, "reach": 372, "headAngle": 71, "seatAngle": 74.5, "seatTube": 456, "topTube": 507, "chainstay": 408, "wheelbase": 973, "bbDrop": 72, "forkRake": 47, "headTube": 102 },
+      "rider": { "heightMin": 150, "heightMax": 162, "inseamMin": 70, "inseamMax": 76 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 528, "reach": 382, "headAngle": 72, "seatAngle": 74, "seatTube": 475, "topTube": 528, "chainstay": 408, "wheelbase": 978, "bbDrop": 72, "forkRake": 44, "headTube": 123 },
+      "rider": { "heightMin": 163, "heightMax": 171, "inseamMin": 77, "inseamMax": 80 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 550, "reach": 390, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 495, "topTube": 547, "chainstay": 408, "wheelbase": 988, "bbDrop": 72, "forkRake": 44, "headTube": 145 },
+      "rider": { "heightMin": 172, "heightMax": 181, "inseamMin": 81, "inseamMax": 85 }
+    },
+    {
+      "label": "ML",
+      "geometry": { "stack": 571, "reach": 399, "headAngle": 73, "seatAngle": 73, "seatTube": 514, "topTube": 567, "chainstay": 408, "wheelbase": 999, "bbDrop": 72, "forkRake": 44, "headTube": 166 },
+      "rider": { "heightMin": 182, "heightMax": 189, "inseamMin": 86, "inseamMax": 89 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 590, "reach": 405, "headAngle": 73, "seatAngle": 73, "seatTube": 531, "topTube": 579, "chainstay": 408, "wheelbase": 1011, "bbDrop": 72, "forkRake": 44, "headTube": 185 },
+      "rider": { "heightMin": 190, "heightMax": 197, "inseamMin": 90, "inseamMax": 93 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 612, "reach": 413, "headAngle": 73, "seatAngle": 72.5, "seatTube": 551, "topTube": 600, "chainstay": 408, "wheelbase": 1026, "bbDrop": 72, "forkRake": 44, "headTube": 207 },
+      "rider": { "heightMin": 198, "heightMax": 208, "inseamMin": 94, "inseamMax": 98 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 58,
+    "topTubeWidth": 34,
+    "seatstayDrop": 0.55,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "integratedClamp": true,
+    "depthScale": 1,
+    "sculptFlanks": {
+      "depth": 0.003
+    },
+    "isp": true
+  },
+  "colors": [
+    {
+      "name": "Carbon / Black Chrome",
+      "primary": "#161618",
+      "secondary": "#3A3A40",
+      "pattern": "fade",
+      "metallic": 0.55
+    },
+    {
+      "name": "Cosmos",
+      "primary": "#2A2350",
+      "secondary": "#0F0C22",
+      "pattern": "fade",
+      "metallic": 0.6,
+      "pearl": true
+    }
+  ],
+  "stats": {
+    "aero": 8,
+    "comfort": 4,
+    "climbing": 6
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c50",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

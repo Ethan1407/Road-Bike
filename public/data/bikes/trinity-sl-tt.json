@@ -1,0 +1,88 @@
+{
+  "id": "trinity-sl-tt",
+  "brand": "Giant",
+  "model": "Trinity Advanced SL TT",
+  "year": 2025,
+  "type": "計時（UCI）",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 158000,
+  "priceRef": "紐西蘭官網 Trinity Advanced SL 車架組 NZ$7,999（約 US$4,800），換算估計",
+  "en": {
+    "type": "Time trial (UCI)",
+    "priceRef": "Giant NZ website Trinity Advanced SL frameset NZ$7,999 (approx. US$4,800), converted estimate"
+  },
+  "frameWeight": 1650,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 507, "reach": 415, "headAngle": 72.5, "seatAngle": 77, "seatTube": 446, "topTube": 527, "chainstay": 405, "wheelbase": 1004, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 165, "heightMax": 176, "inseamMin": 77, "inseamMax": 83 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 527, "reach": 430, "headAngle": 73, "seatAngle": 77, "seatTube": 464, "topTube": 547, "chainstay": 405, "wheelbase": 1021, "bbDrop": 70, "forkRake": 50, "headTube": 97 },
+      "rider": { "heightMin": 177, "heightMax": 187, "inseamMin": 84, "inseamMax": 88 }
+    },
+    {
+      "label": "ML",
+      "geometry": { "stack": 547, "reach": 445, "headAngle": 73, "seatAngle": 77, "seatTube": 481, "topTube": 567, "chainstay": 405, "wheelbase": 1042, "bbDrop": 70, "forkRake": 50, "headTube": 117 },
+      "rider": { "heightMin": 188, "heightMax": 197, "inseamMin": 89, "inseamMax": 93 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 567, "reach": 460, "headAngle": 73.5, "seatAngle": 77, "seatTube": 499, "topTube": 586, "chainstay": 405, "wheelbase": 1058, "bbDrop": 70, "forkRake": 50, "headTube": 137 },
+      "rider": { "heightMin": 198, "heightMax": 208, "inseamMin": 94, "inseamMax": 98 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": false,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "Carbon",
+      "primary": "#161618",
+      "secondary": "#2C2C31",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Team Jayco",
+      "primary": "#1E4E9C",
+      "secondary": "#0B1E40",
+      "pattern": "fade",
+      "metallic": 0.45
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 3,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "disc",
+    "cockpit": "tt-ski",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

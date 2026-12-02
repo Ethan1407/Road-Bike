@@ -8,6 +8,7 @@
   "modelFile": null,
   "basePrice": 208000,
   "priceRef": "台灣無公開價；BMC 2026 車架組原廠定價 US$6,499，以 1 USD≈32 NTD 換算",
+  "en": { "type": "Triathlon / TT", "priceRef": "No public Taiwan price; BMC 2026 frameset list price US$6,499, converted at 1 USD ≈ 32 TWD" },
   "frameWeight": 1680,
   "tireClearance": 30,
   "approx": true,
@@ -45,7 +46,10 @@
     "integratedCockpit": true,
     "asymmetric": false,
     "tri": true,
-    "storage": true
+    "storage": true,
+    "sculptFlanks": {
+      "depth": 0.004
+    }
   },
   "colors": [
     {

@@ -8,6 +8,7 @@
   "modelFile": null,
   "basePrice": 198000,
   "priceRef": "CADEX 台灣官網 Tri 三鐵車架組 NT$198,000",
+  "en": { "type": "Triathlon / TT (horizontal seatstays)", "priceRef": "CADEX Taiwan website Tri frameset NT$198,000" },
   "frameWeight": 1750,
   "tireClearance": 30,
   "approx": true,
@@ -46,7 +47,10 @@
     "asymmetric": false,
     "tri": true,
     "horizontalStays": true,
-    "storage": true
+    "storage": true,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
   },
   "colors": [
     {

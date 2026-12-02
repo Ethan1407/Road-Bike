@@ -3,122 +3,194 @@
     {
       "id": "groupset",
       "name": "套件",
-      "group": "main"
+      "group": "main",
+      "en": {
+        "name": "Groupset"
+      }
     },
     {
       "id": "wheels",
       "name": "輪組",
-      "group": "main"
+      "group": "main",
+      "en": {
+        "name": "Wheels"
+      }
     },
     {
       "id": "cockpit",
       "name": "把手",
-      "group": "main"
+      "group": "main",
+      "en": {
+        "name": "Cockpit"
+      }
     },
     {
       "id": "tires",
       "name": "輪胎",
-      "group": "main"
+      "group": "main",
+      "en": {
+        "name": "Tires"
+      }
     },
     {
       "id": "saddle",
       "name": "坐墊",
-      "group": "main"
+      "group": "main",
+      "en": {
+        "name": "Saddle"
+      }
     },
     {
       "id": "pedals",
       "name": "卡踏",
-      "group": "main"
+      "group": "main",
+      "en": {
+        "name": "Pedals"
+      }
     },
     {
       "id": "crank",
       "name": "曲柄長度",
-      "group": "perf"
+      "group": "perf",
+      "en": {
+        "name": "Crank length"
+      }
     },
     {
       "id": "chainring",
       "name": "大盤齒比",
-      "group": "perf"
+      "group": "perf",
+      "en": {
+        "name": "Chainrings"
+      }
     },
     {
       "id": "powermeter",
       "name": "功率計",
-      "group": "perf"
+      "group": "perf",
+      "en": {
+        "name": "Power meter"
+      }
     },
     {
       "id": "cassette",
       "name": "飛輪齒比",
-      "group": "perf"
+      "group": "perf",
+      "en": {
+        "name": "Cassette"
+      }
     },
     {
       "id": "pulley",
       "name": "大導輪（OSPW）",
-      "group": "perf"
+      "group": "perf",
+      "en": {
+        "name": "Oversized pulleys (OSPW)"
+      }
     },
     {
       "id": "bearings",
       "name": "陶瓷培林",
-      "group": "perf"
+      "group": "perf",
+      "en": {
+        "name": "Ceramic bearings"
+      }
     },
     {
       "id": "chainlube",
       "name": "鏈條處理",
-      "group": "perf"
+      "group": "perf",
+      "en": {
+        "name": "Chain treatment"
+      }
     },
     {
       "id": "seatpost",
       "name": "座管",
-      "group": "fit"
+      "group": "fit",
+      "en": {
+        "name": "Seatpost"
+      }
     },
     {
       "id": "barwidth",
       "name": "把手寬度",
-      "group": "fit"
+      "group": "fit",
+      "en": {
+        "name": "Bar width"
+      }
     },
     {
       "id": "stem",
       "name": "龍頭長度",
-      "group": "fit"
+      "group": "fit",
+      "en": {
+        "name": "Stem length"
+      }
     },
     {
       "id": "riser",
       "name": "休息把堆高",
-      "group": "fit"
+      "group": "fit",
+      "en": {
+        "name": "Aerobar risers"
+      }
     },
     {
       "id": "bartape",
       "name": "把帶顏色",
-      "group": "fit"
+      "group": "fit",
+      "en": {
+        "name": "Bar tape color"
+      }
     },
     {
       "id": "tapethick",
       "name": "把帶厚度",
-      "group": "fit"
+      "group": "fit",
+      "en": {
+        "name": "Bar tape thickness"
+      }
     },
     {
       "id": "rotor",
       "name": "碟盤尺寸",
-      "group": "brake"
+      "group": "brake",
+      "en": {
+        "name": "Rotor size"
+      }
     },
     {
       "id": "tube",
       "name": "內胎",
-      "group": "brake"
+      "group": "brake",
+      "en": {
+        "name": "Inner tubes"
+      }
     },
     {
       "id": "bottles",
       "name": "水壺架與水壺",
-      "group": "acc"
+      "group": "acc",
+      "en": {
+        "name": "Bottle cages & bottles"
+      }
     },
     {
       "id": "lights",
       "name": "車燈",
-      "group": "acc"
+      "group": "acc",
+      "en": {
+        "name": "Lights"
+      }
     },
     {
       "id": "computer",
       "name": "車表",
-      "group": "acc"
+      "group": "acc",
+      "en": {
+        "name": "Bike computer"
+      }
     }
   ],
   "parts": [
@@ -150,7 +222,10 @@
         "comfort": 0,
         "climbing": -1
       },
-      "priceRef": "台灣車行 105 Di2 小全套約 NT$29,500–33,000，另加大盤飛輪鏈條估算"
+      "priceRef": "台灣車行 105 Di2 小全套約 NT$29,500–33,000，另加大盤飛輪鏈條估算",
+      "en": {
+        "priceRef": "Taiwan bike shops: 105 Di2 shifting/brake set approx. NT$29,500–33,000, plus estimated crankset, cassette and chain"
+      }
     },
     {
       "id": "ultegra",
@@ -180,7 +255,10 @@
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Ultegra Di2 油壓碟煞整套"
+      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Ultegra Di2 油壓碟煞整套",
+      "en": {
+        "priceRef": "Shimano Taiwan distributor (Sunstar) MSRP: full Ultegra Di2 hydraulic disc groupset"
+      }
     },
     {
       "id": "duraace",
@@ -210,7 +288,10 @@
         "comfort": 0,
         "climbing": 1
       },
-      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Dura-Ace Di2 油壓碟煞整套"
+      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Dura-Ace Di2 油壓碟煞整套",
+      "en": {
+        "priceRef": "Shimano Taiwan distributor (Sunstar) MSRP: full Dura-Ace Di2 hydraulic disc groupset"
+      }
     },
     {
       "id": "red-axs",
@@ -240,7 +321,10 @@
         "comfort": 0,
         "climbing": 1
       },
-      "priceRef": "台灣經銷 E1 小全套 NT$91,350；大全套市價約 NT$118,000–125,000"
+      "priceRef": "台灣經銷 E1 小全套 NT$91,350；大全套市價約 NT$118,000–125,000",
+      "en": {
+        "priceRef": "Taiwan dealer E1 shifting/brake set NT$91,350; full groupset approx. NT$118,000–125,000"
+      }
     },
     {
       "id": "alloy",
@@ -262,7 +346,11 @@
         "comfort": 1,
         "climbing": -1
       },
-      "priceRef": "入門鋁合金碟煞輪組市價估算（未查到單一型號官方價）"
+      "priceRef": "入門鋁合金碟煞輪組市價估算（未查到單一型號官方價）",
+      "en": {
+        "name": "Entry alloy wheels (25mm low profile)",
+        "priceRef": "Estimated market price for entry alloy disc wheels (no single official model price found)"
+      }
     },
     {
       "id": "c35",
@@ -284,7 +372,11 @@
         "comfort": 0,
         "climbing": 2
       },
-      "priceRef": "WH-R8170-C36-TL 台灣車行 NT$40,375–42,500"
+      "priceRef": "WH-R8170-C36-TL 台灣車行 NT$40,375–42,500",
+      "en": {
+        "name": "Shimano Ultegra C36 (carbon 36mm)",
+        "priceRef": "WH-R8170-C36-TL at Taiwan shops NT$40,375–42,500"
+      }
     },
     {
       "id": "c50",
@@ -306,7 +398,11 @@
         "comfort": 0,
         "climbing": 1
       },
-      "priceRef": "WH-R9270-C50-TL 台灣車行 NT$57,400–65,840"
+      "priceRef": "WH-R9270-C50-TL 台灣車行 NT$57,400–65,840",
+      "en": {
+        "name": "Shimano Dura-Ace C50 (carbon 50mm)",
+        "priceRef": "WH-R9270-C50-TL at Taiwan shops NT$57,400–65,840"
+      }
     },
     {
       "id": "c65",
@@ -328,7 +424,11 @@
         "comfort": -1,
         "climbing": -1
       },
-      "priceRef": "Dura-Ace C60 依 C50 台灣售價與國外價差估算"
+      "priceRef": "Dura-Ace C60 依 C50 台灣售價與國外價差估算",
+      "en": {
+        "name": "Shimano Dura-Ace C60 (carbon 60mm deep)",
+        "priceRef": "Dura-Ace C60 estimated from the C50's Taiwan price and overseas price gap"
+      }
     },
     {
       "id": "disc",
@@ -352,7 +452,12 @@
         "climbing": -3
       },
       "priceRef": "國外售價約 US$3,000（858 前輪＋碟輪）換算估計，台灣無公開定價",
-      "spec": "後輪全封閉碟輪：World Triathlon 跟車賽、IRONMAN Kona 等賽事禁用，請改用有輻條的深框輪"
+      "spec": "後輪全封閉碟輪：World Triathlon 跟車賽、IRONMAN Kona 等賽事禁用，請改用有輻條的深框輪",
+      "en": {
+        "name": "Zipp 858 NSW front + disc rear",
+        "spec": "Fully enclosed rear disc: banned in World Triathlon draft-legal races, IRONMAN Kona and others; use spoked deep-section wheels instead",
+        "priceRef": "Converted from approx. US$3,000 overseas (858 front + disc); no public Taiwan price"
+      }
     },
     {
       "id": "zipp-808",
@@ -376,7 +481,12 @@
         "climbing": -2,
         "efficiency": 0
       },
-      "spec": "有輻條的 80mm 深框：禁用全封閉輪的比賽（World Triathlon 跟車賽、IRONMAN Kona）也能用；UCI 公路集團賽 2026 年起框高上限 65mm，計時賽不限"
+      "spec": "有輻條的 80mm 深框：禁用全封閉輪的比賽（World Triathlon 跟車賽、IRONMAN Kona）也能用；UCI 公路集團賽 2026 年起框高上限 65mm，計時賽不限",
+      "en": {
+        "name": "Zipp 808 Firecrest (carbon 80mm deep)",
+        "spec": "Spoked 80mm deep rims: legal where disc wheels are banned (World Triathlon draft-legal, IRONMAN Kona); UCI road races cap rim depth at 65mm from 2026, time trials unrestricted",
+        "priceRef": "Zipp Taiwan distributor MSRP for the carbon disc-brake version: NT$88,200"
+      }
     },
     {
       "id": "enve-78",
@@ -400,7 +510,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "前 71mm／後 80mm 深框輪；不是全封閉輪，禁用碟輪的三鐵賽事可用"
+      "spec": "前 71mm／後 80mm 深框輪；不是全封閉輪，禁用碟輪的三鐵賽事可用",
+      "en": {
+        "name": "ENVE SES 7.8 (carbon 71/80mm deep)",
+        "spec": "71mm front / 80mm rear deep-section wheels; not a disc, so legal in triathlons that ban disc wheels",
+        "priceRef": "YAO BIKE list price NT$95,000"
+      }
     },
     {
       "id": "zipp-858",
@@ -424,7 +539,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "波浪狀框緣的深框輪（側風較穩）；禁用全封閉輪時的頂級選擇"
+      "spec": "波浪狀框緣的深框輪（側風較穩）；禁用全封閉輪時的頂級選擇",
+      "en": {
+        "name": "Zipp 858 NSW (carbon 82/77mm wavy rim)",
+        "spec": "Deep wheels with a wavy rim profile (more stable in crosswinds); the top pick where disc wheels are banned",
+        "priceRef": "Taiwan shop list price for the 2025 858 NSW TL: NT$129,800"
+      }
     },
     {
       "id": "split",
@@ -447,7 +567,11 @@
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "鋁合金龍頭＋彎把市價估算"
+      "priceRef": "鋁合金龍頭＋彎把市價估算",
+      "en": {
+        "name": "Separate stem + drop bar",
+        "priceRef": "Estimated market price for an alloy stem + drop bar"
+      }
     },
     {
       "id": "integrated",
@@ -470,7 +594,11 @@
         "comfort": -1,
         "climbing": 0
       },
-      "priceRef": "原廠碳纖維一體把市價約 NT$18,000–25,000（估算）"
+      "priceRef": "原廠碳纖維一體把市價約 NT$18,000–25,000（估算）",
+      "en": {
+        "name": "Integrated carbon cockpit (stock, internal routing)",
+        "priceRef": "Stock integrated carbon cockpit approx. NT$18,000–25,000 (estimate)"
+      }
     },
     {
       "id": "tt-bar",
@@ -501,7 +629,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "圓鋁管延伸把＋平板手墊（含底座與夾具）"
+      "spec": "圓鋁管延伸把＋平板手墊（含底座與夾具）",
+      "en": {
+        "name": "Straight extensions (entry level)",
+        "spec": "Round alloy extensions + flat armrests (with base bar and clamps)",
+        "priceRef": "Estimated aerobar market price"
+      }
     },
     {
       "id": "tt-sbend",
@@ -532,7 +665,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "碳纖維扁橢圓管：先略下彎再上翹，末端水平握把"
+      "spec": "碳纖維扁橢圓管：先略下彎再上翹，末端水平握把",
+      "en": {
+        "name": "S-bend extensions",
+        "spec": "Flattened oval carbon tube: dips slightly then rises, with horizontal grips at the end",
+        "priceRef": "Estimated aerobar market price"
+      }
     },
     {
       "id": "tt-ski",
@@ -563,7 +701,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "前段上翹約 30°，末端向內收，像滑雪杖握把"
+      "spec": "前段上翹約 30°，末端向內收，像滑雪杖握把",
+      "en": {
+        "name": "Ski-bend extensions (Ski / J-bend)",
+        "spec": "Front section rises about 30° and turns inward at the tips, like ski-pole grips",
+        "priceRef": "Estimated aerobar market price"
+      }
     },
     {
       "id": "tt-mantis",
@@ -594,7 +737,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "延伸把上傾 20°、手墊墊高 90mm，雙手高於手肘（近年主流空力姿勢）"
+      "spec": "延伸把上傾 20°、手墊墊高 90mm，雙手高於手肘（近年主流空力姿勢）",
+      "en": {
+        "name": "High-hands extensions (raised forearms)",
+        "spec": "Extensions angled up 20°, pads raised 90mm, hands above elbows (the current mainstream aero position)",
+        "priceRef": "Estimated aerobar market price"
+      }
     },
     {
       "id": "tt-mono",
@@ -625,7 +773,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "臂托與延伸把同一個碳纖維件：深 U 臂托往前延伸成湯匙形，前端上折成握把；左右分離可調間距"
+      "spec": "臂托與延伸把同一個碳纖維件：深 U 臂托往前延伸成湯匙形，前端上折成握把；左右分離可調間距",
+      "en": {
+        "name": "One-piece armrest extensions",
+        "spec": "Armrest and extension are one carbon piece: a deep U cup flows forward into a spoon shape and folds up into the grip; left and right are separate for adjustable width",
+        "priceRef": "Estimated aerobar market price"
+      }
     },
     {
       "id": "tt-integrated",
@@ -657,7 +810,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "寬扁翼型基座把＋牛角煞把位置，臂托直接鎖在基座把上，短滑雪彎延伸把＋碼表橋"
+      "spec": "寬扁翼型基座把＋牛角煞把位置，臂托直接鎖在基座把上，短滑雪彎延伸把＋碼表橋",
+      "en": {
+        "name": "Integrated base bar + short extensions",
+        "spec": "Wide flat airfoil base bar with bullhorn brake positions, armrests bolted directly to the base bar, short ski-bend extensions + computer bridge",
+        "priceRef": "Estimated aerobar market price"
+      }
     },
     {
       "id": "tt-wrap",
@@ -688,7 +846,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "從手肘到手腕整段包覆前臂（側邊約 2/3 高），外殼與延伸把融合成一體，風阻最低"
+      "spec": "從手肘到手腕整段包覆前臂（側邊約 2/3 高），外殼與延伸把融合成一體，風阻最低",
+      "en": {
+        "name": "Full-wrap armrests (custom 3D-printed)",
+        "spec": "Wraps the whole forearm from elbow to wrist (sides about 2/3 high); the shell blends into the extensions for the lowest drag",
+        "priceRef": "Estimated aerobar market price"
+      }
     },
     {
       "id": "tt-bar-hyd",
@@ -721,7 +884,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "第 6 款的基座把造型，延伸把中間裝前置水袋與碼表座"
+      "spec": "第 6 款的基座把造型，延伸把中間裝前置水袋與碼表座",
+      "en": {
+        "name": "Integrated base bar + front hydration (with computer mount)",
+        "spec": "Same base bar as the integrated style, with a front hydration bottle and computer mount between the extensions",
+        "priceRef": "Estimated aerobar market price"
+      }
     },
     {
       "id": "clip-on",
@@ -747,7 +915,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "夾在公路彎把上的短延伸把；僅限非 UCI 比賽／三鐵使用"
+      "spec": "夾在公路彎把上的短延伸把；僅限非 UCI 比賽／三鐵使用",
+      "en": {
+        "name": "Drop bar + clip-on short extensions",
+        "spec": "Short extensions clamped onto a road drop bar; non-UCI events / triathlon only",
+        "priceRef": "Estimated clip-on market price"
+      }
     },
     {
       "id": "gp5000",
@@ -778,7 +951,10 @@
         "comfort": 0,
         "climbing": 1
       },
-      "priceRef": "台灣售價每條約 NT$2,000–2,500，價格為前後一對"
+      "priceRef": "台灣售價每條約 NT$2,000–2,500，價格為前後一對",
+      "en": {
+        "priceRef": "Taiwan price approx. NT$2,000–2,500 per tire; price is for a front/rear pair"
+      }
     },
     {
       "id": "corsa-pro",
@@ -809,7 +985,10 @@
         "comfort": 1,
         "climbing": 1
       },
-      "priceRef": "PChome / 車行每條約 NT$2,480–2,800，價格為前後一對"
+      "priceRef": "PChome / 車行每條約 NT$2,480–2,800，價格為前後一對",
+      "en": {
+        "priceRef": "Online / shop price approx. NT$2,480–2,800 per tire; price is for a pair"
+      }
     },
     {
       "id": "pzero",
@@ -840,7 +1019,10 @@
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "車行每條 NT$2,080–2,500，價格為前後一對"
+      "priceRef": "車行每條 NT$2,080–2,500，價格為前後一對",
+      "en": {
+        "priceRef": "Shop price NT$2,080–2,500 per tire; price is for a pair"
+      }
     },
     {
       "id": "pro-one",
@@ -871,7 +1053,10 @@
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "車行每條約 NT$2,380–2,410，價格為前後一對"
+      "priceRef": "車行每條約 NT$2,380–2,410，價格為前後一對",
+      "en": {
+        "priceRef": "Shop price approx. NT$2,380–2,410 per tire; price is for a pair"
+      }
     },
     {
       "id": "training",
@@ -902,7 +1087,11 @@
         "comfort": -1,
         "climbing": -1
       },
-      "priceRef": "入門鋼絲胎每條約 NT$500–700（估算），價格為前後一對"
+      "priceRef": "入門鋼絲胎每條約 NT$500–700（估算），價格為前後一對",
+      "en": {
+        "name": "Entry training tire (wire bead)",
+        "priceRef": "Entry wire-bead tire approx. NT$500–700 each (estimate); price is for a pair"
+      }
     },
     {
       "id": "standard",
@@ -923,7 +1112,11 @@
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "一般運動坐墊市價估算"
+      "priceRef": "一般運動坐墊市價估算",
+      "en": {
+        "name": "Standard",
+        "priceRef": "Estimated market price for a standard sport saddle"
+      }
     },
     {
       "id": "short",
@@ -944,7 +1137,11 @@
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "短鼻競賽坐墊市價估算"
+      "priceRef": "短鼻競賽坐墊市價估算",
+      "en": {
+        "name": "Short-nose",
+        "priceRef": "Estimated market price for a short-nose race saddle"
+      }
     },
     {
       "id": "3d",
@@ -966,7 +1163,11 @@
         "comfort": 2,
         "climbing": 0
       },
-      "priceRef": "Specialized 台灣官網 NT$14,500"
+      "priceRef": "Specialized 台灣官網 NT$14,500",
+      "en": {
+        "name": "3D-printed (e.g. S-Works Power Mirror)",
+        "priceRef": "Specialized Taiwan website NT$14,500"
+      }
     },
     {
       "id": "tri-saddle",
@@ -987,7 +1188,11 @@
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "三鐵分岔鼻坐墊市價估算"
+      "priceRef": "三鐵分岔鼻坐墊市價估算",
+      "en": {
+        "name": "Triathlon split-nose",
+        "priceRef": "Estimated market price for a triathlon split-nose saddle"
+      }
     },
     {
       "id": "no-pedals",
@@ -1003,6 +1208,9 @@
         "aero": 0,
         "comfort": 0,
         "climbing": 0
+      },
+      "en": {
+        "name": "No pedals"
       }
     },
     {
@@ -1023,7 +1231,10 @@
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "台灣比價 NT$3,300–4,900"
+      "priceRef": "台灣比價 NT$3,300–4,900",
+      "en": {
+        "priceRef": "Taiwan price comparison NT$3,300–4,900"
+      }
     },
     {
       "id": "pd-r9100",
@@ -1043,7 +1254,10 @@
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "台灣比價 NT$5,700–8,050"
+      "priceRef": "台灣比價 NT$5,700–8,050",
+      "en": {
+        "priceRef": "Taiwan price comparison NT$5,700–8,050"
+      }
     },
     {
       "id": "keo-blade",
@@ -1063,7 +1277,10 @@
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "台灣經銷（AA Bike）NT$5,300"
+      "priceRef": "台灣經銷（AA Bike）NT$5,300",
+      "en": {
+        "priceRef": "Taiwan dealer (AA Bike) NT$5,300"
+      }
     },
     {
       "id": "speedplay",
@@ -1083,7 +1300,10 @@
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "Wahoo 日本官網 ¥36,300（附扣片）換算，台灣無公開定價"
+      "priceRef": "Wahoo 日本官網 ¥36,300（附扣片）換算，台灣無公開定價",
+      "en": {
+        "priceRef": "Converted from Wahoo Japan's ¥36,300 (with cleats); no public Taiwan price"
+      }
     },
     {
       "id": "rally-pm",
@@ -1104,7 +1324,11 @@
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "美國售價約 US$1,100 換算，台灣無公開定價"
+      "priceRef": "美國售價約 US$1,100 換算，台灣無公開定價",
+      "en": {
+        "name": "Garmin Rally RK200 power meter pedals",
+        "priceRef": "Converted from approx. US$1,100 US price; no public Taiwan price"
+      }
     },
     {
       "id": "no-computer",
@@ -1120,6 +1344,9 @@
         "aero": 0,
         "comfort": 0,
         "climbing": 0
+      },
+      "en": {
+        "name": "No computer"
       }
     },
     {
@@ -1144,6 +1371,9 @@
         "aero": 0,
         "comfort": 0,
         "climbing": 0
+      },
+      "en": {
+        "priceRef": "Garmin Taiwan / online retailers NT$22,990"
       }
     },
     {
@@ -1168,6 +1398,9 @@
         "aero": 0,
         "comfort": 0,
         "climbing": 0
+      },
+      "en": {
+        "priceRef": "Online retailer, device only NT$16,990"
       }
     },
     {
@@ -1192,6 +1425,9 @@
         "aero": 0,
         "comfort": 0,
         "climbing": 0
+      },
+      "en": {
+        "priceRef": "Taiwan retail NT$13,990"
       }
     },
     {
@@ -1216,6 +1452,9 @@
         "aero": 0,
         "comfort": 0,
         "climbing": 0
+      },
+      "en": {
+        "priceRef": "Taiwan comparison articles approx. NT$15,000–17,800 (upper value used)"
       }
     },
     {
@@ -1240,6 +1479,9 @@
         "aero": 0,
         "comfort": 0,
         "climbing": 0
+      },
+      "en": {
+        "priceRef": "Taiwan shops NT$12,500–13,900"
       }
     },
     {
@@ -1264,6 +1506,9 @@
         "aero": 0,
         "comfort": 0,
         "climbing": 0
+      },
+      "en": {
+        "priceRef": "Taiwan shop NT$14,000"
       }
     },
     {
@@ -1288,6 +1533,9 @@
         "aero": 0,
         "comfort": 0,
         "climbing": 0
+      },
+      "en": {
+        "priceRef": "Taiwanese brand with no TWD price found; converted from the €299.95 European MSRP"
       }
     },
     {
@@ -1307,7 +1555,10 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "一般身高常用長度"
+      "spec": "一般身高常用長度",
+      "en": {
+        "spec": "Common length for average height"
+      }
     },
     {
       "id": "crank-165",
@@ -1325,7 +1576,10 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "較短：踩踏轉速高、髖角較開，三鐵與小尺寸常用"
+      "spec": "較短：踩踏轉速高、髖角較開，三鐵與小尺寸常用",
+      "en": {
+        "spec": "Shorter: higher cadence and a more open hip angle; common for triathlon and small sizes"
+      }
     },
     {
       "id": "crank-1725",
@@ -1343,7 +1597,10 @@
         "climbing": 1,
         "efficiency": 0
       },
-      "spec": "較長：槓桿較大，爬坡低轉速有利"
+      "spec": "較長：槓桿較大，爬坡低轉速有利",
+      "en": {
+        "spec": "Longer: more leverage, helps low-cadence climbing"
+      }
     },
     {
       "id": "cr-stock",
@@ -1360,7 +1617,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "沿用套件標配齒數"
+      "spec": "沿用套件標配齒數",
+      "en": {
+        "name": "Stock (per groupset)",
+        "spec": "Keeps the groupset's stock gearing"
+      }
     },
     {
       "id": "cr-5436",
@@ -1382,7 +1643,11 @@
         "climbing": 1,
         "efficiency": 0
       },
-      "spec": "全能齒比"
+      "spec": "全能齒比",
+      "en": {
+        "spec": "All-round gearing",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "cr-5440",
@@ -1404,7 +1669,11 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "競賽重齒比，平路高速"
+      "spec": "競賽重齒比，平路高速",
+      "en": {
+        "spec": "Race gearing for high speed on the flat",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "cr-5034",
@@ -1426,7 +1695,11 @@
         "climbing": 2,
         "efficiency": 0
       },
-      "spec": "Compact 輕齒比，爬坡友善"
+      "spec": "Compact 輕齒比，爬坡友善",
+      "en": {
+        "spec": "Compact gearing, climbing friendly",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "pm-none",
@@ -1445,7 +1718,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "不含功率計"
+      "spec": "不含功率計",
+      "en": {
+        "name": "None",
+        "spec": "No power meter"
+      }
     },
     {
       "id": "pm-single",
@@ -1464,7 +1741,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "左曲柄內側感測器，只量左腳再乘二"
+      "spec": "左曲柄內側感測器，只量左腳再乘二",
+      "en": {
+        "name": "Single-sided crank",
+        "spec": "Sensor on the inside of the left crank; measures the left leg and doubles it",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "pm-dual",
@@ -1483,7 +1765,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "整合在大盤 spider，量左右總功率（Shimano／Quarq 風格）"
+      "spec": "整合在大盤 spider，量左右總功率（Shimano／Quarq 風格）",
+      "en": {
+        "name": "Dual-sided spider",
+        "spec": "Built into the chainring spider; measures total left + right power (Shimano / Quarq style)",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "cs-stock",
@@ -1500,7 +1787,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "沿用套件標配飛輪"
+      "spec": "沿用套件標配飛輪",
+      "en": {
+        "name": "Stock (per groupset)",
+        "spec": "Keeps the groupset's stock cassette"
+      }
     },
     {
       "id": "cs-1130",
@@ -1522,7 +1813,11 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "齒比間距小，平路與集團騎乘"
+      "spec": "齒比間距小，平路與集團騎乘",
+      "en": {
+        "spec": "Tight gear steps for flat roads and group riding",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "cs-1134",
@@ -1544,7 +1839,11 @@
         "climbing": 2,
         "efficiency": 0
       },
-      "spec": "最輕齒比更輕，爬坡友善"
+      "spec": "最輕齒比更輕，爬坡友善",
+      "en": {
+        "spec": "Easier lowest gear, climbing friendly",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "cs-1033",
@@ -1566,7 +1865,11 @@
         "climbing": 1,
         "efficiency": 0
       },
-      "spec": "SRAM XDR 專用，10T 小齒"
+      "spec": "SRAM XDR 專用，10T 小齒",
+      "en": {
+        "spec": "SRAM XDR only, 10T smallest cog",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "ospw-stock",
@@ -1585,7 +1888,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "原廠 11T 導輪"
+      "spec": "原廠 11T 導輪",
+      "en": {
+        "name": "Stock pulleys",
+        "spec": "Stock 11T pulleys"
+      }
     },
     {
       "id": "ospw-carbon",
@@ -1604,7 +1911,12 @@
         "climbing": 0,
         "efficiency": 2
       },
-      "spec": "加大導輪（17T/19T）減少鏈條彎折摩擦（CeramicSpeed 風格）"
+      "spec": "加大導輪（17T/19T）減少鏈條彎折摩擦（CeramicSpeed 風格）",
+      "en": {
+        "name": "Carbon oversized pulley cage",
+        "spec": "Oversized pulleys (17T/19T) reduce chain articulation friction (CeramicSpeed style)",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "bear-stock",
@@ -1621,7 +1933,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "BB 與花鼓為原廠鋼珠培林"
+      "spec": "BB 與花鼓為原廠鋼珠培林",
+      "en": {
+        "name": "Stock steel bearings",
+        "spec": "Stock steel bearings in the BB and hubs"
+      }
     },
     {
       "id": "bear-ceramic",
@@ -1638,7 +1954,12 @@
         "climbing": 0,
         "efficiency": 1
       },
-      "spec": "滾動阻力略低"
+      "spec": "滾動阻力略低",
+      "en": {
+        "name": "Ceramic bearings (BB + hubs)",
+        "spec": "Slightly lower rolling resistance",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "lube-oil",
@@ -1655,7 +1976,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "出廠滴油"
+      "spec": "出廠滴油",
+      "en": {
+        "name": "Stock chain oil",
+        "spec": "Factory oil"
+      }
     },
     {
       "id": "lube-wax",
@@ -1672,7 +1997,12 @@
         "climbing": 0,
         "efficiency": 1
       },
-      "spec": "乾淨、摩擦小，需定期重新上蠟"
+      "spec": "乾淨、摩擦小，需定期重新上蠟",
+      "en": {
+        "name": "Waxed chain",
+        "spec": "Clean and low friction; needs regular re-waxing",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "sp-stock",
@@ -1692,7 +2022,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "車架原廠座管（ISP 車款為座管帽）"
+      "spec": "車架原廠座管（ISP 車款為座管帽）",
+      "en": {
+        "name": "Stock carbon seatpost",
+        "spec": "The frame's stock seatpost (seat-mast topper on ISP frames)"
+      }
     },
     {
       "id": "sp-suspension",
@@ -1712,7 +2046,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "頂部連桿＋彈簧，吸收路面震動（約 20mm 行程）"
+      "spec": "頂部連桿＋彈簧，吸收路面震動（約 20mm 行程）",
+      "en": {
+        "name": "Suspension seatpost",
+        "spec": "Linkage head + spring absorbs road vibration (about 20mm travel)",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "sp-offset",
@@ -1732,7 +2071,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "坐墊往後 20mm，適合腿長或喜歡後坐的騎士"
+      "spec": "坐墊往後 20mm，適合腿長或喜歡後坐的騎士",
+      "en": {
+        "name": "20mm setback seatpost",
+        "spec": "Moves the saddle back 20mm, for long-legged riders or those who like to sit back",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "bw-stock",
@@ -1749,7 +2093,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "依把手標配寬度"
+      "spec": "依把手標配寬度",
+      "en": {
+        "name": "Stock (per cockpit)",
+        "spec": "Cockpit's stock width"
+      }
     },
     {
       "id": "bw-36",
@@ -1767,7 +2115,10 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "窄把：正面風阻小，近年競賽流行"
+      "spec": "窄把：正面風阻小，近年競賽流行",
+      "en": {
+        "spec": "Narrow bar: smaller frontal area, popular in recent racing"
+      }
     },
     {
       "id": "bw-38",
@@ -1785,7 +2136,10 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "小肩寬"
+      "spec": "小肩寬",
+      "en": {
+        "spec": "Narrow shoulders"
+      }
     },
     {
       "id": "bw-40",
@@ -1803,7 +2157,10 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "一般肩寬"
+      "spec": "一般肩寬",
+      "en": {
+        "spec": "Average shoulders"
+      }
     },
     {
       "id": "bw-42",
@@ -1821,7 +2178,10 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "寬把：操控穩定、呼吸較開"
+      "spec": "寬把：操控穩定、呼吸較開",
+      "en": {
+        "spec": "Wide bar: stable handling, more open chest"
+      }
     },
     {
       "id": "st-stock",
@@ -1838,7 +2198,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "依把手標配長度"
+      "spec": "依把手標配長度",
+      "en": {
+        "name": "Stock (per cockpit)",
+        "spec": "Cockpit's stock length"
+      }
     },
     {
       "id": "st-90",
@@ -1856,7 +2220,10 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "短龍頭：坐姿較直立、轉向靈敏"
+      "spec": "短龍頭：坐姿較直立、轉向靈敏",
+      "en": {
+        "spec": "Short stem: more upright position, quicker steering"
+      }
     },
     {
       "id": "st-110",
@@ -1874,7 +2241,10 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "一般長度"
+      "spec": "一般長度",
+      "en": {
+        "spec": "Standard length"
+      }
     },
     {
       "id": "st-130",
@@ -1892,7 +2262,10 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "長龍頭：身體更前伸、更趴"
+      "spec": "長龍頭：身體更前伸、更趴",
+      "en": {
+        "spec": "Long stem: more stretched and lower position"
+      }
     },
     {
       "id": "tape-black",
@@ -1911,7 +2284,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "原廠黑色把帶"
+      "spec": "原廠黑色把帶",
+      "en": {
+        "name": "Black",
+        "spec": "Stock black bar tape"
+      }
     },
     {
       "id": "tape-white",
@@ -1930,7 +2307,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "經典白，耐髒度較低"
+      "spec": "經典白，耐髒度較低",
+      "en": {
+        "name": "White",
+        "spec": "Classic white, shows dirt more easily",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "tape-fluo",
@@ -1949,7 +2331,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "夜間與車群中更醒目"
+      "spec": "夜間與車群中更醒目",
+      "en": {
+        "name": "Fluo yellow",
+        "spec": "More visible at night and in a group",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "tape-frame",
@@ -1968,7 +2355,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "跟著目前的車架配色"
+      "spec": "跟著目前的車架配色",
+      "en": {
+        "name": "Match frame color",
+        "spec": "Follows the current frame colors",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "tt-25",
@@ -1987,7 +2379,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "手感直接"
+      "spec": "手感直接",
+      "en": {
+        "name": "2.5mm (standard)",
+        "spec": "Direct feel"
+      }
     },
     {
       "id": "tt-32",
@@ -2006,7 +2402,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "吸震較好，長途舒適"
+      "spec": "吸震較好，長途舒適",
+      "en": {
+        "name": "3.2mm (thick)",
+        "spec": "Better damping, comfortable for long rides",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "rt-160",
@@ -2026,7 +2427,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "制動力最好、散熱佳，長下坡安心"
+      "spec": "制動力最好、散熱佳，長下坡安心",
+      "en": {
+        "name": "160mm front / 160mm rear",
+        "spec": "Strongest braking and best heat dissipation, reassuring on long descents"
+      }
     },
     {
       "id": "rt-160-140",
@@ -2046,7 +2451,12 @@
         "climbing": 1,
         "efficiency": 0
       },
-      "spec": "後輪不需要那麼大的制動力，常見的輕量組合"
+      "spec": "後輪不需要那麼大的制動力，常見的輕量組合",
+      "en": {
+        "name": "160mm front / 140mm rear",
+        "spec": "The rear needs less braking power; a common lightweight combination",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "rt-140",
@@ -2066,7 +2476,12 @@
         "climbing": 1,
         "efficiency": 0
       },
-      "spec": "最輕、風阻略小，但長下坡較容易熱衰退"
+      "spec": "最輕、風阻略小，但長下坡較容易熱衰退",
+      "en": {
+        "name": "140mm front / 140mm rear",
+        "spec": "Lightest with slightly less drag, but more prone to fade on long descents",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "tube-butyl",
@@ -2083,7 +2498,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "前後一對約 200g，便宜耐用"
+      "spec": "前後一對約 200g，便宜耐用",
+      "en": {
+        "name": "Butyl tubes",
+        "spec": "About 200g per pair; cheap and durable"
+      }
     },
     {
       "id": "tube-tpu",
@@ -2100,7 +2519,12 @@
         "climbing": 1,
         "efficiency": 1
       },
-      "spec": "前後一對約 70g，滾阻低、收納體積小"
+      "spec": "前後一對約 70g，滾阻低、收納體積小",
+      "en": {
+        "name": "TPU tubes",
+        "spec": "About 70g per pair; low rolling resistance and compact to carry",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "tube-tubeless",
@@ -2117,7 +2541,12 @@
         "climbing": 0,
         "efficiency": 2
       },
-      "spec": "氣嘴＋補胎液，可低胎壓、滾阻最低，需無內胎相容輪組與外胎"
+      "spec": "氣嘴＋補胎液，可低胎壓、滾阻最低，需無內胎相容輪組與外胎",
+      "en": {
+        "name": "Tubeless",
+        "spec": "Valves + sealant: lower pressures and the lowest rolling resistance; needs tubeless-ready wheels and tires",
+        "priceRef": "Estimated aftermarket price"
+      }
     },
     {
       "id": "bt-none",
@@ -2136,7 +2565,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "比賽或短程最輕"
+      "spec": "比賽或短程最輕",
+      "en": {
+        "name": "No bottle cages",
+        "spec": "Lightest for races or short rides"
+      }
     },
     {
       "id": "bt-1",
@@ -2156,7 +2589,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "下管一組（車架沒有下管鎖點時裝座管）"
+      "spec": "下管一組（車架沒有下管鎖點時裝座管）",
+      "en": {
+        "name": "Standard cage + bottle ×1",
+        "spec": "One on the down tube (on the seat tube if the frame has no down-tube mounts)",
+        "priceRef": "Estimated accessory price"
+      }
     },
     {
       "id": "bt-2",
@@ -2176,7 +2614,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "下管＋座管各一組，長途必備"
+      "spec": "下管＋座管各一組，長途必備",
+      "en": {
+        "name": "Standard cages + bottles ×2",
+        "spec": "One each on the down tube and seat tube; essential for long rides",
+        "priceRef": "Estimated accessory price"
+      }
     },
     {
       "id": "bt-2aero",
@@ -2196,7 +2639,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "扁平水壺貼合管件，風阻幾乎不增加"
+      "spec": "扁平水壺貼合管件，風阻幾乎不增加",
+      "en": {
+        "name": "Aero cages + flat bottles ×2",
+        "spec": "Flat bottles hug the tubes and add almost no drag",
+        "priceRef": "Estimated accessory price"
+      }
     },
     {
       "id": "light-none",
@@ -2215,7 +2663,10 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": ""
+      "spec": "",
+      "en": {
+        "name": "No lights"
+      }
     },
     {
       "id": "light-set",
@@ -2234,7 +2685,12 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "前燈裝在把手下方、尾燈在座管；可在 3D 畫面右上角開關"
+      "spec": "前燈裝在把手下方、尾燈在座管；可在 3D 畫面右上角開關",
+      "en": {
+        "name": "Front + rear lights",
+        "spec": "Front light under the bar, rear light on the seatpost; toggle them at the top right of the 3D view",
+        "priceRef": "Estimated accessory price"
+      }
     },
     {
       "id": "riser-0",
@@ -2253,7 +2709,11 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "沿用休息把標配墊高"
+      "spec": "沿用休息把標配墊高",
+      "en": {
+        "name": "0mm (per aerobar)",
+        "spec": "Keeps the aerobar's stock stack"
+      }
     },
     {
       "id": "riser-40",
@@ -2272,7 +2732,11 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "手墊再抬高 40mm，騎姿較放鬆"
+      "spec": "手墊再抬高 40mm，騎姿較放鬆",
+      "en": {
+        "spec": "Raises the pads another 40mm for a more relaxed position",
+        "priceRef": "Estimated riser spacer price"
+      }
     },
     {
       "id": "riser-80",
@@ -2291,14 +2755,21 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "抬高 80mm，搭配高手位能把頭藏得更低"
+      "spec": "抬高 80mm，搭配高手位能把頭藏得更低",
+      "en": {
+        "spec": "Raises 80mm; with high hands it lets you tuck your head lower",
+        "priceRef": "Estimated riser spacer price"
+      }
     }
   ],
   "rules": [
     {
       "id": "tire-clearance",
       "type": "tireClearance",
-      "reason": "超過此車架的輪胎間隙（最大 {max}c）"
+      "reason": "超過此車架的輪胎間隙（最大 {max}c）",
+      "en": {
+        "reason": "Exceeds this frame's tire clearance (max {max}c)"
+      }
     },
     {
       "id": "aeroad-cockpit",
@@ -2312,7 +2783,10 @@
         "split",
         "clip-on"
       ],
-      "reason": "Aeroad CFR 的 D 形轉向管需搭配專用一體式空力把"
+      "reason": "Aeroad CFR 的 D 形轉向管需搭配專用一體式空力把",
+      "en": {
+        "reason": "The Aeroad CFR's D-shaped steerer requires its dedicated integrated aero cockpit"
+      }
     },
     {
       "id": "oem-cockpit",
@@ -2323,14 +2797,19 @@
           "dogma-f",
           "cervelo-s5",
           "teammachine-slr",
-          "scott-foil-rc"
+          "scott-foil-rc",
+          "colnago-y1rs",
+          "giant-propel-sl"
         ]
       },
       "disallow": [
         "split",
         "clip-on"
       ],
-      "reason": "此車架為專用轉向管與內走線，只能搭配原廠一體式把手"
+      "reason": "此車架為專用轉向管與內走線，只能搭配原廠一體式把手",
+      "en": {
+        "reason": "This frame uses a proprietary steerer and internal routing; only the stock integrated cockpit fits"
+      }
     },
     {
       "id": "tt-bar-tri-only",
@@ -2350,7 +2829,10 @@
         "tt-wrap",
         "tt-bar-hyd"
       ],
-      "reason": "休息把只適用三鐵 / 計時車架"
+      "reason": "休息把只適用三鐵 / 計時車架",
+      "en": {
+        "reason": "Aerobars only fit triathlon / TT frames"
+      }
     },
     {
       "id": "tri-needs-tt-bar",
@@ -2365,7 +2847,10 @@
         "integrated",
         "clip-on"
       ],
-      "reason": "三鐵車架的龍頭與走線為專用設計，需搭配休息把"
+      "reason": "三鐵車架的龍頭與走線為專用設計，需搭配休息把",
+      "en": {
+        "reason": "Triathlon frames have a proprietary stem and routing and need an aerobar cockpit"
+      }
     },
     {
       "id": "cassette-sram",
@@ -2380,7 +2865,10 @@
         "cs-1130",
         "cs-1134"
       ],
-      "reason": "SRAM 套件使用 XDR 花鼓座，只能裝 10T 起跳的飛輪"
+      "reason": "SRAM 套件使用 XDR 花鼓座，只能裝 10T 起跳的飛輪",
+      "en": {
+        "reason": "SRAM groupsets use an XDR driver and only take 10T-start cassettes"
+      }
     },
     {
       "id": "cassette-shimano",
@@ -2396,7 +2884,10 @@
       "disallow": [
         "cs-1033"
       ],
-      "reason": "10-33T 需要 SRAM XDR 花鼓座，Shimano 套件不相容"
+      "reason": "10-33T 需要 SRAM XDR 花鼓座，Shimano 套件不相容",
+      "en": {
+        "reason": "10-33T needs a SRAM XDR driver; not compatible with Shimano groupsets"
+      }
     },
     {
       "id": "pm-crank",
@@ -2410,7 +2901,10 @@
       "disallow": [
         "crank-165"
       ],
-      "reason": "雙邊大盤式功率計沒有 165mm 曲柄版本"
+      "reason": "雙邊大盤式功率計沒有 165mm 曲柄版本",
+      "en": {
+        "reason": "The dual-sided spider power meter has no 165mm crank version"
+      }
     },
     {
       "id": "isp-seatpost",
@@ -2424,7 +2918,10 @@
         "sp-suspension",
         "sp-offset"
       ],
-      "reason": "一體式座管（ISP）車架沒有可更換的座管，只能裁切座管帽高度"
+      "reason": "一體式座管（ISP）車架沒有可更換的座管，只能裁切座管帽高度",
+      "en": {
+        "reason": "Integrated seat mast (ISP) frames have no swappable seatpost; only the topper height can be cut"
+      }
     },
     {
       "id": "rotor-140-front",
@@ -2444,7 +2941,10 @@
       "disallow": [
         "rt-140"
       ],
-      "reason": "前叉為 160mm 專用碟煞座（Flat Mount 160），不能裝 140mm 前碟"
+      "reason": "前叉為 160mm 專用碟煞座（Flat Mount 160），不能裝 140mm 前碟",
+      "en": {
+        "reason": "The fork has a 160mm-only brake mount (Flat Mount 160) and cannot take a 140mm front rotor"
+      }
     },
     {
       "id": "tubeless-tire",
@@ -2457,7 +2957,10 @@
       "disallow": [
         "tube-tubeless"
       ],
-      "reason": "入門鋼絲胎不支援無內胎，請改用無內胎相容外胎"
+      "reason": "入門鋼絲胎不支援無內胎，請改用無內胎相容外胎",
+      "en": {
+        "reason": "Entry-level wire-bead tires are not tubeless-ready; choose a tubeless-compatible tire"
+      }
     },
     {
       "id": "bottle-mounts",
@@ -2472,7 +2975,10 @@
         "bt-2",
         "bt-2aero"
       ],
-      "reason": "此車架只有一組水壺架鎖點（下管為整合收納盒或沒有座管）"
+      "reason": "此車架只有一組水壺架鎖點（下管為整合收納盒或沒有座管）",
+      "en": {
+        "reason": "This frame has only one set of bottle mounts (integrated down-tube storage or no seat tube)"
+      }
     },
     {
       "id": "bottle-none",
@@ -2485,7 +2991,10 @@
       "disallow": [
         "bt-1"
       ],
-      "reason": "沒有座管、下管為整合收納盒，車架上沒有水壺架鎖點（可用坐墊後方壺架）"
+      "reason": "沒有座管、下管為整合收納盒，車架上沒有水壺架鎖點（可用坐墊後方壺架）",
+      "en": {
+        "reason": "No seat tube and integrated down-tube storage: the frame has no bottle mounts (use a behind-saddle mount)"
+      }
     },
     {
       "id": "riser-tt-only",
@@ -2505,7 +3014,10 @@
         "riser-40",
         "riser-80"
       ],
-      "reason": "堆高只適用三鐵休息把"
+      "reason": "堆高只適用三鐵休息把",
+      "en": {
+        "reason": "Risers only apply to triathlon aerobars"
+      }
     }
   ],
   "tireWidths": [
@@ -2541,23 +3053,38 @@
     {
       "id": "main",
       "name": "主要零件",
-      "open": true
+      "open": true,
+      "en": {
+        "name": "Main parts"
+      }
     },
     {
       "id": "perf",
-      "name": "性能 / 傳動"
+      "name": "性能 / 傳動",
+      "en": {
+        "name": "Performance / drivetrain"
+      }
     },
     {
       "id": "fit",
-      "name": "Fit / 操控"
+      "name": "Fit / 操控",
+      "en": {
+        "name": "Fit / handling"
+      }
     },
     {
       "id": "brake",
-      "name": "煞車 / 輪胎"
+      "name": "煞車 / 輪胎",
+      "en": {
+        "name": "Brakes / tires"
+      }
     },
     {
       "id": "acc",
-      "name": "配件"
+      "name": "配件",
+      "en": {
+        "name": "Accessories"
+      }
     }
   ]
 }

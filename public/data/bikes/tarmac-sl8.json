@@ -7,6 +7,7 @@
   "modelFile": null,
   "basePrice": 178000,
   "priceRef": "Specialized 台灣官網 S-Works Tarmac SL8 車架組 NT$178,000",
+  "en": {"type": "All-round race", "priceRef": "Specialized Taiwan website S-Works Tarmac SL8 frameset NT$178,000"},
   "frameWeight": 1165,
   "tireClearance": 32,
   "approx": true,

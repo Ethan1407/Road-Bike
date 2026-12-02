@@ -8,6 +8,7 @@
   "modelFile": null,
   "basePrice": 176000,
   "priceRef": "台灣無公開車架組價；美國經銷 US$5,499.99，以 1 USD≈32 NTD 換算",
+  "en": { "type": "Triathlon / TT", "priceRef": "No public Taiwan frameset price; US dealers US$5,499.99, converted at 1 USD ≈ 32 TWD" },
   "frameWeight": 1750,
   "tireClearance": 30,
   "approx": true,
@@ -45,7 +46,10 @@
     "integratedCockpit": true,
     "asymmetric": false,
     "tri": true,
-    "storage": true
+    "storage": true,
+    "sculptFlanks": {
+      "depth": 0.004
+    }
   },
   "colors": [
     {

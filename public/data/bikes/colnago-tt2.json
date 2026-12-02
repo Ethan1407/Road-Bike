@@ -1,0 +1,83 @@
+{
+  "id": "colnago-tt2",
+  "brand": "Colnago",
+  "model": "TT2",
+  "year": 2025,
+  "type": "計時（UCI）",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 296000,
+  "priceRef": "TT2 車架組無公開台灣價；依歐美售價約 US$9,000 估算",
+  "en": {
+    "type": "Time trial (UCI)",
+    "priceRef": "No public Taiwan price for the TT2 frameset; estimated from approx. US$9,000 overseas"
+  },
+  "frameWeight": 1650,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 500, "reach": 400, "headAngle": 72.5, "seatAngle": 78, "seatTube": 440, "topTube": 502, "chainstay": 400, "wheelbase": 982, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 158, "heightMax": 169, "inseamMin": 73, "inseamMax": 79 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 525, "reach": 415, "headAngle": 72.5, "seatAngle": 78, "seatTube": 462, "topTube": 522, "chainstay": 400, "wheelbase": 1005, "bbDrop": 70, "forkRake": 50, "headTube": 95 },
+      "rider": { "heightMin": 170, "heightMax": 180, "inseamMin": 80, "inseamMax": 85 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 550, "reach": 430, "headAngle": 72.5, "seatAngle": 78, "seatTube": 484, "topTube": 543, "chainstay": 400, "wheelbase": 1028, "bbDrop": 70, "forkRake": 50, "headTube": 120 },
+      "rider": { "heightMin": 181, "heightMax": 192, "inseamMin": 86, "inseamMax": 90 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": false,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "UAE Team",
+      "primary": "#F2F2F2",
+      "secondary": "#161616",
+      "pattern": "fade",
+      "metallic": 0.25
+    },
+    {
+      "name": "Gold",
+      "primary": "#B8954A",
+      "secondary": "#3A2E14",
+      "pattern": "fade",
+      "metallic": 0.7
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 3,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "disc",
+    "cockpit": "tt-mantis",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

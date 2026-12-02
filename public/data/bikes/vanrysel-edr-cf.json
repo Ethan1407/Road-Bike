@@ -1,0 +1,89 @@
+{
+  "id": "vanrysel-edr-cf",
+  "brand": "Van Rysel",
+  "model": "EDR CF Ultra",
+  "year": 2025,
+  "type": "長途耐力",
+  "modelFile": null,
+  "basePrice": 80000,
+  "priceRef": "整車歐洲售價低於 €3,500（車架 830g）；車架組依整車扣除零件估算",
+  "en": {
+    "type": "Endurance",
+    "priceRef": "Complete bikes under €3,500 in Europe (830g frame); frameset estimated by subtracting parts"
+  },
+  "frameWeight": 830,
+  "tireClearance": 35,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 545, "reach": 370, "headAngle": 71, "seatAngle": 74, "seatTube": 491, "topTube": 521, "chainstay": 408, "wheelbase": 984, "bbDrop": 72, "forkRake": 47, "headTube": 140 },
+      "rider": { "heightMin": 157, "heightMax": 167, "inseamMin": 73, "inseamMax": 78 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 565, "reach": 377, "headAngle": 71.5, "seatAngle": 73.5, "seatTube": 509, "topTube": 538, "chainstay": 408, "wheelbase": 993, "bbDrop": 72, "forkRake": 47, "headTube": 160 },
+      "rider": { "heightMin": 168, "heightMax": 175, "inseamMin": 79, "inseamMax": 82 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 585, "reach": 384, "headAngle": 72, "seatAngle": 73.5, "seatTube": 527, "topTube": 551, "chainstay": 408, "wheelbase": 999, "bbDrop": 72, "forkRake": 44, "headTube": 180 },
+      "rider": { "heightMin": 176, "heightMax": 183, "inseamMin": 83, "inseamMax": 86 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 605, "reach": 390, "headAngle": 72.5, "seatAngle": 73, "seatTube": 545, "topTube": 569, "chainstay": 408, "wheelbase": 1006, "bbDrop": 72, "forkRake": 44, "headTube": 200 },
+      "rider": { "heightMin": 184, "heightMax": 191, "inseamMin": 87, "inseamMax": 90 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 625, "reach": 397, "headAngle": 73, "seatAngle": 73, "seatTube": 563, "topTube": 582, "chainstay": 408, "wheelbase": 1014, "bbDrop": 72, "forkRake": 44, "headTube": 220 },
+      "rider": { "heightMin": 192, "heightMax": 201, "inseamMin": 91, "inseamMax": 94 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 50,
+    "topTubeWidth": 32,
+    "seatstayDrop": 0.7,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": false,
+    "slimStays": true,
+    "depthScale": 0.85
+  },
+  "colors": [
+    {
+      "name": "Night Blue",
+      "primary": "#1A2540",
+      "secondary": "#0A0F1C",
+      "pattern": "fade",
+      "metallic": 0.4
+    },
+    {
+      "name": "Ice White",
+      "primary": "#EEEDEA",
+      "secondary": "#9A9C9F",
+      "pattern": "fade",
+      "metallic": 0.2
+    }
+  ],
+  "stats": {
+    "aero": 4,
+    "comfort": 8,
+    "climbing": 8
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c35",
+    "cockpit": "split",
+    "tires": "gp5000",
+    "saddle": "standard",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 30
+}

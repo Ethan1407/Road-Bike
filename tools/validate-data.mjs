@@ -76,6 +76,17 @@ for (const r of parts.rules ?? []) {
   for (const id of r.when?.bike ?? []) if (!bikes.some(([, b]) => b.id === id)) err('parts.json', `規則 ${r.id} 引用的車款不存在：${id}`);
 }
 
+// ---- 英文版：中文顯示欄位都要有 en 對照（例：{ "name": "短鼻款", "en": { "name": "Short-nose" } }）----
+const CJK = /[一-鿿]/, I18N_FIELDS = ['name', 'spec', 'priceRef', 'reason', 'type', 'label'];
+const needEn = (file, o, where = '') => {
+  if (Array.isArray(o)) return o.forEach((x, i) => needEn(file, x, `${where}[${i}]`));
+  if (!o || typeof o !== 'object') return;
+  for (const f of I18N_FIELDS) if (typeof o[f] === 'string' && CJK.test(o[f]) && !(o.en?.[f] && !CJK.test(o.en[f]))) err(file, `${where || '(root)'}${o.id ? `(${o.id})` : ''}.${f} 缺少英文 en.${f}`);
+  for (const [k, v] of Object.entries(o)) if (k !== 'en') needEn(file, v, `${where}.${k}`);
+};
+needEn('parts.json', parts); needEn('finishes.json', finishes); needEn('templates.json', templates);
+for (const [f, b] of bikes) needEn(f, b);
+
 // ---- 重新產生車款清單 ----
 if (!errors.length) {
   const index = { finishes, bikes: DATA.bikes.map(indexEntry) };

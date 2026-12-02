@@ -1,6 +1,7 @@
 // 自訂車款：使用者輸入型號 → 依關鍵字選原型（templates.json）→ 依名稱做可重現的小幅變化 → 程式生成 3D 車架
 // 無法取得真實外型或幾何，產生的是「同類型車的推估」，UI 會清楚標示。
 import { DATA, addBikeResolver, bikeById, registerBike } from './logic/data.js';
+import { t } from './i18n.js';
 
 // 推估模板（public/data/templates.json）由 dataLoader 載入；尚未載入時不產生自訂車款
 const T = () => DATA.templates;
@@ -61,9 +62,9 @@ export function generateBike(rawName) {
   return {
     id: PREFIX + slug,
     custom: true,
-    brand: brand ?? '自訂',
+    brand: brand ?? t('自訂'),
     model,
-    type: `${a.label}（推估）`,
+    type: t('{type}（推估）', { type: a.label }),
     ...(a.kind ? { kind: a.kind } : {}),
     archetype: a.id,
     modelFile: null,

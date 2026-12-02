@@ -1,0 +1,94 @@
+{
+  "id": "cervelo-caledonia5",
+  "brand": "Cervélo",
+  "model": "Caledonia-5",
+  "year": 2024,
+  "type": "長途耐力",
+  "modelFile": null,
+  "basePrice": 148000,
+  "priceRef": "美國建議售價 Caledonia-5 車架組 US$4,500，以 1 USD≈32.9 NTD 換算",
+  "en": {
+    "type": "Endurance",
+    "priceRef": "US MSRP Caledonia-5 frameset US$4,500, converted at 1 USD ≈ 32.9 TWD"
+  },
+  "frameWeight": 1150,
+  "tireClearance": 34,
+  "approx": true,
+  "defaultSize": "56",
+  "sizes": [
+    {
+      "label": "48",
+      "geometry": { "stack": 530, "reach": 362, "headAngle": 70.5, "seatAngle": 74, "seatTube": 477, "topTube": 508, "chainstay": 408, "wheelbase": 976, "bbDrop": 72, "forkRake": 47, "headTube": 125 },
+      "rider": { "heightMin": 149, "heightMax": 159, "inseamMin": 69, "inseamMax": 75 }
+    },
+    {
+      "label": "51",
+      "geometry": { "stack": 548, "reach": 370, "headAngle": 71.3, "seatAngle": 74, "seatTube": 493, "topTube": 521, "chainstay": 408, "wheelbase": 982, "bbDrop": 72, "forkRake": 47, "headTube": 143 },
+      "rider": { "heightMin": 160, "heightMax": 167, "inseamMin": 76, "inseamMax": 78 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 567, "reach": 377, "headAngle": 72, "seatAngle": 73.5, "seatTube": 510, "topTube": 539, "chainstay": 408, "wheelbase": 986, "bbDrop": 72, "forkRake": 44, "headTube": 162 },
+      "rider": { "heightMin": 168, "heightMax": 175, "inseamMin": 79, "inseamMax": 82 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 588, "reach": 383, "headAngle": 72.5, "seatAngle": 73.5, "seatTube": 529, "topTube": 551, "chainstay": 408, "wheelbase": 993, "bbDrop": 72, "forkRake": 44, "headTube": 183 },
+      "rider": { "heightMin": 176, "heightMax": 184, "inseamMin": 83, "inseamMax": 86 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 610, "reach": 390, "headAngle": 73, "seatAngle": 73, "seatTube": 549, "topTube": 570, "chainstay": 408, "wheelbase": 1002, "bbDrop": 72, "forkRake": 44, "headTube": 205 },
+      "rider": { "heightMin": 185, "heightMax": 192, "inseamMin": 87, "inseamMax": 90 }
+    },
+    {
+      "label": "61",
+      "geometry": { "stack": 632, "reach": 397, "headAngle": 73, "seatAngle": 73, "seatTube": 569, "topTube": 584, "chainstay": 408, "wheelbase": 1016, "bbDrop": 72, "forkRake": 44, "headTube": 227 },
+      "rider": { "heightMin": 193, "heightMax": 202, "inseamMin": 91, "inseamMax": 95 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "round",
+    "downTubeWidth": 50,
+    "topTubeWidth": 32,
+    "seatstayDrop": 0.7,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": false,
+    "asymmetric": false,
+    "slimStays": true,
+    "depthScale": 0.85
+  },
+  "colors": [
+    {
+      "name": "Sapphire",
+      "primary": "#1F3B6E",
+      "secondary": "#0D1830",
+      "pattern": "fade",
+      "metallic": 0.5
+    },
+    {
+      "name": "Pebble",
+      "primary": "#C9C2B4",
+      "secondary": "#8A8172",
+      "pattern": "fade",
+      "metallic": 0.2
+    }
+  ],
+  "stats": {
+    "aero": 5,
+    "comfort": 8,
+    "climbing": 6
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "c35",
+    "cockpit": "split",
+    "tires": "gp5000",
+    "saddle": "standard",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 30
+}

@@ -1,0 +1,88 @@
+{
+  "id": "trinity-adv-pro",
+  "brand": "Giant",
+  "model": "Trinity Advanced Pro",
+  "year": 2022,
+  "type": "三鐵 / 計時",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 132000,
+  "priceRef": "上一代 Trinity Advanced Pro 車架組原價 US$4,000（美國官網），換算估計",
+  "en": {
+    "type": "Triathlon / TT",
+    "priceRef": "Previous-generation Trinity Advanced Pro frameset originally US$4,000 (Giant US), converted estimate"
+  },
+  "frameWeight": 1850,
+  "tireClearance": 28,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "S",
+      "geometry": { "stack": 500, "reach": 410, "headAngle": 72.5, "seatAngle": 78, "seatTube": 440, "topTube": 512, "chainstay": 405, "wheelbase": 997, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 162, "heightMax": 173, "inseamMin": 75, "inseamMax": 81 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 520, "reach": 425, "headAngle": 73, "seatAngle": 78, "seatTube": 458, "topTube": 531, "chainstay": 405, "wheelbase": 1014, "bbDrop": 70, "forkRake": 50, "headTube": 90 },
+      "rider": { "heightMin": 174, "heightMax": 183, "inseamMin": 82, "inseamMax": 86 }
+    },
+    {
+      "label": "ML",
+      "geometry": { "stack": 540, "reach": 440, "headAngle": 73, "seatAngle": 78, "seatTube": 475, "topTube": 551, "chainstay": 405, "wheelbase": 1035, "bbDrop": 70, "forkRake": 50, "headTube": 110 },
+      "rider": { "heightMin": 184, "heightMax": 193, "inseamMin": 87, "inseamMax": 91 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 560, "reach": 455, "headAngle": 73.5, "seatAngle": 78, "seatTube": 493, "topTube": 570, "chainstay": 405, "wheelbase": 1051, "bbDrop": 70, "forkRake": 50, "headTube": 130 },
+      "rider": { "heightMin": 194, "heightMax": 205, "inseamMin": 92, "inseamMax": 96 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": true,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "Black",
+      "primary": "#141416",
+      "secondary": "#2A2A2E",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Gloss Red",
+      "primary": "#A8161E",
+      "secondary": "#2A0608",
+      "pattern": "fade",
+      "metallic": 0.4
+    }
+  ],
+  "stats": {
+    "aero": 9,
+    "comfort": 4,
+    "climbing": 3
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "disc",
+    "cockpit": "tt-bar",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

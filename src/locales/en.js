@@ -1,0 +1,112 @@
+// 介面英文對照：鍵是程式裡 t('…') 的中文原文（或 index.html / compare.html 寫死的文字）
+// 新增 t('…') 後要在這裡補英文，否則 npm test（tests/i18n.test.js）會失敗
+export default {
+  // ---- 共用 ----
+  '空力': 'Aero', '舒適': 'Comfort', '爬坡': 'Climbing', '效率': 'Efficiency',
+  '尺寸': 'Size', '總價': 'Total', '整車重量': 'Bike weight', '車架組': 'Frameset', '車款': 'Bike',
+  '重試': 'Retry', '關閉': 'Close', '移除': 'Remove', '已複製': 'Copied', '已複製連結': 'Link copied',
+  '無法載入車款：{msg}': 'Could not load the bike: {msg}', '載入中…': 'Loading…',
+  '座管角': 'Seat angle', '頭管角': 'Head angle', '有效上管': 'Effective top tube', '座管長': 'Seat tube',
+  '頭管長': 'Head tube', '後下叉': 'Chainstay', '軸距': 'Wheelbase', '前叉偏移': 'Fork rake',
+  '語言': 'Language', '貨幣': 'Currency', '新台幣（資料原始幣別）': 'New Taiwan dollar (source currency of the data)',
+  '1 USD = {r} TWD（{d} 匯率）': '1 USD = {r} TWD (rate of {d})',
+  '1 USD ≈ {r} TWD（備用匯率，無法取得即時匯率）': '1 USD ≈ {r} TWD (fallback rate; live rate unavailable)',
+
+  // ---- 資料載入 ----
+  '{path}：伺服器回應 {status}': '{path}: server responded {status}',
+  '{path}：JSON 格式錯誤（{msg}）': '{path}: invalid JSON ({msg})',
+  '找不到車款「{id}」': 'Bike "{id}" not found',
+  '車款 id 格式不正確': 'Invalid bike id',
+  '資料載入失敗': 'Could not load data',
+  '可能是網路不穩或伺服器暫時無法連線。請檢查網路後再試一次。': 'The network may be unstable or the server temporarily unreachable. Check your connection and try again.',
+
+  // ---- 頁面（index.html / compare.html） ----
+  'BikeLab — 公路車 3D 選購模擬': 'BikeLab — 3D Road Bike Configurator',
+  'BikeLab — 車款比較': 'BikeLab — Compare Bikes',
+  '單車配置': 'Configure', '車款比較': 'Compare',
+  '分享組合': 'Share build', '複製這個連結分享組合：': 'Copy this link to share your build:',
+  '分享比較': 'Share comparison', '複製這個連結分享比較：': 'Copy this link to share the comparison:',
+  '車款選擇': 'Bike selection', '車款・尺寸・總結': 'Bike · Size · Summary',
+  '收合左欄': 'Collapse left panel', '展開左欄': 'Expand left panel', '收合右欄': 'Collapse right panel', '展開右欄': 'Expand right panel',
+  '車款卡片（階段 6）': 'Bike cards', '尺寸選擇＋推薦（階段 6）': 'Size selection', '總結卡（階段 6）': 'Summary', '零件面板（階段 6）': 'Parts panel',
+  '3D 預覽': '3D preview', '重設視角': 'Reset view', '⟲ 重設視角': '⟲ Reset view',
+  '車燈 開': 'Lights on', '車燈 關': 'Lights off', '聚焦：{name}　×': 'Focus: {name}  ×',
+  '拖曳旋轉・右鍵或 Shift＋拖曳平移・滾輪縮放・點零件可更換、點車架可換車款': 'Drag to rotate · Right-click or Shift+drag to pan · Scroll to zoom · Click a part to swap it, click the frame to change bikes',
+  '零件與總結': 'Parts and summary', '零件': 'Parts', '展開 / 收合零件面板': 'Expand / collapse the parts panel',
+  '價格與規格為參考值，實際以各品牌官方公告為準。本站與各品牌無任何合作關係，品牌名稱與商標屬各品牌所有。': 'Prices and specs are for reference only; official brand announcements prevail. This site is not affiliated with any brand; brand names and trademarks belong to their owners.',
+  '比較車款 A': 'Compare bike A', '比較車款 B': 'Compare bike B', '＋ 選擇車款': '＋ Choose bike', '選擇車款': 'Choose a bike',
+  '共用零件選擇': 'Shared parts selection', '正在編輯哪一台': 'Which bike is being edited',
+  '先在左右兩側各選一台車，就能在這裡替目前選取的那台換零件。': 'Pick a bike on each side first, then swap parts on the selected one here.',
+
+  // ---- 車款清單 ----
+  '公路車': 'Road', '三鐵 / 計時': 'Triathlon / TT', '車種': 'Bike type',
+  '搜尋或輸入車架型號': 'Search or enter a frame model',
+  '搜尋或輸入型號，例：Giant Propel': 'Search or enter a model, e.g. Giant Propel',
+  '搜尋或輸入型號，例：Felt IA': 'Search or enter a model, e.g. Felt IA',
+  '原廠車款': 'Official bikes', '自訂（程式推估）': 'Custom (estimated)',
+  '「{name}」有 {n} 台符合 →': '{n} matches in "{name}" →',
+  '＋ 產生「{name}」的 3D 車架': '＋ Generate a 3D frame for "{name}"',
+  '資料庫沒有這台：依名稱判斷為「{type}」類型，用程式推估外型、幾何與價格（非原廠資料）': 'Not in the database: from its name it looks like a "{type}" bike, so its shape, geometry and price are estimated (not official data)',
+  '找不到車款': 'No bikes found',
+  '程式推估車架・非原廠外型與數據': 'Estimated frame · not the official shape or data',
+  '自訂': 'Custom', '{type}（推估）': '{type} (estimated)',
+
+  // ---- 尺寸 ----
+  '模型外觀為近似比例': 'Model proportions are approximate',
+  '幫我推薦尺寸': 'Recommend my size', '身高': 'Height', '跨下長': 'Inseam', '選填': 'optional', '推薦': 'Recommend',
+  '請輸入 100–230 cm 之間的身高': 'Enter a height between 100 and 230 cm',
+  '你的身高超出這台車的尺寸範圍，最接近的是 <b>{a}</b>，建議到車店試騎或考慮其他車款。': 'Your height is outside this bike\'s size range. The closest is <b>{a}</b>; try one at a shop or consider another bike.',
+  '建議 <b>{a}</b> 或 <b>{b}</b>，你剛好落在兩個尺寸之間：': 'We suggest <b>{a}</b> or <b>{b}</b>. You fall between two sizes:',
+  '選小一號（{a}）→ 姿勢較競技、操控靈活': 'Size down ({a}) → racier position, nimbler handling',
+  '選大一號（{b}）→ 姿勢較舒適、直線穩定': 'Size up ({b}) → more comfortable position, steadier in a straight line',
+  '建議尺寸 <b>{a}</b>': 'Recommended size <b>{a}</b>',
+  '僅供參考，正式購買前建議進行專業 Fitting': 'For reference only; get a professional bike fit before buying',
+  '建議身高 {h1}–{h2} cm · 跨下長 {i1}–{i2} cm': 'Rider height {h1}–{h2} cm · inseam {i1}–{i2} cm',
+
+  // ---- 零件面板 ----
+  '指標不變': 'No change in ratings', '已選': 'Selected', '已改 {n} 項': '{n} changed', '{n} 類': '{n} categories',
+  '輪胎寬度': 'Tire width',
+  '大盤 {cr}T · 飛輪 {c0}-{c1}T · {sp} 速': 'Chainrings {cr}T · cassette {c0}-{c1}T · {sp}-speed',
+  '框高 {d}mm': '{d}mm rim depth', '碳纖維': 'carbon', '鋁合金': 'alloy', '後輪全封閉碟輪': 'full disc rear', '{n} 輻條': '{n} spokes',
+  '墊高 {h}mm': '{h}mm pad stack', '把寬 {w}mm · 龍頭 {s}mm': 'Bar {w}mm · stem {s}mm',
+  '光頭胎面': 'Slick tread', '細紋胎面': 'Fine-file tread', '黃皮胎側': 'tan sidewall', '黑色胎側': 'black sidewall',
+  '價格為前後一對': 'price is for a front/rear pair', '長 {l}mm · 寬 {w}mm': 'Length {l}mm · width {w}mm',
+  '整車售價通常不含卡踏': 'Complete bikes usually ship without pedals',
+  'SPD-SL 系統（黃色扣片）': 'SPD-SL system (yellow cleats)', 'Look Keo 系統（灰色扣片）': 'Look Keo system (grey cleats)', 'Speedplay 四孔扣片': 'Speedplay four-bolt cleats',
+  '內建功率計': 'built-in power meter', '整車通常不含車表': 'Complete bikes usually ship without a computer',
+  '{s} 吋螢幕': '{s}" screen', '側邊按鍵': 'side buttons', '正面按鍵': 'front buttons', '下方按鍵': 'bottom buttons', '正面＋下方按鍵': 'front + bottom buttons',
+  '前伸式車表座': 'out-front mount',
+
+  // ---- 總結 ----
+  '查看總覽・分享圖卡': 'Overview · share card',
+  '什麼是 Stack / Reach？': 'What are Stack / Reach?',
+  '<b>Stack</b>：五通（BB）中心到頭管頂端的<b>垂直</b>高度。越高 → 騎姿越直立、越舒適。': '<b>Stack</b>: the <b>vertical</b> distance from the bottom bracket center to the top of the head tube. Higher → more upright, more comfortable.',
+  '<b>Reach</b>：五通中心到頭管頂端的<b>水平</b>距離。越長 → 身體越前伸、越有競賽感。': '<b>Reach</b>: the <b>horizontal</b> distance from the bottom bracket center to the top of the head tube. Longer → more stretched out, racier.',
+  '不同品牌的「56」大小可能差很多，比較車架實際大小時看 Stack / Reach 最準。': 'A "56" can differ a lot between brands; Stack / Reach is the most reliable way to compare frame sizes.',
+  '價格明細': 'Price breakdown', '＋ 加入比較': '＋ Add to compare', '比較': 'Compare', '比較清單已滿': 'Compare list full',
+  '價格、重量皆為參考值（approx）': 'Prices and weights are approximate',
+  '程式推估價格': 'Estimated price', '（車架＋前叉＋座管）': ' (frame + fork + seatpost)', '合計': 'Total',
+  '組合比較': 'Compare builds', '幾何比較': 'Geometry comparison', '價差（B − A）': 'Price difference (B − A)', '重量差': 'Weight difference',
+  '目前組合': 'Current build', '套用此組合': 'Use this build', 'Stack Reach 比較圖': 'Stack / Reach comparison chart',
+
+  // ---- 總覽 ----
+  '騎快時受風阻影響的程度：深框輪、空力把、窄胎會加分': 'How much drag matters at speed: deep wheels, aero cockpits and narrow tires help',
+  '長時間騎乘的舒適度：寬胎、一般把手、減壓坐墊會加分': 'Comfort on long rides: wide tires, standard cockpits and relief saddles help',
+  '上坡的輕快程度：整車越輕、齒比越輕越有利': 'How easily it climbs: a lighter bike and easier gearing help',
+  '傳動與滾動阻力造成的損耗：陶瓷培林、加大導輪、打蠟鏈條、TPU 內胎或無內胎會加分': 'Drivetrain and rolling-resistance losses: ceramic bearings, oversized pulleys, waxed chains and TPU or tubeless help',
+  '最輕齒比（爬坡）': 'Easiest gear (climbing)', '最重齒比（極速）': 'Hardest gear (top speed)', '輪組框高': 'Rim depth', '（後碟輪）': ' (rear disc)',
+  '{cat}：{part}': '{cat}: {part}', '輪胎寬度改成 {w}': 'Change tire width to {w}',
+  '價格為參考值 · 用 BikeLab 組出你的車': 'Prices are approximate · build yours on BikeLab',
+  '尺寸 {s} · {c}': 'Size {s} · {c}',
+  '組合總覽': 'Build overview', '分享圖卡': 'Share card', '目前組合的 3D 預覽': '3D preview of the current build',
+  '想提升哪一項？': 'What do you want to improve?', '（1080 × 1350，適合 IG 貼文）': '(1080 × 1350, made for Instagram posts)',
+  '分享圖卡預覽': 'Share card preview', '分享…': 'Share…', '下載圖片': 'Download image', '複製組合連結': 'Copy build link',
+  '{stat}已經是滿分 10。': '{stat} is already at the maximum of 10.', '換上': 'Apply',
+  '目前的車架與組合已經沒有能再提升{stat}的相容零件。': 'No compatible parts can improve {stat} further on this frame and build.',
+  'BikeLab 組合': 'BikeLab build', '複製這個連結：': 'Copy this link:',
+
+  // ---- 比較頁 ----
+  '更換車款': 'Change bike', '＋ 選擇車款 {x}': '＋ Choose bike {x}', '程式推估': 'Estimated', '尚未選擇': 'Not chosen',
+  '數據比較': 'Numbers', '重量 (g)': 'Weight (g)',
+  '綠色＝B 較有利（較便宜、較輕、指標較高）；幾何沒有好壞，只標示差異。': 'Green = B is better (cheaper, lighter, higher rating); geometry has no better or worse, only differences are marked.',
+};

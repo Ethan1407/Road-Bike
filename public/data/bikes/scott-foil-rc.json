@@ -7,6 +7,7 @@
   "modelFile": null,
   "basePrice": 158000,
   "priceRef": "SCOTT 台灣官網 2025 Foil RC Ultimate 車架組 NT$158,000",
+  "en": { "type": "Aero race", "priceRef": "SCOTT Taiwan website 2025 Foil RC Ultimate frameset NT$158,000" },
   "frameWeight": 1200,
   "tireClearance": 30,
   "approx": true,
@@ -55,7 +56,10 @@
     "asymmetric": false,
     "depthScale": 1.1,
     "integratedClamp": true,
-    "integratedFork": true
+    "integratedFork": true,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
   },
   "colors": [
     {

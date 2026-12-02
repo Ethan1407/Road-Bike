@@ -1,0 +1,93 @@
+{
+  "id": "vanrysel-xcr-tri",
+  "brand": "Van Rysel",
+  "model": "XCR Tri",
+  "year": 2025,
+  "type": "三鐵 / 計時",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 130000,
+  "priceRef": "美國車行 XCR Tri Ultegra Di2 整車 US$8,499；車架組依整車扣除零件估算",
+  "en": {
+    "type": "Triathlon / TT",
+    "priceRef": "US retailer XCR Tri Ultegra Di2 complete bike US$8,499; frameset estimated by subtracting parts"
+  },
+  "frameWeight": 1850,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 490, "reach": 405, "headAngle": 72, "seatAngle": 79, "seatTube": 431, "topTube": 496, "chainstay": 422, "wheelbase": 1010, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 158, "heightMax": 168, "inseamMin": 73, "inseamMax": 79 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 505, "reach": 420, "headAngle": 72.5, "seatAngle": 79, "seatTube": 444, "topTube": 514, "chainstay": 422, "wheelbase": 1026, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 169, "heightMax": 178, "inseamMin": 80, "inseamMax": 84 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 525, "reach": 435, "headAngle": 73, "seatAngle": 79, "seatTube": 462, "topTube": 533, "chainstay": 422, "wheelbase": 1043, "bbDrop": 70, "forkRake": 50, "headTube": 95 },
+      "rider": { "heightMin": 179, "heightMax": 188, "inseamMin": 85, "inseamMax": 88 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 545, "reach": 450, "headAngle": 73, "seatAngle": 79, "seatTube": 480, "topTube": 552, "chainstay": 422, "wheelbase": 1064, "bbDrop": 70, "forkRake": 50, "headTube": 115 },
+      "rider": { "heightMin": 189, "heightMax": 199, "inseamMin": 89, "inseamMax": 94 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 565, "reach": 465, "headAngle": 73.5, "seatAngle": 79, "seatTube": 497, "topTube": 571, "chainstay": 422, "wheelbase": 1080, "bbDrop": 70, "forkRake": 50, "headTube": 135 },
+      "rider": { "heightMin": 200, "heightMax": 210, "inseamMin": 95, "inseamMax": 99 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": true,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "Black",
+      "primary": "#141416",
+      "secondary": "#2A2A2E",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Lava",
+      "primary": "#D9481E",
+      "secondary": "#3A1206",
+      "pattern": "fade",
+      "metallic": 0.4
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 4,
+    "climbing": 3
+  },
+  "defaultBuild": {
+    "groupset": "ultegra",
+    "wheels": "disc",
+    "cockpit": "tt-bar-hyd",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

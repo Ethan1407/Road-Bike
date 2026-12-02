@@ -646,3 +646,21 @@ body[data-model-approx] .size-approx { display: block; }
 .load-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px; border-radius: 10px; background: #2a1a14; color: #fff; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 .load-toast button { all: unset; cursor: pointer; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,.14); }
 .load-toast button:last-child { background: none; font-size: 18px; padding: 0 4px; }
+
+/* 語言／貨幣切換（導覽列） */
+.prefs { display: flex; gap: 8px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { all: unset; cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; padding: 4px 9px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.seg button:hover:not([aria-pressed="true"]) { color: var(--text); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 860px) { .nav-links { gap: 10px; } .prefs { gap: 6px; } .seg button { padding: 4px 7px; } }
+
+/* 車款清單：品牌分組（可收合） */
+.brand-group { border-top: 1px solid var(--line); padding-top: 6px; }
+.brand-group > summary { cursor: pointer; list-style: none; padding: 4px 0; }
+.brand-group > summary::-webkit-details-marker { display: none; }
+.brand-group > summary span:first-child::before { content: '▸'; display: inline-block; width: 12px; transition: transform .15s; }
+.brand-group[open] > summary span:first-child::before { transform: rotate(90deg); }
+.brand-group > summary:hover { color: var(--text); }
+.brand-group > .bike-list { padding-bottom: 6px; }

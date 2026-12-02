@@ -1,0 +1,92 @@
+{
+  "id": "colnago-y1rs",
+  "brand": "Colnago",
+  "model": "Y1Rs",
+  "year": 2024,
+  "type": "空力競賽",
+  "modelFile": null,
+  "basePrice": 230000,
+  "priceRef": "歐洲建議售價 Y1Rs 車架組約 €6,500，換算估計",
+  "en": {
+    "type": "Aero race",
+    "priceRef": "European MSRP Y1Rs frameset approx. €6,500, converted estimate"
+  },
+  "frameWeight": 1230,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 509, "reach": 375, "headAngle": 71.5, "seatAngle": 74.5, "seatTube": 458, "topTube": 511, "chainstay": 408, "wheelbase": 972, "bbDrop": 72, "forkRake": 47, "headTube": 104 },
+      "rider": { "heightMin": 153, "heightMax": 162, "inseamMin": 71, "inseamMax": 76 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 526, "reach": 382, "headAngle": 72, "seatAngle": 74, "seatTube": 473, "topTube": 527, "chainstay": 408, "wheelbase": 977, "bbDrop": 72, "forkRake": 44, "headTube": 121 },
+      "rider": { "heightMin": 163, "heightMax": 171, "inseamMin": 77, "inseamMax": 80 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 547, "reach": 390, "headAngle": 72.8, "seatAngle": 73.5, "seatTube": 492, "topTube": 546, "chainstay": 408, "wheelbase": 985, "bbDrop": 72, "forkRake": 44, "headTube": 142 },
+      "rider": { "heightMin": 172, "heightMax": 180, "inseamMin": 81, "inseamMax": 85 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 569, "reach": 397, "headAngle": 73, "seatAngle": 73.5, "seatTube": 512, "topTube": 560, "chainstay": 408, "wheelbase": 997, "bbDrop": 72, "forkRake": 44, "headTube": 164 },
+      "rider": { "heightMin": 181, "heightMax": 188, "inseamMin": 86, "inseamMax": 88 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 590, "reach": 405, "headAngle": 73.3, "seatAngle": 73, "seatTube": 531, "topTube": 579, "chainstay": 408, "wheelbase": 1008, "bbDrop": 72, "forkRake": 44, "headTube": 185 },
+      "rider": { "heightMin": 189, "heightMax": 199, "inseamMin": 89, "inseamMax": 94 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 58,
+    "topTubeWidth": 34,
+    "seatstayDrop": 0.55,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": true,
+    "integratedClamp": true,
+    "depthScale": 1.05,
+    "sculptFlanks": {
+      "depth": 0.003
+    }
+  },
+  "colors": [
+    {
+      "name": "UAE Team",
+      "primary": "#F2F2F2",
+      "secondary": "#161616",
+      "pattern": "fade",
+      "metallic": 0.25
+    },
+    {
+      "name": "Carbon Black",
+      "primary": "#1A1A1C",
+      "secondary": "#2A2A2E",
+      "pattern": "fade",
+      "metallic": 0.3
+    }
+  ],
+  "stats": {
+    "aero": 9,
+    "comfort": 4,
+    "climbing": 5
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "c65",
+    "cockpit": "integrated",
+    "tires": "gp5000",
+    "saddle": "short",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

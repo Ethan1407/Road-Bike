@@ -1,0 +1,93 @@
+{
+  "id": "cervelo-p-series",
+  "brand": "Cervélo",
+  "model": "P-Series",
+  "year": 2024,
+  "type": "三鐵 / 計時",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 99000,
+  "priceRef": "P-Series 只賣整車（105 版約 US$4,000），扣除零件估算車架組",
+  "en": {
+    "type": "Triathlon / TT",
+    "priceRef": "P-Series is sold complete only (105 build approx. US$4,000); frameset estimated by subtracting parts"
+  },
+  "frameWeight": 1900,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "54",
+  "sizes": [
+    {
+      "label": "48",
+      "geometry": { "stack": 485, "reach": 395, "headAngle": 72, "seatAngle": 78, "seatTube": 427, "topTube": 494, "chainstay": 405, "wheelbase": 981, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 152, "heightMax": 163, "inseamMin": 71, "inseamMax": 77 }
+    },
+    {
+      "label": "51",
+      "geometry": { "stack": 505, "reach": 408, "headAngle": 72.5, "seatAngle": 78, "seatTube": 444, "topTube": 511, "chainstay": 405, "wheelbase": 996, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 164, "heightMax": 173, "inseamMin": 78, "inseamMax": 81 }
+    },
+    {
+      "label": "54",
+      "geometry": { "stack": 525, "reach": 423, "headAngle": 73, "seatAngle": 78, "seatTube": 462, "topTube": 530, "chainstay": 405, "wheelbase": 1013, "bbDrop": 70, "forkRake": 50, "headTube": 95 },
+      "rider": { "heightMin": 174, "heightMax": 184, "inseamMin": 82, "inseamMax": 86 }
+    },
+    {
+      "label": "56",
+      "geometry": { "stack": 547, "reach": 438, "headAngle": 73, "seatAngle": 78, "seatTube": 481, "topTube": 550, "chainstay": 405, "wheelbase": 1035, "bbDrop": 70, "forkRake": 50, "headTube": 117 },
+      "rider": { "heightMin": 185, "heightMax": 194, "inseamMin": 87, "inseamMax": 91 }
+    },
+    {
+      "label": "58",
+      "geometry": { "stack": 569, "reach": 453, "headAngle": 73.5, "seatAngle": 78, "seatTube": 501, "topTube": 570, "chainstay": 405, "wheelbase": 1052, "bbDrop": 70, "forkRake": 50, "headTube": 139 },
+      "rider": { "heightMin": 195, "heightMax": 206, "inseamMin": 92, "inseamMax": 97 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": false,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "Black",
+      "primary": "#1A1A1C",
+      "secondary": "#34343A",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Blue",
+      "primary": "#2154A6",
+      "secondary": "#0E2350",
+      "pattern": "fade",
+      "metallic": 0.45
+    }
+  ],
+  "stats": {
+    "aero": 9,
+    "comfort": 5,
+    "climbing": 3
+  },
+  "defaultBuild": {
+    "groupset": "105di2",
+    "wheels": "c65",
+    "cockpit": "tt-bar",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r8000",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}

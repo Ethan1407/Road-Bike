@@ -8,6 +8,7 @@
   "modelFile": null,
   "basePrice": 212000,
   "priceRef": "台灣代理 KLIGHT P5 車架組 MY26 建議售價 NT$212,000",
+  "en": { "type": "Triathlon / TT", "priceRef": "Taiwan distributor P5 frameset MY26 MSRP NT$212,000" },
   "frameWeight": 1650,
   "tireClearance": 30,
   "approx": true,
@@ -49,7 +50,10 @@
     "wavyForks": false,
     "integratedCockpit": true,
     "asymmetric": false,
-    "tri": true
+    "tri": true,
+    "sculptFlanks": {
+      "depth": 0.004
+    }
   },
   "colors": [
     {

@@ -23,6 +23,7 @@ export const indexEntry = (b) => ({
   id: b.id, brand: b.brand, model: b.model, type: b.type, ...(b.kind ? { kind: b.kind } : {}), ...(b.custom ? { custom: true } : {}),
   basePrice: b.basePrice, defaultSize: b.defaultSize, sizes: b.sizes.map((z) => z.label),
   color: b.colors?.[0]?.primary, color2: b.colors?.[0]?.secondary,
+  ...(b.en?.type ? { en: { type: b.en.type } } : {}),   // 英文介面用（dataLoader 的 localize 套用）
 });
 
 const resolvers = [];

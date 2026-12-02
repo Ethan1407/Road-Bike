@@ -1,0 +1,93 @@
+{
+  "id": "shiv-tt-disc",
+  "brand": "Specialized",
+  "model": "S-Works Shiv TT Disc",
+  "year": 2022,
+  "type": "計時（UCI）",
+  "kind": "tri",
+  "modelFile": null,
+  "basePrice": 189000,
+  "priceRef": "Specialized 台灣官網 S-Works Shiv TT Disc Module NT$189,000",
+  "en": {
+    "type": "Time trial (UCI)",
+    "priceRef": "Specialized Taiwan website S-Works Shiv TT Disc Module NT$189,000"
+  },
+  "frameWeight": 1750,
+  "tireClearance": 30,
+  "approx": true,
+  "defaultSize": "M",
+  "sizes": [
+    {
+      "label": "XS",
+      "geometry": { "stack": 495, "reach": 395, "headAngle": 72, "seatAngle": 77, "seatTube": 436, "topTube": 505, "chainstay": 405, "wheelbase": 985, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 154, "heightMax": 165, "inseamMin": 72, "inseamMax": 78 }
+    },
+    {
+      "label": "S",
+      "geometry": { "stack": 510, "reach": 410, "headAngle": 72.5, "seatAngle": 77, "seatTube": 449, "topTube": 523, "chainstay": 405, "wheelbase": 1000, "bbDrop": 70, "forkRake": 50, "headTube": 80 },
+      "rider": { "heightMin": 166, "heightMax": 175, "inseamMin": 79, "inseamMax": 82 }
+    },
+    {
+      "label": "M",
+      "geometry": { "stack": 530, "reach": 425, "headAngle": 73, "seatAngle": 77, "seatTube": 466, "topTube": 543, "chainstay": 405, "wheelbase": 1017, "bbDrop": 70, "forkRake": 50, "headTube": 100 },
+      "rider": { "heightMin": 176, "heightMax": 185, "inseamMin": 83, "inseamMax": 87 }
+    },
+    {
+      "label": "L",
+      "geometry": { "stack": 550, "reach": 440, "headAngle": 73, "seatAngle": 77, "seatTube": 484, "topTube": 562, "chainstay": 405, "wheelbase": 1038, "bbDrop": 70, "forkRake": 50, "headTube": 120 },
+      "rider": { "heightMin": 186, "heightMax": 196, "inseamMin": 88, "inseamMax": 92 }
+    },
+    {
+      "label": "XL",
+      "geometry": { "stack": 575, "reach": 455, "headAngle": 73.5, "seatAngle": 77, "seatTube": 506, "topTube": 583, "chainstay": 405, "wheelbase": 1056, "bbDrop": 70, "forkRake": 50, "headTube": 145 },
+      "rider": { "heightMin": 197, "heightMax": 208, "inseamMin": 93, "inseamMax": 98 }
+    }
+  ],
+  "shape": {
+    "tubeProfile": "aero",
+    "downTubeWidth": 62,
+    "topTubeWidth": 38,
+    "seatstayDrop": 0.4,
+    "droppedSeatstay": true,
+    "seatTubeCutout": false,
+    "wavyForks": false,
+    "integratedCockpit": true,
+    "asymmetric": false,
+    "tri": true,
+    "storage": false,
+    "sculptFlanks": {
+      "depth": 0.0035
+    }
+  },
+  "colors": [
+    {
+      "name": "Gloss Carbon",
+      "primary": "#1F1F22",
+      "secondary": "#0E0E10",
+      "pattern": "fade",
+      "metallic": 0.3
+    },
+    {
+      "name": "Team White",
+      "primary": "#EFEFEC",
+      "secondary": "#1A1A1C",
+      "pattern": "fade",
+      "metallic": 0.2
+    }
+  ],
+  "stats": {
+    "aero": 10,
+    "comfort": 3,
+    "climbing": 4
+  },
+  "defaultBuild": {
+    "groupset": "duraace",
+    "wheels": "disc",
+    "cockpit": "tt-ski",
+    "tires": "gp5000",
+    "saddle": "tri-saddle",
+    "pedals": "pd-r9100",
+    "computer": "no-computer"
+  },
+  "defaultTireWidth": 28
+}
