@@ -152,12 +152,11 @@ export function createOverview({ capture, store = mainStore }) {
           <span class="mono"><em class="good">${STAT_LABELS[stat]} +${r.d}</em>${r.side.map(([k, v]) => ` · <em class="${v > 0 ? 'good' : 'bad'}">${STAT_LABELS[k]} ${v > 0 ? '+' : '−'}${Math.abs(v)}</em>`).join('')} · ${signed(r.dPrice)}${r.dPrice ? '' : ''}</span></div>
           <button class="cmp-add" data-apply="${i}">換上</button></li>`).join('')
       : `<li class="muted">目前的車架與組合已經沒有能再提升${STAT_LABELS[stat]}的相容零件。</li>`;
-    dlg.querySelector('.ov-rec-list').dataset.stat = stat;
     dlg.querySelector('.price-list').innerHTML = priceRows(sum, s);
   };
   dlg.addEventListener('click', async (e) => {
     if (e.target === dlg || e.target.closest('.cmp-close')) { dlg.close(); return; }
-    const t = e.target.closest('[data-stat]');
+    const t = e.target.closest('.ov-rec-tabs [data-stat]'); // 只認分頁按鈕（避免點到清單裡的「換上」被當成切換分頁）
     if (t) { stat = t.dataset.stat; render(); return; }
     const a = e.target.closest('[data-apply]');
     if (a) {

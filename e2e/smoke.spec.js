@@ -56,3 +56,14 @@ test('單一車款載入失敗時顯示提示，可重試', async ({ page }) => 
   await page.locator('.load-toast button', { hasText: '重試' }).click();
   await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/^#dogma-f\//);
 });
+
+test('總覽的「換上」會真的換零件', async ({ page }) => {
+  await page.goto('/#tarmac-sl8/56');
+  await expect(page.locator('.sum-price-num')).toContainText('NT$');
+  await page.locator('.sum-overview').click();
+  const before = await page.evaluate(() => location.hash);
+  const btn = page.locator('.ov-rec-list [data-apply]').first();
+  await expect(btn).toBeVisible();
+  await btn.click();
+  await expect.poll(() => page.evaluate(() => location.hash)).not.toBe(before);
+});
