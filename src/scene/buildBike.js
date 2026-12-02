@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { getCarbonTextures } from './textures.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { getCarbonTextures, CARBON_TILE_M } from './textures.js';
 import { sweep, shaped, lerp, metalMaterial, PART_BUILDERS, buildShifters, buildShoes, buildComputer, buildLights, tireOuterR, mergeByMaterial, CRANK_PHI, CRANK_LEN, BEAD_R } from './parts.js';
 import { reducedMotion, requestRender } from './setupScene.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -216,7 +217,7 @@ function buildProceduralFrame(bike, size, mats) {
   }
 
   // ---- 後上叉、後下叉（左右各一）----
-  const wave = s.wavyForks ? (s.onda ? 0.013 : 0.006) : 0; // Onda：明顯的 S 形波浪
+  const wave = s.wavyForks ? (s.onda ? (s.ondaAmp ?? 0.013) : 0.006) : 0; // Onda：明顯的 S 形波浪（ondaAmp 調幅度，與 Blender 腳本共用）
   for (const side of [1, -1]) {
     const heavy = (s.asymmetric && side === DRIVE ? 1.22 : 1) * (s.beam ? 1.35 : 1); // Beam 車只靠後下叉撐住後輪
     const zs = (z) => V(0, 0, z * side);
@@ -270,7 +271,7 @@ function buildProceduralFrame(bike, size, mats) {
     const tip = p.front.clone().add(V(0, 0, side * 0.054));
     const a = crown.clone().add(V(0, 0, side * 0.012));
     const pts = s.wavyForks
-      ? (s.onda ? shaped(a, tip, [[0.12, 0], [0.36, 0.013], [0.64, -0.012], [0.87, 0.006]]) : shaped(a, tip, [[0.12, 0], [0.4, 0.005], [0.68, -0.004], [0.88, 0.002]]))
+      ? (s.onda ? shaped(a, tip, [[0.12, 0], [0.36, 0.013 * (s.ondaAmp ?? 0.013) / 0.013], [0.64, -0.012 * (s.ondaAmp ?? 0.013) / 0.013], [0.87, 0.006 * (s.ondaAmp ?? 0.013) / 0.013]]) : shaped(a, tip, [[0.12, 0], [0.4, 0.005], [0.68, -0.004], [0.88, 0.002]]))
       : shaped(a, tip, [[0.12, 0], [0.55, -0.004], [0.85, 0.002]]);
     pts.forEach((q, i) => { if (i > 0 && i < pts.length - 1) q.z = side * (i === 1 ? 0.03 : lerp(0.042, 0.054, (i - 1) / (pts.length - 2))); });
     add(sweep(pts, { profile: aero ? 'aero' : 'round', depth: s.tri ? [0.078, 0.054, 0.032] : aero ? [0.05, 0.034, 0.022] : [0.042, 0.028, 0.02], width: [0.03, 0.02, 0.014], seg: 56, flare: { start: [1.3, 0.16], end: [1.25, 0.1] } }));
@@ -390,6 +391,82 @@ async function buildModelFrame(bike, size, mats) {
   wrap.add(root);
   return { frame: wrap, points: p, modelSlots: slots, fromModel: true };
 }
+
+/* =====================================================================
+ * 預先建好的車架模型（Blender，tools/blender/build_frame.py）：public/models/frames/<id>/<size>.glb
+ * manifest.json 列出有哪些車款／尺寸；沒有就退回程式生成。座標與程式生成相同（BB 原點、公尺）。
+ * ===================================================================== */
+const frameLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+let manifestP = null;
+function frameManifest() {
+  manifestP ??= fetch(`${import.meta.env.BASE_URL}models/frames/manifest.json`)
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch((e) => { console.warn('[BikeLab] 讀不到車架模型清單，全部改用程式生成', e.message); return {}; });
+  return manifestP;
+}
+async function hasFrameModel(bike, size) {
+  if (bike.custom) return false;
+  return ((await frameManifest())[bike.id] ?? []).includes(size.label);
+}
+/** 載入 glb 車架：套上網頁的車漆材質（漸層／裸碳）＋模型烘焙的 AO 貼圖；輪軸等金屬小零件仍用程式生成 */
+async function loadFrameModel(bike, size, mats) {
+  const url = `${import.meta.env.BASE_URL}models/frames/${bike.id}/${encodeURIComponent(size.label)}.glb`;
+  const gltf = await frameLoader.loadAsync(url);
+  let src = null;
+  gltf.scene.traverse((o) => { if (o.isMesh && !src) src = o; });
+  if (!src) throw new Error(`${url} 裡沒有網格`);
+  // Meshopt 量化：座標存成整數、還原用的縮放／位移放在節點上 → 轉回 float 並套用節點變換（才能和其他零件合併、計算）
+  gltf.scene.updateMatrixWorld(true);
+  const geo = new THREE.BufferGeometry();
+  for (const [name, attr] of Object.entries(src.geometry.attributes)) {
+    const arr = new Float32Array(attr.count * attr.itemSize);
+    for (let i = 0; i < attr.count; i++) for (let c = 0; c < attr.itemSize; c++) arr[i * attr.itemSize + c] = attr.getComponent(i, c);
+    geo.setAttribute(name, new THREE.BufferAttribute(arr, attr.itemSize));
+  }
+  geo.setIndex(src.geometry.index ? Array.from(src.geometry.index.array) : null);
+  geo.applyMatrix4(src.matrixWorld);
+  src.geometry.dispose();
+  const ao = src.material?.aoMap ?? null;
+  // UV：模型的 UV 是 0–1 的展開（給 AO 用，放到第二組 uv1）；碳纖維紋路需要以公尺計的 UV → 依 uvMeters 縮放第一組
+  const uvMeters = src.userData?.uvMeters ?? gltf.scene.userData?.uvMeters ?? 1;
+  if (geo.attributes.uv) {
+    geo.setAttribute('uv1', geo.attributes.uv.clone());
+    const uv = geo.attributes.uv, k = uvMeters / CARBON_TILE_M;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * k, uv.getY(i) * k);
+  }
+  if (ao) { ao.channel = 1; mats.frame.aoMap = ao; mats.frame.aoMapIntensity = 0.6; } // AO 只加深凹處與接縫，不讓整台車變暗
+  src.material?.dispose();
+  const frame = new THREE.Group();
+  frame.name = 'frame';
+  const mesh = new THREE.Mesh(geo, mats.frame);
+  mesh.castShadow = true;
+  frame.add(mesh);
+  mats.paintMeshes = [mesh];
+  const p = computePoints(size);
+  addFrameHardware(frame, p, bike.shape, mats);
+  mergeByMaterial(frame);
+  mats.paintMeshes = frame.children.filter((m) => m.material === mats.frame);
+  return { frame, points: p, ao };
+}
+/** 模型車架上的金屬小零件：前後輪軸、貫通軸把手、頭管墊圈（程式生成，與程式生成車架相同） */
+function addFrameHardware(frame, p, s, mats) {
+  const spacer = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.02, 0.025, 28), s.integratedCockpit ? mats.frame : mats.accent);
+  spacer.position.copy(p.htTop).addScaledVector(p.steer, -0.0125);
+  spacer.rotation.z = -(Math.PI / 2 - p.ha);
+  frame.add(spacer);
+  const axleMat = metalMaterial('#2a2a2a', 0.35);
+  for (const [pt, w] of [[p.rear, 0.15], [p.front, 0.12]]) {
+    const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, w, 12), axleMat);
+    axle.rotation.x = Math.PI / 2; axle.position.copy(pt);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.006, 20), axleMat);
+    cap.rotation.x = Math.PI / 2; cap.position.copy(pt).add(V(0, 0, -w / 2 - 0.002));
+    const lever = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.008, 0.005, 2, 0.002), axleMat);
+    lever.position.copy(pt).add(V(-0.022, 0.006, -w / 2 - 0.005)); lever.rotation.z = 0.25;
+    frame.add(axle, cap, lever);
+  }
+  frame.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+}
+const FRAME_AO = new Map(); // 快取 key → AO 貼圖（快取命中時補回材質）
 
 /* =====================================================================
  * 聚焦：被選零件保持原色，其他部分降低彩度並淡化（shader 注入；每台車一個動畫值 focus）
@@ -572,9 +649,22 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
   }
   const fromModel = !!built;
   if (!built) {
-    const fkey = `frame|${bike.id}|${size.label}`;
+    const model = await hasFrameModel(bike, size);
+    const fkey = `${model ? 'glb' : 'frame'}|${bike.id}|${size.label}`;
     const hit = cacheGet(fkey);
-    if (hit) {
+    if (hit && FRAME_AO.has(fkey)) { mats.frame.aoMap = FRAME_AO.get(fkey); mats.frame.aoMapIntensity = 0.6; }
+    if (!hit && model) {
+      try {
+        built = await loadFrameModel(bike, size, mats);
+        if (built.ao) FRAME_AO.set(fkey, built.ao);
+        const entries = snapshot(built.frame, (m) => (m === mats.frame ? 'frame' : m === mats.accent ? 'accent' : null));
+        if (entries) cachePut(fkey, entries);
+      } catch (e) {
+        console.warn(`[BikeLab] 車架模型載入失敗（${bike.id} ${size.label}），改用程式生成：`, e.message);
+        built = null;
+      }
+    }
+    if (built) { /* 已由模型建好 */ } else if (hit) {
       const frame = instantiate(hit, { frame: mats.frame, accent: mats.accent }, (e) => e.role === 'frame');
       frame.name = 'frame';
       mats.paintMeshes = frame.children.filter((m) => m.material === mats.frame);

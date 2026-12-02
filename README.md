@@ -85,6 +85,14 @@ npm run test:e2e # Playwright 冒煙測試
 3. 有 `.glb` 模型就放進 `public/models/`，把路徑填在 `modelFile`；沒有就填 `null`，會用程式生成車架。
 4. 執行 `npm run validate-data`：檢查格式、零件引用、尺寸範圍、相容性，並重新產生車款清單 `public/data/index.json`（`npm run dev`／`build` 前也會自動執行）。
 
+## 預先建好的車架模型（Blender）
+
+`npm run build-models -- dogma-f madone-gen8`：用 Blender 依車款 JSON 生成車架（管件掃掠 → Voxel Remesh 融成一體 → 平滑、減面 → 烘焙 AO），再用 Meshopt 壓縮成 `public/models/frames/<id>/<尺寸>.glb`（每個約 230 KB），並更新 `manifest.json`。網頁有模型就載入，沒有就用程式生成。不指定車款則全部生成。
+- 需要安裝 Blender（`winget install --id BlenderFoundation.Blender -e`）；找不到時可設環境變數 `BLENDER=<blender.exe 路徑>`。
+- Blender 專屬的造型加強（程式生成版沒有）：`seatTubeCutout` 的車款會把開孔區做成實心板再用布林運算挖出倒圓角的孔（Madone IsoFlow）；`sculptFlanks: true` 會從下管兩側削出微凹的側面（Dogma F）；`ondaAmp` 調整 Onda 波浪幅度（網頁與 Blender 共用）。
+- 參數：`--tris 30000`（三角形數）、`--ao 512`（AO 貼圖大小，0 = 不烘焙）、`--voxel 0.0016`（融合精細度，公尺）、`--size <尺寸>`（只做一個尺寸）。
+- 本機 Windows 的 Smart App Control 會擋 Blender 內建 Python 的 ctypes，所以不用 Blender 的 glTF 匯出器：Blender 先輸出網格與 AO 圖，再由 `tools/compress-models.mjs` 組成 glb。
+
 ## 新增零件
 
 在 `parts.json` 的 `parts` 加一筆，`category` 填 `groupset | wheels | cockpit | tires | saddle | pedals | computer`，`visual` 照同類零件的欄位填（例如輪組的 `rimDepth`、套件的 `chainrings` / `cassette` / `style`），3D 會自動依參數生成。

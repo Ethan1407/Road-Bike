@@ -74,6 +74,8 @@
     "integratedCockpit": true,
     "asymmetric": true,
     "onda": true,
+        "ondaAmp": 0.024,
+        "sculptFlanks": true,
     "bbKeel": true,
     "integratedClamp": true
   },
