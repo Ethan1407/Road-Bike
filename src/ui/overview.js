@@ -207,5 +207,7 @@ export function createOverview({ capture, store = mainStore }) {
       render();
       dlg.showModal();
     },
+    /** 直接產生分享貼文圖卡（右上「分享組合」選單用） */
+    async openCard() { this.open(); await makeCard(); },
   };
 }

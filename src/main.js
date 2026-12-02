@@ -113,12 +113,42 @@ async function start() {
     const p = decodeHash(location.hash);
     if (p) setState(p);
   });
-  document.querySelector('.share-btn')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget;
-    try { await navigator.clipboard.writeText(location.href); btn.textContent = t('已複製連結'); }
-    catch { prompt(t('複製這個連結分享組合：'), location.href); }
-    setTimeout(() => { btn.textContent = t('分享組合'); }, 1600);
-  });
+  // 右上「分享組合」：選單二選一 → 分享網頁連結／分享貼文圖卡（IG 圖卡）
+  {
+    const btn = document.querySelector('.share-btn');
+    const wrap = document.createElement('div');
+    wrap.className = 'share-wrap';
+    btn.replaceWith(wrap);
+    wrap.append(btn);
+    btn.setAttribute('aria-haspopup', 'menu');
+    btn.setAttribute('aria-expanded', 'false');
+    const menu = document.createElement('div');
+    menu.className = 'share-menu';
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+    menu.innerHTML = `
+      <button role="menuitem" data-share="link"><b>${t('分享網頁連結')}</b><span>${t('複製這個組合的網址，對方打開就是同一台車')}</span></button>
+      <button role="menuitem" data-share="post"><b>${t('分享貼文圖卡')}</b><span>${t('產生 1080 × 1350 圖片，可下載或分享到 IG')}</span></button>`;
+    wrap.append(menu);
+    const setOpen = (on) => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) menu.querySelector('button').focus(); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(menu.hidden); });
+    addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
+    menu.addEventListener('click', async (e) => {
+      const item = e.target.closest('[data-share]');
+      if (!item) return;
+      setOpen(false);
+      if (item.dataset.share === 'post') { await overview.openCard(); return; }
+      // 手機有系統分享面板就用它；否則複製到剪貼簿
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        try { await navigator.share({ title: document.title, url: location.href }); return; }
+        catch (err) { if (err.name === 'AbortError') return; console.warn('[BikeLab] 系統分享失敗，改為複製連結', err.message); }
+      }
+      try { await navigator.clipboard.writeText(location.href); btn.textContent = t('已複製連結'); }
+      catch { prompt(t('複製這個連結分享組合：'), location.href); } // 剪貼簿被擋（非 https 或權限）→ 讓使用者手動複製
+      setTimeout(() => { btn.textContent = t('分享組合'); }, 1600);
+    });
+  }
 
   // ---- 手機版抽屜：點把手或上下拖曳開合 ----
   const handle = drawer.querySelector('.drawer-handle');

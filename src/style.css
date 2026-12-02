@@ -664,3 +664,12 @@ body[data-model-approx] .size-approx { display: block; }
 .brand-group[open] > summary span:first-child::before { transform: rotate(90deg); }
 .brand-group > summary:hover { color: var(--text); }
 .brand-group > .bike-list { padding-bottom: 6px; }
+
+/* 分享組合選單：分享網頁連結／分享貼文圖卡 */
+.share-wrap { position: relative; }
+.share-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; width: 280px; background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.12); padding: 6px; display: flex; flex-direction: column; gap: 2px; text-transform: none; letter-spacing: 0; }
+.share-menu[hidden] { display: none; }
+.share-menu button { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; }
+.share-menu button:hover, .share-menu button:focus-visible { background: var(--bg); }
+.share-menu b { font-family: var(--font-head); font-size: 13px; color: var(--text); }
+.share-menu span { font-family: var(--font-head); font-size: 11.5px; color: var(--muted); line-height: 1.4; }
