@@ -351,7 +351,80 @@
         "comfort": -2,
         "climbing": -3
       },
-      "priceRef": "國外售價約 US$3,000（858 前輪＋碟輪）換算估計，台灣無公開定價"
+      "priceRef": "國外售價約 US$3,000（858 前輪＋碟輪）換算估計，台灣無公開定價",
+      "spec": "後輪全封閉碟輪：World Triathlon 跟車賽、IRONMAN Kona 等賽事禁用，請改用有輻條的深框輪"
+    },
+    {
+      "id": "zipp-808",
+      "category": "wheels",
+      "name": "Zipp 808 Firecrest（碳纖維 80mm 深框）",
+      "price": 88200,
+      "weight": 1890,
+      "approx": true,
+      "priceRef": "頂成（Zipp 台灣代理）碳纖維碟煞版建議售價 NT$88,200",
+      "visual": {
+        "rimDepth": 80,
+        "rimWidth": 27,
+        "material": "carbon",
+        "rimColor": "#161616",
+        "spokes": 20,
+        "hubColor": "#1E1E1E"
+      },
+      "effect": {
+        "aero": 3,
+        "comfort": -1,
+        "climbing": -2,
+        "efficiency": 0
+      },
+      "spec": "有輻條的 80mm 深框：禁用全封閉輪的比賽（World Triathlon 跟車賽、IRONMAN Kona）也能用；UCI 公路集團賽 2026 年起框高上限 65mm，計時賽不限"
+    },
+    {
+      "id": "enve-78",
+      "category": "wheels",
+      "name": "ENVE SES 7.8（碳纖維 71/80mm 深框）",
+      "price": 95000,
+      "weight": 1550,
+      "approx": true,
+      "priceRef": "YAO BIKE 標價 NT$95,000",
+      "visual": {
+        "rimDepth": 76,
+        "rimWidth": 28,
+        "material": "carbon",
+        "rimColor": "#141416",
+        "spokes": 21,
+        "hubColor": "#1E1E1E"
+      },
+      "effect": {
+        "aero": 3,
+        "comfort": -1,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "前 71mm／後 80mm 深框輪；不是全封閉輪，禁用碟輪的三鐵賽事可用"
+    },
+    {
+      "id": "zipp-858",
+      "category": "wheels",
+      "name": "Zipp 858 NSW（碳纖維 82/77mm 波浪框）",
+      "price": 129800,
+      "weight": 1700,
+      "approx": true,
+      "priceRef": "巡揚單車 2025 款 858 NSW TL 標價 NT$129,800",
+      "visual": {
+        "rimDepth": 80,
+        "rimWidth": 28,
+        "material": "carbon",
+        "rimColor": "#121214",
+        "spokes": 20,
+        "hubColor": "#1A1A1A"
+      },
+      "effect": {
+        "aero": 3,
+        "comfort": 0,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "波浪狀框緣的深框輪（側風較穩）；禁用全封閉輪時的頂級選擇"
     },
     {
       "id": "split",
@@ -419,7 +492,8 @@
         "padType": "flat",
         "riserHeight": 60,
         "extLength": 330,
-        "padWidth": 160
+        "padWidth": 160,
+        "extensionAngle": 8
       },
       "effect": {
         "aero": 2,
@@ -449,7 +523,8 @@
         "padType": "cup",
         "riserHeight": 70,
         "extLength": 340,
-        "padWidth": 160
+        "padWidth": 160,
+        "extensionAngle": 10
       },
       "effect": {
         "aero": 3,
@@ -479,7 +554,8 @@
         "padType": "cup",
         "riserHeight": 70,
         "extLength": 340,
-        "padWidth": 160
+        "padWidth": 160,
+        "extensionAngle": 8
       },
       "effect": {
         "aero": 3,
@@ -540,7 +616,8 @@
         "padType": "deep-cup",
         "riserHeight": 70,
         "extLength": 350,
-        "padWidth": 150
+        "padWidth": 150,
+        "extensionAngle": 10
       },
       "effect": {
         "aero": 4,
@@ -571,7 +648,8 @@
         "padType": "cup",
         "riserHeight": 20,
         "extLength": 250,
-        "padWidth": 170
+        "padWidth": 170,
+        "extensionAngle": 10
       },
       "effect": {
         "aero": 3,
@@ -601,7 +679,8 @@
         "padType": "wrap",
         "riserHeight": 70,
         "extLength": 360,
-        "padWidth": 140
+        "padWidth": 140,
+        "extensionAngle": 12
       },
       "effect": {
         "aero": 5,
@@ -633,7 +712,8 @@
         "riserHeight": 20,
         "extLength": 250,
         "padWidth": 170,
-        "hydration": true
+        "hydration": true,
+        "extensionAngle": 8
       },
       "effect": {
         "aero": 3,

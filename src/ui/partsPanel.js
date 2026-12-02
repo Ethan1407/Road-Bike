@@ -16,7 +16,7 @@ function specLine(part) {
   const v = part.visual;
   switch (part.category) {
     case 'groupset': return `大盤 ${v.chainrings.join('/')}T · 飛輪 ${v.cassette[0]}-${v.cassette[1]}T · ${v.speeds} 速`;
-    case 'wheels': return `框高 ${v.rimDepth}mm · ${v.material === 'carbon' ? '碳纖維' : '鋁合金'} · ${v.rearDisc ? '後輪全封閉碟輪' : `${v.spokes} 輻條`}`;
+    case 'wheels': return `框高 ${v.rimDepth}mm · ${v.material === 'carbon' ? '碳纖維' : '鋁合金'} · ${v.rearDisc ? '後輪全封閉碟輪' : `${v.spokes} 輻條`}${part.spec ? ` · ${part.spec}` : ''}`;
     case 'cockpit': return v.type === 'tt' ? `${part.spec ?? ''} · 墊高 ${v.riserHeight}mm` : v.clip ? part.spec : `把寬 ${v.barWidth}mm · 龍頭 ${v.stemLength}mm`;
     case 'tires': return `${v.tread === 'slick' ? '光頭' : '細紋'}胎面 · ${v.sidewall === 'tan' ? '黃皮' : '黑色'}胎側 · ${part.sizes.map((s) => s.width).join('/')}c · 價格為前後一對`;
     case 'saddle': return `長 ${v.length}mm · 寬 ${v.width}mm`;

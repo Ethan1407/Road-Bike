@@ -626,6 +626,11 @@ export function ttLayout(p, vis0) {
     } else if (style === 'monocoque') pts = [P(0.02, 0.006), P(ext * 0.45, 0.004, 0.01), P(ext * 0.78, 0.012, 0.016), P(ext * 0.92, 0.05, 0.022), P(ext, 0.092, 0.026)];
     else if (style === 'wrap') pts = [P(0.26, 0.022, 0.012), P(ext * 0.82, 0.026, 0.016), P(ext * 0.94, 0.05, 0.018), P(ext, 0.085, 0.02)];
     else pts = [P(0, 0), P(ext * 0.5, 0, 0.008), P(ext, 0.002, 0.014)];
+    // 延伸把上翹：真實的休息把多半往上傾 8–15°（高手位款上面已經用 extensionAngle 建好，不重複旋轉）
+    if (style !== 'mantis') {
+      const up = ((vis.extensionAngle ?? 10) * Math.PI) / 180, c = Math.cos(up), sn = Math.sin(up);
+      for (const q of pts) { const dx = q.x - e0.x, dy = q.y - e0.y; q.x = e0.x + dx * c - dy * sn; q.y = e0.y + dx * sn + dy * c; }
+    }
     exts[s] = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
   }
   return { c0, dir, barC, hw, padH, padZ, ext, horns, exts, pads, style, integrated, steerTilt: -(Math.PI / 2 - p.ha) };
