@@ -8,10 +8,12 @@ import { createBikeList, fmtNT } from './ui/bikePicker.js';
 import { initPartsPanel } from './ui/partsPanel.js';
 import { t, translateDom } from './i18n.js';
 import { initPrefs } from './ui/prefs.js';
+import { initAbout } from './ui/about.js';
 import { shareLink } from './ui/toast.js';
 
 // 啟動：先載入核心資料，失敗顯示錯誤與「重試」
 translateDom();
+initAbout();
 function boot() { loadCore().then(start, (e) => showFatalError(e, boot)); }
 boot();
 

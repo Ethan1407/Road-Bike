@@ -481,7 +481,13 @@ body[data-model-approx] .size-approx { display: block; }
 .bike-gen:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bike-gen-title { font-weight: 700; font-size: 13px; color: var(--accent); }
 .bike-gen-sub { font-size: 11px; color: var(--muted); line-height: 1.5; }
-.custom-note { align-self: flex-start; font-size: 11px; color: var(--accent); background: rgba(255,90,31,.1); padding: 2px 8px; border-radius: 999px; }
+.custom-note { align-self: flex-start; display: inline-flex; flex-direction: column; gap: 1px; font-size: 12px; font-weight: 700; color: var(--accent); background: rgba(255,90,31,.12); border: 1.5px solid var(--accent); padding: 3px 10px; border-radius: 8px; }
+.custom-note small { font-size: 10.5px; font-weight: 500; color: var(--muted); }
+.ov-info .custom-note { margin: 4px 0 2px; }
+.est-badge { display: inline-block; margin-left: 6px; font: 700 10px/1.4 var(--font-head); font-style: normal; color: var(--accent); border: 1.2px solid var(--accent); border-radius: 999px; padding: 0 6px; vertical-align: middle; letter-spacing: .02em; }
+.est-badge[hidden] { display: none; }
+.rate-credit { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.pl-rate { font-size: 11px; color: var(--muted); padding-top: 6px; border-top: none; }
 #bike-acc.acc-focus > summary { color: var(--accent); }
 #bike-acc.acc-focus { animation: accFlash 1.2s ease-out; }
 
@@ -701,3 +707,21 @@ body[data-model-approx] .size-approx { display: block; }
 .pl-toggle:hover { color: var(--text); }
 .pl-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .price-list li[hidden] { display: none; }
+/* 頁尾「關於與授權」與視窗 */
+.footer .about-link { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.footer .about-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.about-dialog { border: none; border-radius: 14px; padding: 0; margin: auto; width: min(720px, calc(100vw - 32px)); max-height: 88vh; background: var(--bg); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.about-dialog::backdrop { background: rgba(26,26,26,.45); backdrop-filter: blur(2px); }
+.about-wrap { display: flex; flex-direction: column; max-height: 88vh; }
+.about-wrap > .cmp-header { padding: 18px 22px 6px; }
+.about-body { overflow: auto; padding: 4px 22px 22px; font-size: 13px; line-height: 1.65; }
+.about-body h3 { font-size: 14px; margin: 18px 0 6px; }
+.about-body ul { margin: 0; padding-left: 18px; }
+.about-body li { margin: 3px 0; }
+.about-body a { color: var(--accent); }
+.about-body code { font-family: var(--font-mono); font-size: 11.5px; background: rgba(0,0,0,.05); padding: 0 4px; border-radius: 4px; }
+.about-keys { font-size: 12px; }
+.about-lic details { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; }
+.about-lic summary { cursor: pointer; font-weight: 600; }
+.about-lic pre { white-space: pre-wrap; font-family: var(--font-mono); font-size: 11px; max-height: 220px; overflow: auto; background: rgba(0,0,0,.03); padding: 8px; border-radius: 6px; }
+.about-copy { margin-top: 18px; color: var(--muted); font-size: 12px; }

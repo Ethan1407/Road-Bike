@@ -37,3 +37,9 @@ export function loadBike(id) {
 }
 /** 滑過車款卡片時預先載入（失敗不打擾使用者，真的選到時會再試一次並顯示錯誤） */
 export const prefetchBike = (id) => { loadBike(id).catch((e) => console.warn('[BikeLab] 預載車款失敗，選取時會重試', e.message)); };
+let licenses = null;
+/** 授權清單（tools/gen-licenses.mjs 產生）；開啟「關於與授權」才下載 */
+export function loadLicenses() {
+  licenses ??= getJSON('licenses.json').catch((e) => { licenses = null; throw e; });
+  return licenses;
+}

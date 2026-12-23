@@ -3,7 +3,7 @@ import { reducedMotion } from '../scene/setupScene.js';
 import { loadBike } from '../dataLoader.js';
 import { showToastError } from './loadError.js';
 import { t } from '../i18n.js';
-import { money, moneyDelta, currency, rateNote } from '../currency.js';
+import { money, moneyDelta, currency, rateNote, rateCreditEl, RATE_CREDIT } from '../currency.js';
 const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 import { brandEl } from './bikePicker.js';
 
@@ -42,7 +42,7 @@ export function initSummary(root, { onOverview } = {}) {
   root.innerHTML = `
     <button class="sum-top" aria-expanded="true" aria-controls="sum-body">
       <span class="sum-head"><span class="sum-brand"></span><span class="sum-model"></span></span>
-      <span class="sum-price"><span class="sum-label">${t('總價')}</span><span class="sum-price-num mono">—</span></span>
+      <span class="sum-price"><span class="sum-label">${t('總價')}</span><span class="sum-price-num mono">—</span><span class="est-badge" hidden title="${t('推估車款・非原廠資料')}">${t('推估')}</span></span>
       <span class="sum-chevron" aria-hidden="true"></span>
     </button>
     <button class="sum-overview">${t('查看總覽・分享圖卡')}</button>
@@ -122,7 +122,10 @@ export function initSummary(root, { onOverview } = {}) {
     const add = root.querySelector('.cmp-add');
     add.disabled = full;
     add.textContent = full ? t('比較清單已滿') : t('＋ 加入比較');
-    root.querySelector('.rate-note').textContent = currency() === 'USD' ? `· ${rateNote()}` : '';
+    const rn = root.querySelector('.rate-note');
+    if (currency() === 'USD') rn.replaceChildren(`· ${rateNote()} · `, rateCreditEl());
+    else rn.replaceChildren();
+    root.querySelector('.est-badge').hidden = !sum.bike.custom;
     root.querySelector('.cmp-chips').innerHTML = s.saved.map((x, i) => `<span class="cmp-chip">${'AB'[i]} · ${esc(bikeById(x.bikeId).model)} ${esc(x.sizeLabel)}<button data-remove="${i}" aria-label="${t('移除')}">×</button></span>`).join('');
     root.querySelector('.cmp-open').disabled = s.saved.length === 0;
     if (dialog.isOpen()) dialog.render();
@@ -141,20 +144,21 @@ const snapshot = (s) => ({ bikeId: s.bikeId, sizeLabel: s.sizeLabel, build: { ..
 export function priceRows(sum, s, { compact = false } = {}) {
   const frameRef = sum.bike.priceRef ?? (sum.bike.custom ? t('程式推估價格') : '');
   const stock = compact ? (bikePatch(s.bikeId)?.build ?? {}) : {};
-  const rows = [{ cat: t('車架組'), name: esc(`${sum.bike.model} · ${sum.size.label}`) + t('（車架＋前叉＋座管）'), w: sum.frameWeight, p: sum.bike.basePrice, ref: frameRef, show: true }];
+  const rows = [{ cat: t('車架組'), name: esc(`${sum.bike.model} · ${sum.size.label}`) + t('（車架＋前叉＋座管）'), w: sum.frameWeight, p: sum.bike.basePrice, ref: frameRef, show: true, est: !!sum.bike.custom }];
   for (const x of sum.items) {
     const changed = x.part && x.part.id !== stock[x.category.id];
     rows.push({ cat: x.category.name, name: x.part ? x.part.name + (x.category.id === 'tires' ? ` · ${s.tireWidth}c × 2` : '') : '—', w: x.weight, p: x.price, ref: x.part?.priceRef ?? '',
       show: !compact || x.category.group === 'main' || changed, changed: compact && changed });
   }
   const li = (r) => `<li class="${r.show ? '' : 'pl-stock'}${r.changed ? ' pl-changed' : ''}"${r.show ? '' : ' hidden'}>
-      <div class="pl-top"><span class="pl-cat">${r.cat}${r.changed ? ` <em class="pl-badge">${t('改裝')}</em>` : ''}</span><span class="pl-price mono">${NT(r.p || 0)}</span></div>
+      <div class="pl-top"><span class="pl-cat">${r.cat}${r.est ? ` <em class="est-badge">${t('推估')}</em>` : ''}${r.changed ? ` <em class="pl-badge">${t('改裝')}</em>` : ''}</span><span class="pl-price mono">${NT(r.p || 0)}</span></div>
       <div class="pl-name"><span>${r.name}</span><span class="pl-w mono">${r.w ? r.w + ' g' : '—'}</span></div>
       ${r.ref ? `<div class="price-ref" title="${esc(r.ref)}">${esc(r.ref)}</div>` : ''}</li>`;
   const hidden = rows.filter((r) => !r.show).length;
   return rows.filter((r) => r.show).map(li).join('') +
     (hidden ? `<li class="pl-more"><button type="button" class="pl-toggle" aria-expanded="false">${t('其餘 {n} 項為原廠配置（展開）', { n: hidden })}</button></li>` + rows.filter((r) => !r.show).map(li).join('') : '') +
-    `<li class="pl-total"><span>${t('合計')}</span><span class="mono">${kg(sum.weight)}</span><span class="mono">${NT(sum.price)}</span></li>`;
+    `<li class="pl-total"><span>${t('合計')}</span><span class="mono">${kg(sum.weight)}</span><span class="mono">${NT(sum.price)}</span></li>` +
+    (currency() === 'USD' ? `<li class="pl-rate">${esc(rateNote())} · <a class="rate-credit" href="${RATE_CREDIT.url}" target="_blank" rel="noopener noreferrer">${RATE_CREDIT.text}</a></li>` : '');
 }
 
 /* =====================================================================

@@ -152,7 +152,7 @@ export function initViewerMeta(root, data, store = mainStore) {
     const finish = data.finishes.find((f) => f.id === s.finishId);
     root.innerHTML = '';
     root.append(brandEl(bike.brand));
-    root.insertAdjacentHTML('beforeend', `<h1 class="viewer-title">${esc(bike.model)}</h1>${bike.custom ? `<span class="custom-note">${t('程式推估車架・非原廠外型與數據')}</span>` : ''}
+    root.insertAdjacentHTML('beforeend', `<h1 class="viewer-title">${esc(bike.model)}</h1>${bike.custom ? `<span class="custom-note" role="note">${t('推估車款・非原廠資料')}<small>${t('外型、幾何、重量與價格皆由程式依車型推估')}</small></span>` : ''}
       <div class="finish-row">${data.finishes.map((f) => `<button class="chip ${f.id === s.finishId ? 'active' : ''}" data-finish="${f.id}">${esc(f.name)}</button>`).join('')}</div>
       <div class="swatch-row ${finish?.usesColor ? '' : 'disabled'}">${bike.colors.map((c, i) => `<button class="swatch ${i === s.colorIndex ? 'active' : ''}" data-color="${i}" title="${esc(c.name)}" style="--c1:${c.primary};--c2:${c.secondary}"></button>`).join('')}</div>`);
   };

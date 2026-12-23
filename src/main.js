@@ -1,5 +1,6 @@
 import { t, translateDom } from './i18n.js';
 import { initPrefs } from './ui/prefs.js';
+import { initAbout } from './ui/about.js';
 import { toast, shareLink } from './ui/toast.js';
 import { DATA, mainStore, getState, setState, subscribe, bikeById, partById, bikePatch, encodeHash, decodeHash, decodeHashWithNotes, hashBikeId, indexById } from './state.js';
 import { loadCore, loadBike } from './dataLoader.js';
@@ -17,6 +18,7 @@ import * as THREE from 'three';
 
 // 啟動：先載入核心資料（public/data/），成功才初始化介面；失敗顯示錯誤與「重試」，不會白畫面
 translateDom();
+initAbout();
 function boot() { loadCore().then(start, (e) => showFatalError(e, boot)); }
 boot();
 

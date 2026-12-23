@@ -1,12 +1,12 @@
 // 貨幣：資料一律以新台幣（TWD）為基準，顯示時可換成美金（USD）
-//   匯率：open.er-api.com（免金鑰、每日更新）；快取 12 小時在 localStorage；抓不到時用備用匯率並標示「約」
+//   匯率：open.er-api.com（免金鑰、每日更新）；快取 24 小時在 localStorage（只存 USD→TWD 一個數字，不轉發原始資料）；抓不到時用備用匯率並標示「約」
 //   預設：中文 → NT$，英文 → US$；使用者切換後記住
 import { isEn, t } from './i18n.js';
 
 const KEY = 'bikelab-currency', RATE_KEY = 'bikelab-usd-twd';
 const FALLBACK = 32.9;            // 備用匯率（1 USD ≈ 32.9 TWD，2026-12 參考值）；即時匯率取得失敗才用
 const RATE_URL = 'https://open.er-api.com/v6/latest/USD';
-const MAX_AGE = 12 * 3600e3;
+const MAX_AGE = 24 * 3600e3;          // 免費版每日更新，24 小時快取即可
 
 const read = (k) => { try { return localStorage.getItem(k); } catch (e) { console.warn('[BikeLab] 無法讀取 localStorage', e.message); return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { console.warn('[BikeLab] 無法寫入 localStorage', e.message); } };
@@ -52,5 +52,14 @@ export const money = (twd) => (cur === 'USD' ? 'US$ ' : 'NT$ ') + fmt(convert(tw
 export const moneyDelta = (twd) => (twd < 0 ? '−' : '+') + money(Math.abs(twd));
 /** 匯率說明（給 tooltip／註腳） */
 export const rateNote = () => (rate.live
-  ? t('1 USD = {r} TWD（{d} 匯率）', { r: rate.usdTwd.toFixed(2), d: rate.date ?? '' })
-  : t('1 USD ≈ {r} TWD（備用匯率，無法取得即時匯率）', { r: rate.usdTwd }));
+  ? t('1 USD = {r} TWD（{d} 匯率，僅供參考）', { r: rate.usdTwd.toFixed(2), d: rate.date ?? '' })
+  : t('1 USD ≈ {r} TWD（匯率為參考值，目前無法取得即時匯率）', { r: rate.usdTwd }));
+/** ExchangeRate-API Open Access 的使用條款要求顯示來源連結（只在顯示 US$ 時出現） */
+export const RATE_CREDIT = { text: 'Rates By Exchange Rate API', url: 'https://www.exchangerate-api.com' };
+/** 產生來源連結元素（textContent，不用 innerHTML） */
+export function rateCreditEl(doc = document) {
+  const a = doc.createElement('a');
+  a.className = 'rate-credit'; a.href = RATE_CREDIT.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.textContent = RATE_CREDIT.text;
+  return a;
+}

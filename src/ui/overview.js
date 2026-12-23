@@ -3,7 +3,7 @@ import { DATA, mainStore, computeSummary, partById, rimDepthLabel, blockReason, 
 import { shareLink } from './toast.js';
 import { priceRows } from './summary.js';
 import { t } from '../i18n.js';
-import { money, moneyDelta } from '../currency.js';
+import { money, moneyDelta, currency, RATE_CREDIT } from '../currency.js';
 
 const STAT_LABELS = { aero: t('空力'), comfort: t('舒適'), climbing: t('爬坡'), efficiency: t('效率') };
 const STAT_HINT = {
@@ -123,7 +123,7 @@ function drawQR(g, url, x, y, s, { fg, bg }) {
 
 async function drawCard(sum, s, car, { format = 'post', hidePrice = false, url, host }) {
   await document.fonts?.ready;
-  if (format === 'transparent') return car;                                  // 只有車子（已裁邊、透明背景）
+  if (format === 'transparent') return sum.bike.custom && car ? stampEstimate(car) : car;   // 只有車子（已裁邊、透明背景）；推估車款仍要標示
   if (format === 'og') return drawOgImage(car);                              // 網站預覽圖（og:image，1200×630）
   const F = CARD_FORMATS[format] ?? CARD_FORMATS.post, W = F.w, H = F.h;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -152,6 +152,10 @@ async function drawCard(sum, s, car, { format = 'post', hidePrice = false, url, 
   const tx = land ? 720 : M, tw = (land ? W - M : W - M) - tx;
   let y = land ? 120 : story ? 900 : 690;
   g.fillStyle = muted; g.font = `500 ${land ? 18 : 24}px ${mono}`; g.fillText(sum.bike.brand.toUpperCase(), tx, y);
+  if (sum.bike.custom) {                                                     // 推估車款：品牌旁加醒目標籤
+    const bx = tx + g.measureText(sum.bike.brand.toUpperCase()).width + (land ? 14 : 18);
+    estPill(g, t('推估車款・非原廠資料'), bx, y, { px: land ? 15 : 20, head, accent });
+  }
   const model = wrapText(g, sum.bike.model, tw, { font: (px) => `800 ${px}px ${head}`, px: land ? 50 : 76, maxLines: 1, minPx: land ? 30 : 48 });
   g.fillStyle = text; g.font = `800 ${model.size}px ${head}`; g.fillText(model.lines[0], tx, y + model.size);
   y += model.size + (land ? 30 : 44);
@@ -211,7 +215,8 @@ async function drawCard(sum, s, car, { format = 'post', hidePrice = false, url, 
   g.fillText(t('掃描開啟這個組合'), W - M, qrY - 10);
   // 底部小字
   g.font = `400 ${land ? 12 : 16}px ${head}`;
-  g.fillText(hidePrice ? t('非官方・{host}', { host }) : t('非官方・價格為參考值・{host}', { host }), W - M, H - (land ? 18 : 26));
+  const credit = !hidePrice && currency() === 'USD' ? ` · ${RATE_CREDIT.text}` : '';   // US$ 換算：ExchangeRate-API 要求標示來源
+  g.fillText((hidePrice ? t('非官方・{host}', { host }) : t('非官方・價格為參考值・{host}', { host })) + credit, W - M, H - (land ? 18 : 26));
   g.textAlign = 'left';
   return c;
 }
@@ -232,6 +237,27 @@ async function drawOgImage(car) {
   g.fillStyle = muted; g.font = `400 22px ${head}`;
   ['換零件、看價格與重量', '比較幾何與尺寸、分享你的組合'].forEach((ln, i) => g.fillText(ln, 56, 350 + i * 34));
   g.font = `500 16px ${mono}`; g.fillText('非官方個人作品・價格為參考值', 56, H - 48);
+  return c;
+}
+/** 橘色外框小標籤（文字基線 y） */
+function estPill(g, label, x, y, { px, head, accent }) {
+  g.font = `700 ${px}px ${head}`;
+  const w = g.measureText(label).width + px * 1.1, h = px * 1.5;
+  g.fillStyle = 'rgba(255,90,31,.12)'; roundRect(g, x, y - px * 1.12, w, h, h / 2); g.fill();
+  g.strokeStyle = accent; g.lineWidth = Math.max(1.5, px / 10); g.stroke();
+  g.fillStyle = accent; g.fillText(label, x + px * 0.55, y);
+}
+/** 透明背景圖：在車子下方加一條白底「推估車款」標籤（另開畫布、加高底部，不改動快取的截圖） */
+function stampEstimate(car) {
+  const px = Math.max(18, Math.round(car.width / 55)), pad = Math.round(px * 2.2);
+  const c = document.createElement('canvas'); c.width = car.width; c.height = car.height + pad;
+  const g = c.getContext('2d'); g.drawImage(car, 0, 0);
+  const head = "'Archivo', system-ui, sans-serif", label = t('推估車款・非原廠資料');
+  g.font = `700 ${px}px ${head}`;
+  const w = g.measureText(label).width + px * 1.1, h = px * 1.5, x = c.width - w - px * 0.3, y = c.height - h - px * 0.2;
+  g.fillStyle = '#ffffff'; roundRect(g, x, y, w, h, h / 2); g.fill();
+  g.strokeStyle = '#FF5A1F'; g.lineWidth = Math.max(2, px / 9); g.stroke();
+  g.fillStyle = '#FF5A1F'; g.textBaseline = 'middle'; g.fillText(label, x + px * 0.55, y + h / 2 + 1);
   return c;
 }
 const roundRect = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); };
@@ -270,9 +296,9 @@ export function createOverview({ capture, store = mainStore }) {
     const color = sum.bike.colors[s.colorIndex] ?? sum.bike.colors[0];
     const finish = DATA.finishes.find((f) => f.id === s.finishId);
     dlg.querySelector('.ov-info').innerHTML = `
-      <span class="brand">${esc(sum.bike.brand)}</span><h3 class="ov-model">${esc(sum.bike.model)}</h3>
+      <span class="brand">${esc(sum.bike.brand)}</span>${sum.bike.custom ? `<span class="custom-note">${t('推估車款・非原廠資料')}</span>` : ''}<h3 class="ov-model">${esc(sum.bike.model)}</h3>
       <div class="muted">${esc(t('尺寸 {s} · {c}', { s: sum.size.label, c: finish?.usesColor ? color.name : finish?.name ?? '' }))}</div>
-      <div class="ov-price mono">${NT(sum.price)}</div>
+      <div class="ov-price mono">${NT(sum.price)}${sum.bike.custom ? ` <span class="est-badge">${t('推估')}</span>` : ''}</div>
       <div class="sum-stats">${Object.entries(sum.stats).map(([k, v]) => `<div class="stat"><span class="stat-label">${STAT_LABELS[k]}</span><span class="stat-bar"><i style="width:${v * 10}%"></i></span><span class="stat-val mono">${v}</span></div>`).join('')}</div>
       <dl class="ov-ref">${refStats(sum, s).map(([k, v]) => `<dt>${k}</dt><dd class="mono">${v}</dd>`).join('')}</dl>`;
     dlg.querySelector('.ov-rec-tabs').innerHTML = Object.entries(STAT_LABELS).map(([k, l]) => `<button role="tab" class="kind-tab ${k === stat ? 'active' : ''}" aria-selected="${k === stat}" data-stat="${k}">${l} <span class="mono">${sum.stats[k]}</span></button>`).join('');
