@@ -1,4 +1,4 @@
-import { DATA, mainStore, bikeById, partById, partWeight, blockReason, widthBlockReason, autoFix, computeSummary } from '../state.js';
+import { DATA, mainStore, bikeById, partById, partWeight, blockReason, notForBike, rimDepthLabel, widthBlockReason, autoFix, computeSummary } from '../state.js';
 import { t, isEn } from '../i18n.js';
 import { money, moneyDelta } from '../currency.js';
 
@@ -20,7 +20,7 @@ function specLine(part) {
   const v = part.visual;
   switch (part.category) {
     case 'groupset': return t('大盤 {cr}T · 飛輪 {c0}-{c1}T · {sp} 速', { cr: v.chainrings.join('/'), c0: v.cassette[0], c1: v.cassette[1], sp: v.speeds });
-    case 'wheels': return `${t('框高 {d}mm', { d: v.rimDepth })} · ${v.material === 'carbon' ? t('碳纖維') : t('鋁合金')} · ${v.rearDisc ? t('後輪全封閉碟輪') : t('{n} 輻條', { n: v.spokes })}${part.spec ? ` · ${part.spec}` : ''}`;
+    case 'wheels': return `${t('框高 {d}mm', { d: rimDepthLabel(v) })} · ${v.material === 'carbon' ? t('碳纖維') : t('鋁合金')} · ${v.rearDisc ? t('後輪全封閉碟輪') : t('{n} 輻條', { n: v.spokes })}${part.spec ? ` · ${part.spec}` : ''}`;
     case 'cockpit': return v.type === 'tt' ? `${part.spec ?? ''} · ${t('墊高 {h}mm', { h: v.riserHeight })}` : v.clip ? part.spec : t('把寬 {w}mm · 龍頭 {s}mm', { w: v.barWidth, s: v.stemLength });
     case 'tires': return `${v.tread === 'slick' ? t('光頭胎面') : t('細紋胎面')} · ${v.sidewall === 'tan' ? t('黃皮胎側') : t('黑色胎側')} · ${part.sizes.map((s) => s.width).join('/')}c · ${t('價格為前後一對')}`;
     case 'saddle': return t('長 {l}mm · 寬 {w}mm', { l: v.length, w: v.width });
@@ -63,6 +63,14 @@ export function initPartsPanel(root, store = mainStore) {
   wrap.querySelectorAll('.part-group').forEach((gd) => wrap.append(gd));
 
   wrap.addEventListener('click', (e) => {
+    // 「來源」：開啟產品的官方／零售商頁面（只接受資料裡 https 開頭的網址），不觸發選取零件
+    const src = e.target.closest('.pr-src');
+    if (src) {
+      const url = partById(src.dataset.src)?.sourceUrl;
+      if (typeof url === 'string' && url.startsWith('https://')) window.open(url, '_blank', 'noopener,noreferrer');
+      e.stopPropagation();
+      return;
+    }
     const row = e.target.closest('.part-row');
     const w = e.target.closest('[data-width]');
     const s = store.get();
@@ -88,7 +96,8 @@ export function initPartsPanel(root, store = mainStore) {
         }).join('') + (widthBlockReason(bike, 30) ? `<span class="width-note">${widthBlockReason(bike, 30)}</span>` : '');
       }
 
-      sec.querySelector('.acc-body').innerHTML = DATA.parts.filter((p) => p.category === cat).sort((a, b) => b.price - a.price).map((part) => { // 最貴的排最上面
+      // 其他車款的原廠專用零件、不同車種（公路／三鐵）的零件直接隱藏
+      sec.querySelector('.acc-body').innerHTML = DATA.parts.filter((p) => p.category === cat && (p.id === s.build[cat] || !notForBike(bike, p.id))).sort((a, b) => b.price - a.price).map((part) => { // 最貴的排最上面
         const selected = part.id === s.build[cat];
         const reason = selected ? null : blockReason(bike, s.build, cat, part.id);
         const dp = part.price - (cur?.price ?? 0);
@@ -97,7 +106,7 @@ export function initPartsPanel(root, store = mainStore) {
           ? `<span class="pr-sel">${t('已選')} · ${money(part.price)}</span><span>${partWeight(part, s.tireWidth)} g</span>`
           : `<span class="${dp > 0 ? 'up' : 'down'}">${dp === 0 ? '±' + money(0) : fmtPrice(dp)}</span><span class="${dw > 0 ? 'up' : 'down'}">${dw === 0 ? '±0 g' : fmtGram(dw)}</span>`;
         return `<button class="part-row ${selected ? 'active' : ''}" data-cat="${cat}" data-id="${part.id}" ${reason ? 'disabled' : ''} aria-pressed="${selected}">
-          <span class="pr-main"><span class="pr-name">${part.name}</span><span class="pr-sub">${specLine(part)}</span>${selected || reason ? '' : fxHtml(statDelta(s, bike, base, { build: { ...s.build, [cat]: part.id } }))}${part.priceRef ? `<span class="pr-ref">${part.price ? `${money(part.price)} · ` : ''}${part.priceRef}</span>` : ''}${reason ? `<span class="pr-reason">${reason}</span>` : ''}</span>
+          <span class="pr-main"><span class="pr-name">${part.name}</span><span class="pr-sub">${specLine(part)}</span>${selected || reason ? '' : fxHtml(statDelta(s, bike, base, { build: { ...s.build, [cat]: part.id } }))}${part.priceRef ? `<span class="pr-ref">${part.price ? `${money(part.price)} · ` : ''}${part.priceRef}${part.sourceUrl ? ` <span class="pr-src" role="link" data-src="${part.id}" title="${part.sourceUrl}">${t('來源')} ↗</span>` : ''}</span>` : ''}${reason ? `<span class="pr-reason">${reason}</span>` : ''}</span>
           <span class="pr-diff mono">${diff}</span></button>`;
       }).join('');
     }

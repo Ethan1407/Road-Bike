@@ -88,7 +88,7 @@
   "defaultBuild": {
     "groupset": "duraace",
     "wheels": "c35",
-    "cockpit": "integrated",
+    "cockpit": "oem-bmc-ics",
     "tires": "corsa-pro",
     "saddle": "3d",
     "pedals": "pd-r9100",

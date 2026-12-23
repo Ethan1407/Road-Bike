@@ -205,6 +205,67 @@ export function getRimDecal(label, light = true) {
   return tex;
 }
 
+/* ---------- 輪框框面紋路（凹點／導流紋）：法線貼圖＋遮罩，貼在與輪框同截面的薄層上 ----------
+ *   UV：u = 繞一圈 0..1，v = 沿截面周長 0..1（0 = 胎座、0.5 = 內緣，0..0.5 為 +z 側、0.5..1 為 −z 側）
+ *   kind：hexfin（Zipp 858 NSW 六角凹點）| sawtooth（Zipp 808 ABLC 鋸齒狀凹點區）| trip（DT Swiss 導流細紋）
+ *   circMm／perimMm：輪框周長與截面周長（mm），讓凹點不被拉長 */
+export function getRimPattern(kind, circMm, perimMm) {
+  const key = `rimpat-${kind}-${Math.round(perimMm)}`;
+  if (cache.has(key)) return cache.get(key);
+  const W = 4096, H = 512;
+  const pu = W / circMm, pv = H / perimMm;                  // 每 mm 幾個像素
+  const h = new Float32Array(W * H);
+  const dimple = (u0, v0, rMm, hex = false) => {             // u0, v0：0..1；rMm：凹點半徑
+    const cx = u0 * W, cy = (1 - v0) * H, rx = rMm * pu, ry = rMm * pv;
+    for (let y = Math.floor(cy - ry - 1); y <= cy + ry + 1; y++) {
+      if (y < 0 || y >= H) continue;
+      for (let x = Math.floor(cx - rx - 1); x <= cx + rx + 1; x++) {
+        const dx = (x - cx) / rx, dy = (y - cy) / ry;
+        let d = Math.hypot(dx, dy);
+        if (hex) { const a = Math.atan2(dy, dx), seg = Math.PI / 3; d *= Math.cos(((a % seg) + seg) % seg - seg / 2) / Math.cos(seg / 2); } // 六角距離
+        if (d >= 1) continue;
+        const xi = ((x % W) + W) % W, i = y * W + xi;
+        h[i] = Math.max(h[i], Math.cos(d * Math.PI / 2) ** 1.5);  // 碗狀凹陷（高度值當作深度）
+      }
+    }
+  };
+  const sides = (fn) => { fn((v) => v); fn((v) => 1 - v); }; // 兩側鏡射
+  if (kind === 'hexfin') {
+    const r = 2.6, stepU = (r * 2.05) / circMm, stepV = (r * 1.8) / perimMm;
+    sides((m) => { let row = 0; for (let v = 0.2; v <= 0.43; v += stepV, row++) for (let u = (row % 2) * stepU / 2; u < 1; u += stepU) dimple(u, m(v), r, true); });
+  } else if (kind === 'sawtooth') {
+    const r = 1.7, stepU = (r * 2.6) / circMm, stepV = (r * 2.4) / perimMm, teeth = 24;
+    sides((m) => { let row = 0; for (let v = 0.16; v <= 0.43; v += stepV, row++) for (let u = (row % 2) * stepU / 2; u < 1; u += stepU) {
+      const saw = (u * teeth) % 1;                           // 鋸齒：每齒由寬變窄
+      if (v < 0.16 + (0.43 - 0.16) * saw * 0.85) continue;
+      dimple(u, m(v), r);
+    } });
+  } else if (kind === 'trip') {
+    sides((m) => { for (let u = 0; u < 1; u += 0.6 / circMm) for (const v of [0.17, 0.185]) dimple(u, m(v), 0.55); });  // 一圈細導流紋
+  }
+  // 法線（凹陷：高度越大越深 → 取負）
+  const nrm = new Uint8ClampedArray(W * H * 4), alpha = new Uint8ClampedArray(W * H * 4);
+  const at = (x, y) => h[Math.min(H - 1, Math.max(0, y)) * W + ((x + W) % W)];
+  const s = 2.2;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const dx = -(at(x + 1, y) - at(x - 1, y)) * s, dy = -(at(x, y + 1) - at(x, y - 1)) * s;
+    const len = Math.hypot(dx, dy, 1), i = (y * W + x) * 4;
+    nrm[i] = (-dx / len * 0.5 + 0.5) * 255; nrm[i + 1] = (dy / len * 0.5 + 0.5) * 255; nrm[i + 2] = (1 / len * 0.5 + 0.5) * 255; nrm[i + 3] = 255;
+    const a = Math.min(1, (at(x, y) + at(x + 1, y) + at(x - 1, y) + at(x, y + 1) + at(x, y - 1)) * 3);  // 凹點周圍一點點也顯示
+    alpha[i] = alpha[i + 1] = alpha[i + 2] = a * 255; alpha[i + 3] = 255;
+  }
+  const mk = (data, srgb) => {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    c.getContext('2d').putImageData(new ImageData(data, W, H), 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = THREE.RepeatWrapping; t.anisotropy = maxAniso; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    return t;
+  };
+  const out = { normal: mk(nrm, false), alpha: mk(alpha, false) };
+  cache.set(key, out);
+  return out;
+}
+
 /* ---------- 臂托海綿墊：霧面黑＋細格紋（壓紋） ---------- */
 export const FOAM_TILE_M = 0.012; // 一格約 3mm
 export function getFoamTextures() {

@@ -54,6 +54,7 @@ export function createBikeView(container, store, opts = {}) {
     syncParts(now, start, false);
     if (focused) { built.setFocus(focused); built.focus.value = 1; }
     built.setLights(now.lightsOn);
+    built.setShoes(now.shoesOn);
     // 先在背景編譯新車的 shader（支援 KHR_parallel_shader_compile 的瀏覽器不會卡住主執行緒）
     try { await renderer.compileAsync(built.group, camera, scene); }
     catch (e) { console.warn('[BikeLab] compileAsync 失敗，改為算圖時同步編譯', e); }
@@ -76,7 +77,7 @@ export function createBikeView(container, store, opts = {}) {
       if (id !== prev.build[c] || (c === 'tires' && s.tireWidth !== prev.tireWidth)) current.setPart(c, partFor(c, id, s), animate);
     }
   }
-  store.subscribe((s, prev) => { if (s.lightsOn !== prev.lightsOn) current?.setLights(s.lightsOn); });
+  store.subscribe((s, prev) => { if (s.lightsOn !== prev.lightsOn) current?.setLights(s.lightsOn); if (s.shoesOn !== prev.shoesOn) current?.setShoes(s.shoesOn); });
   store.subscribe((s, prev) => {
     if (!s.bikeId) return;
     if (s.bikeId !== prev.bikeId || s.sizeLabel !== prev.sizeLabel) rebuild(s);

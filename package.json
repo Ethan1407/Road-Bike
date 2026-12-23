@@ -12,7 +12,8 @@
     "validate-data": "node tools/validate-data.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "build-models": "node tools/build-models.mjs"
+    "build-models": "node tools/build-models.mjs",
+    "match": "node tools/match/run.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

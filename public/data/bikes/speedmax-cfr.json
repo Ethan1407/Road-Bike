@@ -81,7 +81,7 @@
   "defaultBuild": {
     "groupset": "red-axs",
     "wheels": "disc",
-    "cockpit": "tt-integrated",
+    "cockpit": "oem-speedmax",
     "tires": "corsa-pro",
     "saddle": "tri-saddle",
     "pedals": "rally-pm",

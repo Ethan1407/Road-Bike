@@ -18,7 +18,7 @@ export function encodeHashLegacy(s) {
 }
 
 /** 解析失敗或不合法的欄位一律忽略（回傳 null 或只含合法欄位的 patch） */
-function decodeHashLegacy(hash) {
+function decodeHashLegacy(hash, mapId = (id) => id) {
   if (typeof hash !== 'string' || hash.length > 2000) return null;
   // 壞掉的 % 編碼（例如 %E0%A4%A）會讓 decodeURIComponent 丟錯 → 該段視為空白
   const seg = hash.replace(/^#/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return ''; } });
@@ -28,16 +28,17 @@ function decodeHashLegacy(hash) {
   ORDER.forEach((cat, i) => {
     let id = seg[2 + i];
     if (!id) return;
+    if (cat !== 'tires') { id = mapId(id); if (!id) return; }
     if (cat === 'tires') {
       const m = id.match(/^(.*)-(\d+)$/);
-      if (m) { id = m[1]; if (DATA.tireWidths.some((w) => w.width === +m[2]) && !widthBlockReason(bike, +m[2])) patch.tireWidth = +m[2]; }
+      if (m) { id = mapId(m[1]); if (DATA.tireWidths.some((w) => w.width === +m[2]) && !widthBlockReason(bike, +m[2])) patch.tireWidth = +m[2]; }
     }
     const part = partById(id);
     if (part?.category === cat && !blockReason(bike, patch.build, cat, id)) patch.build[cat] = id;
   });
-  const comp = partById(seg[3 + ORDER.length]);
+  const comp = seg[3 + ORDER.length] && partById(mapId(seg[3 + ORDER.length]));
   if (comp?.category === 'computer') patch.build.computer = comp.id;
-  EXTRA().forEach((cat, i) => { const pt = partById(seg[4 + ORDER.length + i]); if (pt?.category === cat) patch.build[cat] = pt.id; });
+  EXTRA().forEach((cat, i) => { const raw = seg[4 + ORDER.length + i]; const pt = raw && partById(mapId(raw)); if (pt?.category === cat) patch.build[cat] = pt.id; });
   patch.build = autoFix(bike, patch.build);
   const look = seg[2 + ORDER.length]?.match(/^(\d+)([pgm])?$/);
   if (look) {
@@ -52,6 +53,8 @@ function decodeHashLegacy(hash) {
  * 短鍵：g 套件、w 輪組、c 把手、t 輪胎-寬度、s 坐墊、p 卡踏、k 配色+塗裝、pc 車表；改裝分類直接用分類 id 當鍵
  */
 const SHORT = { groupset: 'g', wheels: 'w', cockpit: 'c', saddle: 's', pedals: 'p', computer: 'pc' };
+/** 分享網址的資料版本：v=1 起。資料改版移除零件時，舊連結的零件依 parts.json 的 replaced 對照換成替代品 */
+export const HASH_VERSION = 1;
 const keyOf = (cat) => SHORT[cat] ?? cat;
 
 export function encodeHash(s) {
@@ -66,16 +69,33 @@ export function encodeHash(s) {
   }
   const look = `${s.colorIndex}${FINISH_CODE[s.finishId] ?? 'p'}`;
   if (look !== '0p') q.push(['k', look]);
-  const query = q.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
-  return `#${encodeURIComponent(s.bikeId)}/${encodeURIComponent(s.sizeLabel)}${query ? '?' + query : ''}`;
+  const query = [['v', HASH_VERSION], ...q].map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+  return `#${encodeURIComponent(s.bikeId)}/${encodeURIComponent(s.sizeLabel)}?${query}`;
+}
+
+/** 已移除的零件 → 替代品：回傳 { id, replaced }；id 為 undefined 代表沿用車款預設 */
+function replacement(id) {
+  if (partById(id) || !Object.hasOwn(DATA.replaced ?? {}, id)) return { id, replaced: false };
+  return { id: DATA.replaced[id] ?? undefined, replaced: true };
 }
 
 /** 解析失敗或不合法的欄位一律忽略（回傳 null 或只含合法欄位的 patch）；新舊格式都能讀 */
 export function decodeHash(hash) {
+  return decodeHashWithNotes(hash)?.patch ?? null;
+}
+
+/** 同 decodeHash，另外回傳 replaced：舊連結裡已移除、被換成替代品的零件 id（給「部分零件已更新」提示用） */
+export function decodeHashWithNotes(hash) {
+  const replaced = [];
+  const patch = decodeHashInner(hash, (id) => { const r = replacement(id); if (r.replaced) replaced.push(id); return r.id; });
+  return patch ? { patch, replaced } : null;
+}
+
+function decodeHashInner(hash, mapId) {
   if (typeof hash !== 'string' || hash.length > 2000) return null;
   const raw = hash.replace(/^#/, '');
   const [path, query = ''] = raw.split('?');
-  if (!query && path.split('/').length > 2) return decodeHashLegacy(hash);   // 舊格式
+  if (!query && path.split('/').length > 2) return decodeHashLegacy(hash, mapId);   // 舊格式
   const dec = (x) => { try { return decodeURIComponent(x); } catch { return ''; } };     // 壞掉的 % 編碼視為空白
   const [bikeId, sizeLabel] = path.split('/').map(dec);
   const bike = bikeById(bikeId);
@@ -87,14 +107,15 @@ export function decodeHash(hash) {
   for (const c of DATA.categories) {
     let id = params.get(keyOf(c.id));
     if (!id) continue;
+    if (c.id !== 'tires') { id = mapId(id); if (!id) continue; }
     if (c.id === 'tires') {
       const m = id.match(/^(.*)-(\d+)$/);
       if (!m) continue;
-      id = m[1];
+      id = mapId(m[1]);
       const w = +m[2];
       if (DATA.tireWidths.some((x) => x.width === w) && !widthBlockReason(bike, w)) patch.tireWidth = w;
     }
-    const part = partById(id);
+    const part = id && partById(id);
     if (part?.category === c.id && !blockReason(bike, patch.build, c.id, id)) patch.build[c.id] = id;
   }
   patch.build = autoFix(bike, patch.build);

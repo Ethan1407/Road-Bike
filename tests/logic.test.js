@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { DATA, bikeById, partById } from '../src/logic/data.js';
-import { blockReason, widthBlockReason, autoFix, bikePatch, defaultBuild } from '../src/logic/rules.js';
+import { blockReason, notForBike, widthBlockReason, autoFix, bikePatch, defaultBuild } from '../src/logic/rules.js';
 import { computeSummary, partWeight, SIZE_STEP_G } from '../src/logic/summary.js';
 import { recommendSize } from '../src/logic/sizing.js';
-import { encodeHash, encodeHashLegacy, decodeHash } from '../src/logic/hash.js';
+import { encodeHash, encodeHashLegacy, decodeHash, decodeHashWithNotes } from '../src/logic/hash.js';
+import { makeQR } from '../src/logic/qr.js';
 
 const bike = (id) => bikeById(id);
 const state = (id, patch = {}) => ({ ...bikePatch(id), ...patch });
@@ -50,33 +51,54 @@ describe('總價、總重、指標', () => {
 });
 
 describe('相容性規則', () => {
-  it('ISP 車款（TCR）不能換避震／偏移座管', () => {
-    const b = bike('tcr-advanced-sl'), s = state('tcr-advanced-sl');
-    expect(blockReason(b, s.build, 'seatpost', 'sp-suspension')).toMatch(/ISP/);
-    expect(blockReason(b, s.build, 'seatpost', 'sp-offset')).toMatch(/ISP/);
-    expect(blockReason(b, s.build, 'seatpost', 'sp-stock')).toBeNull();
-    // 一般車架可以換
-    expect(blockReason(bike('tarmac-sl8'), state('tarmac-sl8').build, 'seatpost', 'sp-suspension')).toBeNull();
+  it('副廠座管只能裝在 27.2mm 圓管座管的車架（ISP、空力專用座管都不行）', () => {
+    for (const id of ['tcr-advanced-sl', 'tarmac-sl8', 'madone-gen8']) {
+      const b = bike(id), s = state(id);
+      expect(blockReason(b, s.build, 'seatpost', 'sp-suspension')).toMatch(/27\.2/);
+      expect(blockReason(b, s.build, 'seatpost', 'sp-offset')).toBeTruthy();
+      expect(blockReason(b, s.build, 'seatpost', 'sp-stock')).toBeNull();
+    }
+    // Aethos 是 27.2mm 圓管座管 → 可以換
+    expect(blockReason(bike('specialized-aethos'), state('specialized-aethos').build, 'seatpost', 'sp-suspension')).toBeNull();
   });
   it('休息把只限三鐵車；三鐵車不能裝公路把', () => {
     const road = bike('tarmac-sl8'), tri = bike('cervelo-p5');
     for (const id of ['tt-bar', 'tt-mono', 'tt-wrap', 'tt-bar-hyd']) expect(blockReason(road, state('tarmac-sl8').build, 'cockpit', id)).toBeTruthy();
-    for (const id of ['split', 'integrated', 'clip-on']) expect(blockReason(tri, state('cervelo-p5').build, 'cockpit', id)).toBeTruthy();
+    for (const id of ['split', 'oem-rapide', 'clip-on', 'pro-vibe-evo']) expect(blockReason(tri, state('cervelo-p5').build, 'cockpit', id)).toBeTruthy();
     expect(blockReason(road, state('tarmac-sl8').build, 'cockpit', 'clip-on')).toBeNull();
   });
-  it('原廠一體把車架不能裝分離式把手', () => {
-    expect(blockReason(bike('madone-gen8'), state('madone-gen8').build, 'cockpit', 'split')).toBeTruthy();
+  it('原廠一體把車架不能裝分離式或副廠把手', () => {
+    for (const id of ['split', 'pro-vibe-evo', 'blackinc-barstem']) expect(blockReason(bike('madone-gen8'), state('madone-gen8').build, 'cockpit', id)).toBeTruthy();
+  });
+  it('原廠專用零件只適用自己的車款（notBike 規則）', () => {
+    expect(state('tarmac-sl8').build.cockpit).toBe('oem-rapide');
+    expect(blockReason(bike('tarmac-sl8'), state('tarmac-sl8').build, 'cockpit', 'oem-rapide')).toBeNull();
+    expect(blockReason(bike('madone-gen8'), state('madone-gen8').build, 'cockpit', 'oem-rapide')).toBeTruthy();
+    expect(blockReason(bike('madone-gen8'), state('madone-gen8').build, 'bottles', 'bt-2aero')).toBeNull();
+    expect(blockReason(bike('tarmac-sl8'), state('tarmac-sl8').build, 'bottles', 'bt-2aero')).toMatch(/Madone/);
+  });
+  it('notForBike：其他車款的原廠零件與不同車種的把手要隱藏，副廠零件不隱藏', () => {
+    const tarmac = bike('tarmac-sl8'), p5 = bike('cervelo-p5');
+    expect(notForBike(tarmac, 'oem-trek-rsl')).toBe(true);
+    expect(notForBike(tarmac, 'oem-rapide')).toBe(false);
+    expect(notForBike(tarmac, 'tt-mono')).toBe(true);
+    expect(notForBike(tarmac, 'pro-vibe-evo')).toBe(false);
+    expect(notForBike(p5, 'oem-rapide')).toBe(true);
+    expect(notForBike(p5, 'oem-p5')).toBe(false);
+    expect(notForBike(p5, 'cs-1033')).toBe(false);           // 依套件的軟規則不算結構不相容
   });
   it('輪胎間隙：Dogma F 最大 28c', () => {
     expect(widthBlockReason(bike('dogma-f'), 30)).toMatch(/28/);
     expect(widthBlockReason(bike('dogma-f'), 28)).toBeNull();
   });
-  it('軟規則：換 SRAM 套件時飛輪自動改成可用的選項，雙邊功率計自動避開 165mm 曲柄', () => {
+  it('軟規則：換 SRAM 套件時，飛輪、大盤、功率大盤自動改成 SRAM 相容的選項', () => {
     const b = bike('tarmac-sl8'), s = state('tarmac-sl8');
-    expect(blockReason(b, { ...s.build, cassette: 'cs-1134' }, 'groupset', 'red-axs')).toBeNull(); // 觸發零件不被擋
-    const fixed = autoFix(b, { ...s.build, cassette: 'cs-1134', groupset: 'red-axs' });
-    expect(blockReason(b, fixed, 'cassette', fixed.cassette)).toBeNull();
-    expect(autoFix(b, { ...s.build, crank: 'crank-165', powermeter: 'pm-dual' }).crank).not.toBe('crank-165');
+    const before = { ...s.build, cassette: 'cs-1134', chainring: 'cr-5436', powermeter: 'pm-dual' };
+    expect(blockReason(b, before, 'groupset', 'red-axs')).toBeNull(); // 觸發零件不被擋
+    const fixed = autoFix(b, { ...before, groupset: 'red-axs' });
+    for (const c of ['cassette', 'chainring', 'powermeter']) expect(blockReason(b, fixed, c, fixed[c])).toBeNull();
+    expect(fixed.powermeter).not.toBe('pm-dual');
+    expect(fixed.chainring).not.toBe('cr-5436');
   });
 });
 
@@ -124,9 +146,9 @@ describe('網址 hash 解析', () => {
   });
   it('新格式只記錄和預設不同的欄位；預設組合只有車款與尺寸', () => {
     const def = state('dogma-f');
-    expect(encodeHash(def)).toBe(`#dogma-f/${def.sizeLabel}`);
+    expect(encodeHash(def)).toBe(`#dogma-f/${def.sizeLabel}?v=1`);
     const h = encodeHash({ ...def, build: { ...def.build, wheels: 'c65' }, tireWidth: 25 });
-    expect(h).toBe(`#dogma-f/${def.sizeLabel}?w=c65&t=${def.build.tires}-25`);
+    expect(h).toBe(`#dogma-f/${def.sizeLabel}?v=1&w=c65&t=${def.build.tires}-25`);
     expect(h.split('/').length).toBeLessThanOrEqual(2);
   });
   it('舊格式（27 段）的完整連結仍可讀取，且與新格式解析結果相同', () => {
@@ -150,6 +172,16 @@ describe('網址 hash 解析', () => {
   });
   it('舊格式連結（沒有車表與改裝分類）仍可解析', () => {
     expect(decodeHash('#tarmac-sl8/56/duraace/c50/split/corsa-pro-28/short/pd-r9100/0p').build.groupset).toBe('duraace');
+  });
+  it('資料改版：舊連結引用已移除的零件 → 換成替代品並回報（部分零件已更新）', () => {
+    const r = decodeHashWithNotes('#tarmac-sl8/56?c=integrated&bartape=tape-frame');
+    expect(r.replaced.sort()).toEqual(['integrated', 'tape-frame']);
+    expect(r.patch.build.cockpit).toBe(state('tarmac-sl8').build.cockpit);   // integrated → 車款預設（Roval Rapide）
+    expect(r.patch.build.bartape).toBe('tape-black');
+    // 舊的 27 段格式也一樣
+    expect(decodeHashWithNotes('#madone-gen8/M/duraace/c50/integrated/corsa-pro-28/short/pd-r9100/0p').replaced).toEqual(['integrated']);
+    // 現行零件、垃圾字串都不算「已更新」
+    expect(decodeHashWithNotes('#tarmac-sl8/56?v=1&w=c65&g=<script>').replaced).toEqual([]);
   });
   it('不存在的車款 id → null（呼叫端改用預設車款）', () => {
     expect(decodeHash('#no-such-bike/56')).toBeNull();
@@ -237,4 +269,24 @@ describe('自訂車款（網址裡的 custom-<slug>）', async () => {
       expect(decodeHash(h), h).toBeNull();
     }
   });
+});
+
+describe('輪組框高顯示', () => {
+  it('波浪框、前後不同框高、一般框高', async () => {
+    const { rimDepthLabel } = await import('../src/logic/data.js');
+    expect(rimDepthLabel(partById('zipp-858').visual)).toBe('77–82');
+    expect(rimDepthLabel(partById('roval-clx2').visual)).toBe('51／60');
+    expect(rimDepthLabel(partById('c50').visual)).toBe('50');
+  });
+});
+
+describe('QR code', () => {
+  it('依長度選版本，三個角有定位圖形', () => {
+    const short = makeQR('https://example.com', 'M'), long = makeQR('https://x.vercel.app/#tarmac-sl8/56?v=1&w=zipp-858&c=oem-rapide&t=gp5000-28&s=3d&p=speedplay&k=1g', 'M');
+    expect(short.size).toBe(short.version * 4 + 17);
+    expect(long.version).toBeGreaterThan(short.version);
+    const finder = (q, x0, y0) => [0, 6].every((d) => q.modules[y0][x0 + d] && q.modules[y0 + d][x0]) && q.modules[y0 + 3][x0 + 3] && !q.modules[y0 + 1][x0 + 1];
+    for (const q of [short, long]) { expect(finder(q, 0, 0)).toBe(true); expect(finder(q, q.size - 7, 0)).toBe(true); expect(finder(q, 0, q.size - 7)).toBe(true); }
+  });
+  it('資料太長回傳 null', () => { expect(makeQR('x'.repeat(4000), 'H')).toBeNull(); });
 });

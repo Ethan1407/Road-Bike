@@ -75,3 +75,17 @@ async function openBrandOf(page, id) {
   const group = page.locator(`.brand-group:has(.bike-card[data-id="${id}"])`);
   if (!(await group.evaluate((d) => d.open))) await group.locator('summary').click();
 }
+
+test('舊分享連結引用已下架的零件：自動換成替代品並提示「部分零件已更新」', async ({ page }) => {
+  await page.goto('/#tarmac-sl8/56?c=integrated&bartape=tape-frame');
+  await expect(page.locator('.toast')).toContainText('部分零件已更新');
+  await expect(page).toHaveURL(/#tarmac-sl8\/56\?v=1/);                 // 換成新格式（含版本）
+  expect(page.url()).not.toContain('integrated');
+});
+
+test('分享連結（沒有下架零件）開啟後維持連結裡的車款與零件，不被預設車款蓋掉', async ({ page }) => {
+  await page.goto('/#dogma-f/550?v=1&w=c65');
+  await expect(page.locator('.sum-price-num')).toContainText('NT$');
+  await page.waitForTimeout(800);
+  await expect(page).toHaveURL(/#dogma-f\/550\?v=1&w=c65/);
+});

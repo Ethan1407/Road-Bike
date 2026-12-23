@@ -11,6 +11,7 @@ export function createStore(init = {}) {
     tireWidth: 28,     // 輪胎寬度（c）
     saved: [],         // 組合比較（最多 2 組）
     lightsOn: false,   // 車燈開關（不存進網址）
+    shoesOn: false,    // 卡鞋開關（預設隱藏、不存進網址）
     ...init,
   };
   const listeners = new Set();
@@ -34,3 +35,4 @@ export * from './logic/rules.js';
 export * from './logic/summary.js';
 export * from './logic/sizing.js';
 export * from './logic/hash.js';
+export * from './logic/qr.js';

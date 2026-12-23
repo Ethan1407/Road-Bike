@@ -82,7 +82,7 @@
   "defaultBuild": {
     "groupset": "duraace",
     "wheels": "c65",
-    "cockpit": "integrated",
+    "cockpit": "oem-ccy1",
     "tires": "gp5000",
     "saddle": "short",
     "pedals": "pd-r8000",

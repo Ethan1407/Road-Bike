@@ -15,6 +15,7 @@ export function setCoreData({ index, parts, templates }) {
   DATA.index = [...(index?.bikes ?? [])];
   DATA.finishes = index?.finishes ?? [];
   for (const k of ['categories', 'parts', 'rules', 'tireWidths', 'groups']) DATA[k] = parts?.[k] ?? [];
+  DATA.replaced = parts?.replaced ?? {};   // 已移除的零件 id → 替代品 id（null = 依車款預設）；舊分享連結用
   DATA.templates = templates ?? null;
 }
 
@@ -46,3 +47,10 @@ export const bikeById = (id) => {
 };
 export const partById = (id) => (typeof id === 'string' ? DATA.parts.find((x) => x.id === id) : undefined);
 export const sizeOf = (bike, label) => bike.sizes.find((s) => s.label === label) ?? bike.sizes.find((s) => s.label === bike.defaultSize);
+
+/** 輪組框高顯示文字：波浪框「77–82」、前後不同「51／60」、一般「50」（單位 mm 由呼叫端加） */
+export function rimDepthLabel(v) {
+  if (!v?.rimDepth) return '';
+  const f = v.wave ? `${v.rimDepth}–${v.rimDepth + v.wave.amp}` : `${v.rimDepth}`;
+  return v.rimDepthRear && v.rimDepthRear !== v.rimDepth ? `${f}／${v.rimDepthRear}` : f;
+}

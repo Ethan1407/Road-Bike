@@ -23,7 +23,7 @@ SIZE = opt.get('size', 'all')
 VOXEL = float(opt.get('voxel', 0.0016))
 TRIS = int(opt.get('tris', 30000))
 AO = int(opt.get('ao', 512))
-OUT = os.path.join(ROOT, 'public', 'models', 'frames', BIKE_ID)
+OUT = opt.get('out') or os.path.join(ROOT, 'public', 'models', 'frames', BIKE_ID)   # --out <資料夾>：試做時輸出到別處，不覆蓋正式模型
 
 with open(os.path.join(ROOT, 'public', 'data', 'bikes', BIKE_ID + '.json'), encoding='utf-8') as f:
     BIKE = json.load(f)
@@ -404,6 +404,190 @@ def build_frame(p):
         k0 = dtB + dtDir * 0.09 + back * (dtw * 0.5)
         sweep([k0, k0 + dtDir * 0.11 + back * 0.02, k0 + dtDir * 0.24 + back * 0.004], [0.05, 0.07, 0.04], [0.05, 0.056, 0.044], 'aero', seg=32, flare={'start': (0.9, 0.2), 'end': (0.9, 0.25)})
 
+# ---------------------------------------------------------------- 照片描圖輪廓 → 多截面放樣（src/data/profiles/<id>.json）
+# 每個零件的側面輪廓（mm，BB 原點）切成一片片截面：截面在側面的高度＝輪廓上下緣距離，正面寬度依零件與 shape 決定
+# 描圖時的尺寸以外，其他尺寸用關鍵點（BB、前後軸、頭管上下、座管頂、座桿頂）做反距離加權變形
+PROFILE_FILE = os.path.join(ROOT, 'src', 'data', 'profiles', BIKE_ID + '.json')
+PROFILE = None
+if opt.get('profile', 'on') != 'off' and os.path.exists(PROFILE_FILE):
+    with open(PROFILE_FILE, encoding='utf-8') as f:
+        PROFILE = json.load(f)
+
+def bez_sample(c, n=16):
+    """3n+1 個控制點的貝茲曲線 → 折線（mm 的 2D Vector）"""
+    pts = [V(x, y) for x, y in c]
+    out = []
+    for s in range((len(pts) - 1) // 3):
+        p0, p1, p2, p3 = pts[3 * s:3 * s + 4]
+        for k in range(n):
+            t = k / n; u = 1 - t
+            out.append(p0 * u ** 3 + p1 * (3 * u * u * t) + p2 * (3 * u * t * t) + p3 * t ** 3)
+    out.append(pts[-1])
+    return out
+
+def keypoints_mm(p):
+    """描圖用的關鍵點（mm）；照片尺寸和目標尺寸各算一次，差值拿來變形"""
+    k = lambda v: V(v.x / MM, v.y / MM)
+    return [V(0, 0), k(p['rear']), k(p['front']), k(p['ht_top']), k(p['ht_bot']), k(p['seat_j']), k(p['post_top'])]
+
+def make_warp(src_k, dst_k):
+    if all((a - b).length < 0.01 for a, b in zip(src_k, dst_k)):
+        return lambda q: q
+    def warp(q):
+        sw, d = 0.0, V(0, 0)
+        for a, b in zip(src_k, dst_k):
+            w = 1.0 / max((q - a).length, 1.0) ** 2
+            sw += w; d += (b - a) * w
+        return q + d / sw
+    return warp
+
+def slice_polygon(poly, origin, axis, step=3.0):
+    """封閉輪廓沿 axis 切片：回傳 [(中心, 高度, 參數 t)]（mm）"""
+    n = V(-axis.y, axis.x)
+    proj = [(q - origin).dot(axis) for q in poly]
+    s0, s1 = min(proj), max(proj)
+    inset = min(2.0, (s1 - s0) * 0.02)
+    s0 += inset; s1 -= inset
+    count = max(6, min(160, int((s1 - s0) / step)))
+    out = []
+    for i in range(count + 1):
+        s = s0 + (s1 - s0) * i / count
+        hits = []
+        for j in range(len(poly)):
+            a, b = poly[j], poly[(j + 1) % len(poly)]
+            pa, pb = proj[j] - s, proj[(j + 1) % len(poly)] - s
+            if (pa <= 0 < pb) or (pb <= 0 < pa):
+                q = a.lerp(b, pa / (pa - pb))
+                hits.append((q - origin).dot(n))
+        if len(hits) >= 2:
+            lo, hi = min(hits), max(hits)
+            out.append((origin + axis * s + n * ((lo + hi) / 2), hi - lo, i / count))
+    return out
+
+def superellipse(phi, e):
+    c, s = math.cos(phi), math.sin(phi)
+    return math.copysign(abs(c) ** (2 / e), c), math.copysign(abs(s) ** (2 / e), s)
+
+def loft(stations, width, z=0.0, kind='round', rad=28, smooth=2):
+    """截面放樣：stations [(中心 mm, 高度 mm, t)]、width(t)→正面寬（mm）、z(t)→側向位置（mm）"""
+    if len(stations) < 2:
+        return
+    cs = [c for c, _, _ in stations]
+    for _ in range(smooth):    # 中心線輕微平滑（照片取樣的鋸齒）
+        cs = [cs[0]] + [(cs[i - 1] + cs[i] * 2 + cs[i + 1]) / 4 for i in range(1, len(cs) - 1)] + [cs[-1]]
+    zf = z if callable(z) else (lambda t: z)
+    rings = []
+    for i, (c, depth, t) in enumerate(stations):
+        T = (cs[min(i + 1, len(cs) - 1)] - cs[max(i - 1, 0)]).normalized()
+        N = V(-T.y, T.x)
+        lead = N.x                                   # 迎風面：截面朝 +x 的那側做成前緣
+        sgn = 1 if lead >= 0 else -1
+        d, w = depth / 2 * MM, max(width(t), 1.0) / 2 * MM
+        center = V(cs[i].x * MM, cs[i].y * MM, zf(t) * MM)
+        ring = []
+        for k in range(rad):
+            phi = k / rad * math.tau
+            if kind == 'aero' and abs(lead) > 0.35:
+                u, v = profile('aero', phi)
+                u *= sgn
+            elif kind == 'flat':
+                u, v = superellipse(phi, 3.2)
+            else:
+                u, v = math.cos(phi), math.sin(phi)
+            ring.append(center + V(N.x * u * d, N.y * u * d, 0) + V(0, 0, v * w))
+        rings.append(ring)
+    vs = [[MESH.verts.new(to_blender(q)) for q in r] for r in rings]
+    for a, b in zip(vs, vs[1:]):
+        for j in range(rad):
+            MESH.faces.new((a[j], a[(j + 1) % rad], b[(j + 1) % rad], b[j]))
+    for r, ring, flip in ((vs[0], rings[0], True), (vs[-1], rings[-1], False)):   # 端面封口（Remesh 需要封閉體）
+        mid = MESH.verts.new(to_blender(sum(ring, V(0, 0, 0)) / rad))
+        for j in range(rad):
+            f = (r[j], r[(j + 1) % rad], mid)
+            MESH.faces.new(f[::-1] if flip else f)
+
+def build_from_profile(p):
+    src_size = next((z for z in BIKE['sizes'] if z['label'] == PROFILE.get('size')), None)
+    warp = make_warp(keypoints_mm(compute_points(src_size)), keypoints_mm(p)) if src_size else (lambda q: q)
+    parts = PROFILE['parts']
+    aero = S.get('tubeProfile', 'round') != 'round'
+    tri = bool(S.get('tri'))
+    kind = 'aero' if aero else 'round'
+    mm = lambda v: V(v.x / MM, v.y / MM)
+
+    def poly_of(name):
+        part = parts.get(name)
+        if not part:
+            return None
+        if part['kind'] == 'outline':
+            return [warp(q) for q in bez_sample(part['path'])][:-1]
+        up, lo = bez_sample(part['upper']), bez_sample(part['lower'])
+        return [warp(q) for q in up + lo[::-1]]
+
+    def axis_of(name):
+        up, lo = bez_sample(parts[name]['upper'], 2), bez_sample(parts[name]['lower'], 2)
+        a, b = warp((up[0] + lo[0]) / 2), warp((up[-1] + lo[-1]) / 2)
+        return a, (b - a).normalized()
+
+    ttw, dtw = S.get('topTubeWidth', 30), S.get('downTubeWidth', 46)
+    cap = lambda v, lo, hi: max(lo, min(hi, v))
+    # 每個截面的「正面寬度」：圓管＝側面高度；翼型管窄（約 0.55 倍，不小於 shape 指定寬度的 0.7 倍）
+    def wfun(stations, ratio_round, ratio_aero, lo, hi):
+        table = {round(t, 4): d for _, d, t in stations}
+        def f(t):
+            key = min(table, key=lambda k: abs(k - t))
+            return cap(table[key] * (ratio_aero if aero else ratio_round), lo, hi)
+        return f
+
+    def run(name, ratio_round, ratio_aero, lo, hi, z=0.0, k=None):
+        poly = poly_of(name)
+        if not poly:
+            return
+        st = slice_polygon(poly, *axis_of(name))
+        loft(st, wfun(st, ratio_round, ratio_aero, lo, hi), z, k or kind)
+
+    run('topTube', 1.0, 0.6, 18, ttw * 1.4)
+    run('downTube', 1.0, 0.62, 30, dtw * 1.5)
+    if 'seatTube' in parts:
+        run('seatTube', 0.95, 0.55, 24, 46)
+    if 'seatpost' in parts:   # ISP 或一般座桿：都是車架外型的一部分（座桿色同車架）
+        run('seatpost', 1.0, 0.55, 16, 32, k='aero' if (aero or S.get('isp')) else 'round')
+    # 後上叉、後下叉：左右兩支，側向位置從接點往後勾張開
+    for side in (1, -1):
+        run('seatstay', 0.8, 0.7, 9, 18, z=lambda t, s=side: s * (12 + (64 - 12) * t ** 0.9))
+        run('chainstay', 0.75, 0.75, 12, 26, z=lambda t, s=side: s * (40 + (66 - 40) * min(1, t * 1.3)))
+    # 頭管（含鼻錐等前緣造型）：側面輪廓沿轉向軸切片，正面寬度上細下粗（1-1/8"→1.5" 錐管）
+    if 'headTube' in parts:
+        ht_a, ht_b = mm(p['ht_top']), mm(p['ht_bot'])
+        st = slice_polygon(poly_of('headTube'), ht_a, (ht_b - ht_a).normalized())
+        hw = (lambda t: 60 + 14 * t) if tri else (lambda t: 46 + 12 * t)
+        loft(st, hw, 0, 'aero' if (aero or S.get('noseCone')) else 'round')
+    # 前叉：側面輪廓切片後左右各一支；叉肩處寬度大、兩支在中間重疊 → Remesh 後成為一體的叉肩
+    if 'fork' in parts:
+        fa, fb = mm(p['ht_bot']), mm(p['front'])
+        st = slice_polygon(poly_of('fork'), fa, (fb - fa).normalized())
+        for side in (1, -1):
+            loft(st, lambda t: 22 + 36 * max(0, 1 - t / 0.22) ** 1.5, lambda t, s=side: s * (26 + 28 * min(1, t * 1.6)), kind)
+    # 五通：側面輪廓沿 x 切片，正面寬度＝BB 殼寬（約 86mm，方圓截面）
+    if 'bb' in parts:
+        st = slice_polygon(poly_of('bb'), V(-60, 0), V(1, 0))
+        loft(st, lambda t: 86, 0, 'flat')
+    # 後勾：薄板（左右）
+    if 'dropout' in parts:
+        r = mm(p['rear'])
+        cs_dir = (r - V(0, 0)).normalized()
+        st = slice_polygon(poly_of('dropout'), r - cs_dir * 40, cs_dir)
+        for side in (1, -1):
+            loft(st, lambda t: 11, side * 66.0, 'flat')
+    # 三鐵：儲物盒、上管補給盒
+    for name, w in (('storage', 52), ('bento', 42)):
+        if name in parts:
+            poly = poly_of(name)
+            c = sum(poly, V(0, 0)) / len(poly)
+            far = max(poly, key=lambda q: (q - c).length)
+            st = slice_polygon(poly, c, (far - c).normalized())
+            loft(st, lambda t, w=w: w, 0, 'flat')
+
 # ---------------------------------------------------------------- Blender 處理：Remesh → 平滑 → 減面 → UV → AO → 匯出
 def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -469,6 +653,31 @@ def write_mesh(obj, base):
         f.write(struct.pack(f'<{len(idx)}I', *idx))
     return len(idx) // 3
 
+def render_preview(obj, path, p):
+    """--preview <png>：正側面正交算圖（Workbench），用來和參考照片並排比對（驅動側、車頭朝右）"""
+    scene = bpy.context.scene
+    scene.render.engine = 'BLENDER_WORKBENCH'
+    scene.display.shading.light = 'STUDIO'
+    scene.display.shading.color_type = 'SINGLE'
+    scene.display.shading.single_color = (0.08, 0.08, 0.09)
+    scene.display.shading.show_cavity = True
+    scene.render.film_transparent = False
+    scene.render.resolution_x, scene.render.resolution_y = 1600, 1000
+    if not scene.world:
+        scene.world = bpy.data.worlds.new('w')
+    scene.world.color = (0.92, 0.92, 0.9)
+    cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
+    scene.collection.objects.link(cam)
+    cam.data.type = 'ORTHO'
+    cam.data.ortho_scale = 1.75
+    cx = (p['rear'].x + p['front'].x) / 2
+    cam.location = (cx, -3.0, 0.32)             # Blender：-y 是驅動側（網頁 +z）
+    cam.rotation_euler = (math.pi / 2, 0, 0)
+    scene.camera = cam
+    scene.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    print(f"[build_frame] 預覽圖 {path}")
+
 def build_size(size):
     t0 = time.time()
     reset_scene()
@@ -476,12 +685,22 @@ def build_size(size):
     MESH = bmesh.new()
     CUTTERS.clear()
     p = compute_points(size)
-    build_frame(p)
+    if PROFILE:
+        build_from_profile(p)
+    else:
+        build_frame(p)
     obj = make_object(f"{BIKE_ID}-{size['label']}")
     raw = len(obj.data.polygons)
-    # 一體成型：所有管件融成一個表面（接點自然圓滑，沒有交叉的管子）
-    apply_mod(obj, 'REMESH', mode='VOXEL', voxel_size=VOXEL, adaptivity=0.0)
-    apply_mod(obj, 'CORRECTIVE_SMOOTH', iterations=6, smooth_type='LENGTH_WEIGHTED', use_only_smooth=True)
+    if PROFILE:
+        # 照片輪廓：體素重構（接點一體成型）→ 平滑 → 細分（1 級，曲面更圓順）→ 之後減面
+        apply_mod(obj, 'REMESH', mode='VOXEL', voxel_size=VOXEL * 1.5, adaptivity=0.0)
+        apply_mod(obj, 'CORRECTIVE_SMOOTH', iterations=10, smooth_type='LENGTH_WEIGHTED', use_only_smooth=True)
+        apply_mod(obj, 'SMOOTH', factor=0.5, iterations=4)
+        apply_mod(obj, 'SUBSURF', levels=1, render_levels=1)
+    else:
+        # 一體成型：所有管件融成一個表面（接點自然圓滑，沒有交叉的管子）
+        apply_mod(obj, 'REMESH', mode='VOXEL', voxel_size=VOXEL, adaptivity=0.0)
+        apply_mod(obj, 'CORRECTIVE_SMOOTH', iterations=6, smooth_type='LENGTH_WEIGHTED', use_only_smooth=True)
     if CUTTERS:
         # 布林切割（開孔、削面），再以較細的 Remesh＋平滑把切口邊緣修圓
         for i, cbm in enumerate(CUTTERS):
@@ -517,8 +736,10 @@ def build_size(size):
         for i in range(1, len(pts) - 1):
             a, b, c = pts[0], pts[i], pts[i + 1]
             area_uv += abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)) / 2
+    if opt.get('preview'):
+        render_preview(obj, opt['preview'].replace('{size}', size['label']), p)
     tris = write_mesh(obj, base)
-    meta = {'bike': BIKE_ID, 'size': size['label'], 'triangles': tris, 'uvMeters': math.sqrt(area3d / max(area_uv, 1e-9)), 'ao': bool(AO), 'voxel': VOXEL}
+    meta = {'bike': BIKE_ID, 'size': size['label'], 'triangles': tris, 'source': 'profile' if PROFILE else 'procedural', 'uvMeters': math.sqrt(area3d / max(area_uv, 1e-9)), 'ao': bool(AO), 'voxel': VOXEL}
     with open(base + '.meta.json', 'w', encoding='utf-8') as f:
         json.dump(meta, f)
     print(f"[build_frame] {BIKE_ID} {size['label']}: 管件 {raw} 面 → {tris} 三角形，{time.time() - t0:.1f}s")

@@ -1,4 +1,4 @@
-import { DATA, getState, setState, subscribe, computeSummary, bikeById, sizeOf } from '../state.js';
+import { DATA, getState, setState, subscribe, computeSummary, bikeById, sizeOf, bikePatch } from '../state.js';
 import { reducedMotion } from '../scene/setupScene.js';
 import { loadBike } from '../dataLoader.js';
 import { showToastError } from './loadError.js';
@@ -134,18 +134,26 @@ export function initSummary(root, { onOverview } = {}) {
 
 const snapshot = (s) => ({ bikeId: s.bikeId, sizeLabel: s.sizeLabel, build: { ...s.build }, tireWidth: s.tireWidth, colorIndex: s.colorIndex, finishId: s.finishId });
 
-/** 價格明細：車架組＋每項零件（名稱、重量、價格）＋合計 */
-export function priceRows(sum, s) {
+/**
+ * 價格明細：車架組＋每項零件（名稱、重量、價格）＋合計
+ *   compact：只列主要零件與「和原廠不同」的零件，其餘原廠配置收成一行可展開（組合總覽用）
+ */
+export function priceRows(sum, s, { compact = false } = {}) {
   const frameRef = sum.bike.priceRef ?? (sum.bike.custom ? t('程式推估價格') : '');
-  const rows = [{ cat: t('車架組'), name: esc(`${sum.bike.model} · ${sum.size.label}`) + t('（車架＋前叉＋座管）'), w: sum.frameWeight, p: sum.bike.basePrice, ref: frameRef }];
+  const stock = compact ? (bikePatch(s.bikeId)?.build ?? {}) : {};
+  const rows = [{ cat: t('車架組'), name: esc(`${sum.bike.model} · ${sum.size.label}`) + t('（車架＋前叉＋座管）'), w: sum.frameWeight, p: sum.bike.basePrice, ref: frameRef, show: true }];
   for (const x of sum.items) {
-    rows.push({ cat: x.category.name, name: x.part ? x.part.name + (x.category.id === 'tires' ? ` · ${s.tireWidth}c × 2` : '') : '—', w: x.weight, p: x.price, ref: x.part?.priceRef ?? '' });
+    const changed = x.part && x.part.id !== stock[x.category.id];
+    rows.push({ cat: x.category.name, name: x.part ? x.part.name + (x.category.id === 'tires' ? ` · ${s.tireWidth}c × 2` : '') : '—', w: x.weight, p: x.price, ref: x.part?.priceRef ?? '',
+      show: !compact || x.category.group === 'main' || changed, changed: compact && changed });
   }
-  // 窄欄用兩行排版：第一行「項目 … 價格」，第二行「品名 · 重量」，來源收在最下面一行小字
-  return rows.map((r) => `<li>
-      <div class="pl-top"><span class="pl-cat">${r.cat}</span><span class="pl-price mono">${NT(r.p || 0)}</span></div>
+  const li = (r) => `<li class="${r.show ? '' : 'pl-stock'}${r.changed ? ' pl-changed' : ''}"${r.show ? '' : ' hidden'}>
+      <div class="pl-top"><span class="pl-cat">${r.cat}${r.changed ? ` <em class="pl-badge">${t('改裝')}</em>` : ''}</span><span class="pl-price mono">${NT(r.p || 0)}</span></div>
       <div class="pl-name"><span>${r.name}</span><span class="pl-w mono">${r.w ? r.w + ' g' : '—'}</span></div>
-      ${r.ref ? `<div class="price-ref" title="${esc(r.ref)}">${esc(r.ref)}</div>` : ''}</li>`).join('') +
+      ${r.ref ? `<div class="price-ref" title="${esc(r.ref)}">${esc(r.ref)}</div>` : ''}</li>`;
+  const hidden = rows.filter((r) => !r.show).length;
+  return rows.filter((r) => r.show).map(li).join('') +
+    (hidden ? `<li class="pl-more"><button type="button" class="pl-toggle" aria-expanded="false">${t('其餘 {n} 項為原廠配置（展開）', { n: hidden })}</button></li>` + rows.filter((r) => !r.show).map(li).join('') : '') +
     `<li class="pl-total"><span>${t('合計')}</span><span class="mono">${kg(sum.weight)}</span><span class="mono">${NT(sum.price)}</span></li>`;
 }
 

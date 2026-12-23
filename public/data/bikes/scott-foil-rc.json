@@ -85,7 +85,7 @@
   "defaultBuild": {
     "groupset": "ultegra",
     "wheels": "c65",
-    "cockpit": "integrated",
+    "cockpit": "oem-syncros",
     "tires": "gp5000",
     "saddle": "short",
     "pedals": "pd-r8000",

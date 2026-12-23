@@ -47,7 +47,7 @@
       "rider": { "heightMin": 197, "heightMax": 207, "inseamMin": 93, "inseamMax": 97 }
     }
   ],
-  "shape": {
+  "shape": { "roundSeatpost": true,
     "tubeProfile": "round",
     "downTubeWidth": 46,
     "topTubeWidth": 30,

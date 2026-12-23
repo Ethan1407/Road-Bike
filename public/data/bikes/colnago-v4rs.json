@@ -90,7 +90,7 @@
   "defaultBuild": {
     "groupset": "ultegra",
     "wheels": "c50",
-    "cockpit": "integrated",
+    "cockpit": "oem-cc01",
     "tires": "pzero",
     "saddle": "standard",
     "pedals": "pd-r8000",

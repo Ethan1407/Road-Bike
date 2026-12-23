@@ -84,7 +84,7 @@
   "defaultBuild": {
     "groupset": "ultegra",
     "wheels": "c35",
-    "cockpit": "integrated",
+    "cockpit": "oem-canyon-cp0018",
     "tires": "gp5000",
     "saddle": "standard",
     "pedals": "pd-r8000",

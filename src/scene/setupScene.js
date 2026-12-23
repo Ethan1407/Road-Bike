@@ -1,5 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+
+/* HDRI 環境光（Poly Haven「Studio Small 09」，CC0，public/env/）：先用程式生成的攝影棚立即顯示，HDR 下載完再換上；
+ * 載入失敗就維持程式生成的攝影棚（console.warn 說明原因）。多個檢視器（比較頁）共用同一份下載。 */
+const HDRI_URL = `${import.meta.env.BASE_URL}env/studio_small_09_1k.hdr`;
+let hdrPromise = null;
+const loadHdr = () => (hdrPromise ??= new HDRLoader().loadAsync(HDRI_URL).then((tex) => { tex.mapping = THREE.EquirectangularReflectionMapping; return tex; }));
 
 /**
  * 自製攝影棚環境（取代 RoomEnvironment 的細長燈管倒影）：
@@ -67,8 +74,19 @@ export function setupScene(container) {
   const studio = createStudioEnv();
   scene.environment = pmrem.fromScene(studio.env, 0.02).texture;
   studio.dispose();
-  pmrem.dispose();
   scene.environmentIntensity = 1.0;
+  loadHdr().then((hdr) => {
+    const old = scene.environment;
+    scene.environment = pmrem.fromEquirectangular(hdr).texture;
+    scene.environmentRotation.set(0, Math.PI * 0.35, 0);     // 大面柔光箱落在車身側面，亮面車漆有一整片反光
+    scene.environmentIntensity = 0.95;
+    old.dispose();
+    pmrem.dispose();
+    requestRender(true);
+  }).catch((e) => {
+    console.warn('[BikeLab] HDRI 載入失敗，改用程式生成的攝影棚環境：', e?.message ?? e);
+    pmrem.dispose();
+  });
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 50);
   camera.position.set(0.55, 1.0, 3.1);
@@ -170,6 +188,7 @@ export function setupScene(container) {
 
   return {
     resetView,
+    ground,   // 接觸陰影地面（透明背景截圖時暫時隱藏）
     scene,
     camera,
     renderer,

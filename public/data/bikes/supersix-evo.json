@@ -91,7 +91,7 @@
   "defaultBuild": {
     "groupset": "red-axs",
     "wheels": "c50",
-    "cockpit": "integrated",
+    "cockpit": "oem-systembar",
     "tires": "pzero",
     "saddle": "short",
     "pedals": "rally-pm",

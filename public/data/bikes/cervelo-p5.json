@@ -79,7 +79,7 @@
   "defaultBuild": {
     "groupset": "duraace",
     "wheels": "disc",
-    "cockpit": "tt-mantis",
+    "cockpit": "oem-p5",
     "tires": "gp5000",
     "saddle": "tri-saddle",
     "pedals": "pd-r9100",

@@ -4,3 +4,8 @@ dist
 .env.*
 test-results
 playwright-report
+
+# 描圖參考照片（只在本機使用，不提交、不部署）
+tools/refs/
+# 照片比對輸出（含參考照片的疊圖，不 commit）
+tools/match/out/

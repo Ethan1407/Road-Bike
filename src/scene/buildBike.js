@@ -678,7 +678,7 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
   }
   applyLook(mats, look); // 車架建好後再套（漸層需要頂點）
 
-  // group（世界）→ bikeG（隨胎高上下）→ frame / partsRoot；shoesRoot 固定在地面
+  // group（世界）→ bikeG（隨胎高上下）→ frame / partsRoot（卡鞋也在 partsRoot：扣在踏板上）
   const group = new THREE.Group();
   group.name = bike.id;
   const bikeG = new THREE.Group();
@@ -693,10 +693,8 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
   partsRoot.name = 'parts';
   partsRoot.position.copy(offset);
   bikeG.add(partsRoot);
-  const shoesRoot = new THREE.Group();
-  shoesRoot.name = 'shoes-root';
-  group.add(shoesRoot);
   const focus = { value: 0 };
+  let shoesOn = false;   // 卡鞋開關（mount 時就要用到，所以放在前面）
 
   // 每類零件：拆下方向（partsRoot 座標）與裝上後鎖螺絲的位置（null = 不需要扳手）
   const crankEnd = V(CRANK_LEN * Math.cos(CRANK_PHI), CRANK_LEN * Math.sin(CRANK_PHI), 0.1);
@@ -726,7 +724,7 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     groupset: ['groupset', 'crank', 'chainring', 'powermeter', 'pulley', 'rotor'], pedals: ['pedals', 'crank'],
     cockpit: ['cockpit', 'barwidth', 'stem', 'riser', 'bartape', 'tapethick'], saddle: ['saddle', 'seatpost'],
     shifters: ['groupset', 'cockpit', 'barwidth', 'stem', 'riser'], computer: ['computer', 'cockpit', 'barwidth', 'stem', 'riser'],
-    tires: ['tires'], shoes: ['pedals'],
+    tires: ['tires'], shoes: ['pedals', 'crank'],
   };
   const slotKey = (name) => {
     const ids = (SLOT_DEPS[name] ?? [name]).map((c) => (c === 'tires' ? `${parts.tires?.id}-${visuals.tires?.width}` : parts[c]?.id)).join(',');
@@ -772,11 +770,12 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     disposeTree(pump.g); pump.g.removeFromParent();
   }
   function mount(name, slot, animate) {
-    const parent = name === 'shoes' ? shoesRoot : partsRoot;
+    const parent = partsRoot;
     const old = slots[name];
     const wrap = new THREE.Group();
     wrap.name = name;
     wrap.add(slot);
+    if (name === 'shoes') slot.visible = shoesOn;           // 卡鞋預設隱藏，由開關控制
     wrap.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     parent.add(wrap);
     slots[name] = wrap;
@@ -792,7 +791,7 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     parts[category] = part;
     batch = animate ? [] : null;
     if (category === 'tires') bikeG.position.y = tireOuterR(part.visual.width) - WHEEL_R; // 胎高改變 → 整車貼地
-    if (category === 'pedals' && init) mount('shoes', slotBuild('shoes', () => buildShoes(part.visual)), false);
+    if (category === 'pedals' && init) mount('shoes', slotBuild('shoes', () => buildShoes(p, part.visual)), false);
     if (builder) mount(category, slotBuild(category, () => builder(p, part.visual, bike)), animate);
     if (init) { requestRender(true); return; }              // 初次建置：附屬插槽最後一次建好
     if ((category === 'groupset' || category === 'cockpit') && visuals.groupset && visuals.cockpit) {
@@ -807,12 +806,13 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     if ((category === 'computer' || category === 'cockpit') && visuals.computer && visuals.cockpit) {
       mount('computer', slotBuild('computer', () => buildComputer(p, visuals.computer, visuals.cockpit)), animate);
     }
-    if (category === 'pedals') mount('shoes', slotBuild('shoes', () => buildShoes(part.visual)), animate);
+    if (category === 'pedals') mount('shoes', slotBuild('shoes', () => buildShoes(p, part.visual)), animate);
     // 改裝選項：重建受影響的插槽（例如換曲柄長度 → 曲柄組與卡踏）
     for (const dep of REBUILD[category] ?? []) {
       if (!parts[dep] || !PART_BUILDERS[dep]) continue;
       mount(dep, slotBuild(dep, () => PART_BUILDERS[dep](p, parts[dep].visual, bike)), animate);
       if (dep === 'cockpit' && visuals.groupset) mount('shifters', slotBuild('shifters', () => buildShifters(p, visuals.groupset, visuals.cockpit)), animate);
+      if (dep === 'pedals' && parts.pedals) mount('shoes', slotBuild('shoes', () => buildShoes(p, visuals.pedals)), animate);
       if (dep === 'cockpit' && visuals.computer) mount('computer', slotBuild('computer', () => buildComputer(p, visuals.computer, visuals.cockpit)), animate);
     }
     if (batch?.length) {
@@ -837,7 +837,7 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
   }
   // ---- 聚焦與點選 ----
   let focusCat = null;
-  const slotOf = (o) => { while (o && o.parent !== partsRoot && o.parent !== shoesRoot && o !== built.frame) o = o.parent; return o; };
+  const slotOf = (o) => { while (o && o.parent !== partsRoot && o !== built.frame) o = o.parent; return o; };
   const CAT_OF_SLOT = { shifters: 'groupset', shoes: 'pedals' };
   const catOf = (slot) => (!slot ? null : slot === built.frame ? 'frame' : CAT_OF_SLOT[slot.name] ?? slot.name);
   function applyFocus() {
@@ -867,6 +867,8 @@ export async function buildBike(bike, sizeLabel, look, build = {}) {
     setPart,
     setFocus(cat) { focusCat = cat; applyFocus(); requestRender(); },
     setLights(on) { lightsOn = !!on; applyLights(); requestRender(); },
+    /** 卡鞋開關：開啟時顯示扣在踏板上的一雙卡鞋 */
+    setShoes(on) { shoesOn = !!on; const s = slots.shoes?.children[0]; if (s) s.visible = shoesOn; requestRender(true); },
     /** 射線點到哪一類零件（wheels / tires / groupset / cockpit / saddle / pedals / frame），沒點到回傳 null */
     pick(raycaster) {
       for (const hit of raycaster.intersectObject(group, true)) { if (!hit.object.visible) continue; const c = catOf(slotOf(hit.object)); if (c) return c; }

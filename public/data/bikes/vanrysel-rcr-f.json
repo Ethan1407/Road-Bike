@@ -82,7 +82,7 @@
   "defaultBuild": {
     "groupset": "105di2",
     "wheels": "c35",
-    "cockpit": "integrated",
+    "cockpit": "oem-vr-rcr",
     "tires": "gp5000",
     "saddle": "short",
     "pedals": "pd-r8000",

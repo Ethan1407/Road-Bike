@@ -95,7 +95,7 @@
   "defaultBuild": {
     "groupset": "duraace",
     "wheels": "c65",
-    "cockpit": "integrated",
+    "cockpit": "oem-pace",
     "tires": "gp5000",
     "saddle": "short",
     "pedals": "speedplay",

@@ -1,0 +1,37 @@
+{
+  "_說明": "照片比對設定：每台車用哪張參考照片、照片中的尺寸與零件（讓 3D 換成和照片一樣的零件再比對剪影）。照片在 tools/refs/<bike-id>/（不 commit）。axles：照片的後輪、前輪軸心像素（自動偵測失敗時再填）",
+  "tarmac-sl8": {
+    "size": "56",
+    "parts": [
+      "duraace",
+      "roval-clx2",
+      "oem-rapide",
+      "3d",
+      "no-pedals",
+      "no-computer"
+    ],
+    "views": {
+      "side": {
+        "photo": "side.png"
+      },
+      "frame": {
+        "photo": "side-frame.png",
+        "frameOnly": true,
+        "axles": [
+          62,
+          1943,
+          2950,
+          1935
+        ]
+      },
+      "front": {
+        "photo": "front.jpg"
+      }
+    },
+    "pose": {
+      "_說明": "和照片相同的姿勢（不是外型）：曲柄角度 rad（0＝水平朝前）、坐墊比預設高幾 mm",
+      "crankPhi": -0.2,
+      "saddleMm": 28
+    }
+  }
+}

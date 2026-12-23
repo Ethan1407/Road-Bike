@@ -215,16 +215,34 @@
           11,
           34
         ],
-        "speeds": 12
+        "speeds": 12,
+        "signature": [
+          "四爪大盤、曲柄為霧黑色鋁合金",
+          "後變速器外殼較厚、無碳纖維",
+          "變把形狀同 Dura-Ace，但按鍵稍大"
+        ]
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": -1
       },
-      "priceRef": "台灣車行 105 Di2 小全套約 NT$29,500–33,000，另加大盤飛輪鏈條估算",
+      "priceRef": "台灣車行 105 Di2 小全套約 NT$29,500–33,000，另加大盤飛輪鏈條估算 NT$37,000（2026-12-02 查證）",
       "en": {
-        "priceRef": "Taiwan bike shops: 105 Di2 shifting/brake set approx. NT$29,500–33,000, plus estimated crankset, cassette and chain"
+        "priceRef": "Taiwan shops: 105 Di2 core set approx. NT$29,500–33,000 plus crankset, cassette and chain (estimate) NT$37,000 (verified 2026-12-02)",
+        "name": "Shimano 105 Di2"
+      },
+      "brand": "Shimano",
+      "model": "105 R7100 Di2（R7170 油壓碟煞）",
+      "year": 2022,
+      "sourceUrl": "https://bike.shimano.com/zh-TW/stories/article/shimano-105-di2-all-you-need-to-know.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://ctyeh.com/articles/623",
+        "amount": 37000,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
@@ -248,16 +266,34 @@
           11,
           30
         ],
-        "speeds": 12
+        "speeds": 12,
+        "signature": [
+          "四爪大盤、曲柄外側為灰色金屬面（與 Dura-Ace 的黑色不同）",
+          "後變速器與 Dura-Ace 同外型、灰色",
+          "變把與 Dura-Ace 同款形狀"
+        ]
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Ultegra Di2 油壓碟煞整套",
+      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Ultegra Di2 油壓碟煞整套 NT$65,680（2026-12-02 查證）",
       "en": {
-        "priceRef": "Shimano Taiwan distributor (Sunstar) MSRP: full Ultegra Di2 hydraulic disc groupset"
+        "priceRef": "Shimano Taiwan distributor (Sunstar) RRP: Ultegra Di2 hydraulic disc groupset NT$65,680 (verified 2026-12-02)",
+        "name": "Shimano Ultegra Di2"
+      },
+      "brand": "Shimano",
+      "model": "Ultegra R8100 Di2（R8170 油壓碟煞）",
+      "year": 2021,
+      "sourceUrl": "https://bike.shimano.com/en-EU/product/component/ultegra-r8100/FC-R8100-P.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://bike.shimano.com/zh-TW/stories/article/the-ultimate-ultegra-explainer.html",
+        "amount": 65680,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
@@ -281,22 +317,41 @@
           11,
           30
         ],
-        "speeds": 12
+        "speeds": 12,
+        "signature": [
+          "四爪中空大盤（Hollowtech II，外露的四爪 spider）",
+          "後變速器無線、扁平的碳纖維外殼",
+          "變把頭部高聳，內側兩顆 Di2 按鍵",
+          "飛輪 12 速、鈦合金大齒片"
+        ]
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 1
       },
-      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Dura-Ace Di2 油壓碟煞整套",
+      "priceRef": "Shimano 台灣代理（Sunstar）建議售價：Dura-Ace Di2 油壓碟煞整套 NT$107,390（2026-12-02 查證）",
       "en": {
-        "priceRef": "Shimano Taiwan distributor (Sunstar) MSRP: full Dura-Ace Di2 hydraulic disc groupset"
+        "priceRef": "Shimano Taiwan distributor (Sunstar) RRP: Dura-Ace Di2 hydraulic disc groupset NT$107,390 (verified 2026-12-02)",
+        "name": "Shimano Dura-Ace Di2"
+      },
+      "brand": "Shimano",
+      "model": "Dura-Ace R9200 Di2（R9270 油壓碟煞）",
+      "year": 2021,
+      "sourceUrl": "https://bike.shimano.com/en-US/product/component/dura-ace-r9200/FC-R9200-P.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://bike.shimano.com/zh-TW/product/component/dura-ace-r9200/FD-R9250.html",
+        "amount": 107390,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
       "id": "red-axs",
       "category": "groupset",
-      "name": "SRAM Red AXS",
+      "name": "SRAM RED AXS（E1）",
       "price": 120000,
       "weight": 2500,
       "approx": true,
@@ -314,23 +369,42 @@
           10,
           33
         ],
-        "speeds": 12
+        "speeds": 12,
+        "signature": [
+          "一體式碳纖維曲柄＋大盤（沒有外露的四爪 spider）",
+          "後變速器上方有方形 AXS 電池",
+          "變把頭部較短、上方有防滑紋，煞把可調深度",
+          "飛輪 10T 起跳（XDR 花鼓座）"
+        ]
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 1
       },
-      "priceRef": "台灣經銷 E1 小全套 NT$91,350；大全套市價約 NT$118,000–125,000",
+      "priceRef": "台灣經銷 E1 小全套 NT$91,350；大全套市價約 NT$118,000–125,000 NT$120,000（2026-12-02 查證）",
       "en": {
-        "priceRef": "Taiwan dealer E1 shifting/brake set NT$91,350; full groupset approx. NT$118,000–125,000"
+        "priceRef": "Taiwan dealer E1 core set NT$91,350; full groupset approx. NT$118,000–125,000 NT$120,000 (verified 2026-12-02)",
+        "name": "SRAM RED AXS (E1)"
+      },
+      "brand": "SRAM",
+      "model": "RED AXS（E1，2024 新版）",
+      "year": 2024,
+      "sourceUrl": "https://bikeradar.com/reviews/components/groupsets/groupset-road/sram-red-axs-review",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.bikeradar.com/bikeradar-news-feed/news/new-sram-red-axs",
+        "amount": 120000,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
       "id": "alloy",
       "category": "wheels",
-      "name": "鋁合金入門輪（低框 25mm）",
-      "price": 9000,
+      "name": "Shimano WH-RS171（鋁合金）",
+      "price": 9200,
       "weight": 1750,
       "approx": true,
       "visual": {
@@ -339,18 +413,40 @@
         "material": "alloy",
         "rimColor": "#2E2F31",
         "spokes": 28,
-        "hubColor": "#3A3A3A"
+        "hubColor": "#3A3A3A",
+        "signature": [
+          "低框黑色鋁合金框（約 24mm）、側面平直",
+          "28 根直拉不鏽鋼圓輻條",
+          "鋁合金花鼓、Center Lock 碟盤座"
+        ],
+        "finish": "matte",
+        "blade": false
       },
       "effect": {
         "aero": -2,
         "comfort": 1,
         "climbing": -1
       },
-      "priceRef": "入門鋁合金碟煞輪組市價估算（未查到單一型號官方價）",
+      "priceRef": "Planet Cyclery US$280（2026-12-02 查證・匯率換算）",
       "en": {
-        "name": "Entry alloy wheels (25mm low profile)",
-        "priceRef": "Estimated market price for entry alloy disc wheels (no single official model price found)"
-      }
+        "name": "Shimano WH-RS171 (alloy)",
+        "priceRef": "Planet Cyclery US$280 (verified 2026-12-02, converted)",
+        "spec": "Out of stock at several retailers; check availability before buying"
+      },
+      "brand": "Shimano",
+      "model": "WH-RS171（碟煞、Center Lock）",
+      "year": 2020,
+      "sourceUrl": "https://bike.shimano.com/en-EU/product/component/shimano/WH-RS171-CL-F12-700C.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://planetcyclery.com/products/shimano-rs171-700c-disc-road-wheelset-centerlock",
+        "amount": 280,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true,
+      "spec": "多家零售商缺貨，購買前請確認庫存"
     },
     {
       "id": "c35",
@@ -365,17 +461,36 @@
         "material": "carbon",
         "rimColor": "#161616",
         "spokes": 24,
-        "hubColor": "#1E1E1E"
+        "hubColor": "#1E1E1E",
+        "signature": [
+          "36mm 低框碳纖維",
+          "21mm 內寬、霧黑面",
+          "24 根扁輻、Shimano 碟煞花鼓"
+        ],
+        "finish": "matte",
+        "blade": true
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 2
       },
-      "priceRef": "WH-R8170-C36-TL 台灣車行 NT$40,375–42,500",
+      "priceRef": "WH-R8170-C36-TL 台灣車行 NT$40,375–42,500 NT$42,000（2026-12-02 查證）",
       "en": {
         "name": "Shimano Ultegra C36 (carbon 36mm)",
-        "priceRef": "WH-R8170-C36-TL at Taiwan shops NT$40,375–42,500"
+        "priceRef": "WH-R8170-C36-TL at Taiwan shops NT$40,375–42,500 NT$42,000 (verified 2026-12-02)"
+      },
+      "brand": "Shimano",
+      "model": "Ultegra WH-R8170-C36-TL",
+      "year": 2021,
+      "sourceUrl": "https://bike.shimano.com/en-EU/product/component/ultegra-r8100/WH-R8170-C36-TL.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://bike.shimano.com/en-EU/product/component/ultegra-r8100/WH-R8170-C36-TL.html",
+        "amount": 42000,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
@@ -391,24 +506,43 @@
         "material": "carbon",
         "rimColor": "#161616",
         "spokes": 24,
-        "hubColor": "#1E1E1E"
+        "hubColor": "#1E1E1E",
+        "signature": [
+          "50mm 碳纖維框、亮黑面",
+          "24 根扁輻、花鼓外殼為黑色",
+          "框側面無凹點紋"
+        ],
+        "finish": "gloss",
+        "blade": true
       },
       "effect": {
         "aero": 1,
         "comfort": 0,
         "climbing": 1
       },
-      "priceRef": "WH-R9270-C50-TL 台灣車行 NT$57,400–65,840",
+      "priceRef": "WH-R9270-C50-TL 台灣車行 NT$57,400–65,840 NT$62,000（2026-12-02 查證）",
       "en": {
         "name": "Shimano Dura-Ace C50 (carbon 50mm)",
-        "priceRef": "WH-R9270-C50-TL at Taiwan shops NT$57,400–65,840"
+        "priceRef": "WH-R9270-C50-TL at Taiwan shops NT$57,400–65,840 NT$62,000 (verified 2026-12-02)"
+      },
+      "brand": "Shimano",
+      "model": "Dura-Ace WH-R9270-C50-TL",
+      "year": 2021,
+      "sourceUrl": "https://bike.shimano.com/en-EU/product/component/dura-ace-r9200/WH-R9270-C50-TL.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://bike.shimano.com/en-EU/product/component/dura-ace-r9200/WH-R9270-C50-TL.html",
+        "amount": 62000,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
       "id": "c65",
       "category": "wheels",
       "name": "Shimano Dura-Ace C60（碳纖維 60mm 深框）",
-      "price": 66000,
+      "price": 64100,
       "weight": 1609,
       "approx": true,
       "visual": {
@@ -417,47 +551,188 @@
         "material": "carbon",
         "rimColor": "#161616",
         "spokes": 24,
-        "hubColor": "#1E1E1E"
+        "hubColor": "#1E1E1E",
+        "signature": [
+          "60mm 碳纖維深框",
+          "24 根扁輻",
+          "框側面平順無紋"
+        ],
+        "finish": "gloss",
+        "blade": true
       },
       "effect": {
         "aero": 3,
         "comfort": -1,
         "climbing": -1
       },
-      "priceRef": "Dura-Ace C60 依 C50 台灣售價與國外價差估算",
+      "priceRef": "Sigma Sports 前輪 £666＋後輪 £860 £1,526（2026-12-02 查證・匯率換算）",
       "en": {
         "name": "Shimano Dura-Ace C60 (carbon 60mm deep)",
-        "priceRef": "Dura-Ace C60 estimated from the C50's Taiwan price and overseas price gap"
+        "priceRef": "Sigma Sports front £666 + rear £860 £1,526 (verified 2026-12-02, converted)"
+      },
+      "brand": "Shimano",
+      "model": "Dura-Ace WH-R9270-C60-TL",
+      "year": 2021,
+      "sourceUrl": "https://bike.shimano.com/en-EU/product/component/dura-ace-r9200/WH-R9270-C60-TL.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.sigmasports.com/",
+        "amount": 1526,
+        "currency": "GBP",
+        "date": "2026-12-02",
+        "approx": true
       }
     },
     {
-      "id": "disc",
+      "id": "roval-clx2",
       "category": "wheels",
-      "name": "Zipp 858 NSW 前輪＋碟輪後輪",
-      "price": 100000,
-      "weight": 1950,
+      "name": "Roval Rapide CLX II（前 51／後 60mm）",
+      "price": 92100,
+      "weight": 1520,
       "approx": true,
       "visual": {
-        "rimDepth": 80,
+        "rimDepth": 51,
+        "rimWidth": 35,
+        "material": "carbon",
+        "rimColor": "#161616",
+        "spokes": 21,
+        "hubColor": "#1E1E1E",
+        "rimDepthRear": 60,
+        "signature": [
+          "前後框高不同：前 51mm 較窄、後 60mm",
+          "前輪外寬 35mm 的圓鈍框形（寬胖的 U 形截面）",
+          "DT Swiss 180 花鼓、21/24 根扁輻"
+        ],
+        "finish": "matte",
+        "blade": true,
+        "rimWidthRear": 30.5,
+        "spokesRear": 24
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": 0,
+        "climbing": 1
+      },
+      "priceRef": "建議售價 US$2,800（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Roval Rapide CLX II (51 front / 60mm rear)",
+        "priceRef": "RRP US$2,800 (verified 2026-12-02, converted)"
+      },
+      "brand": "Roval",
+      "model": "Rapide CLX II",
+      "year": 2022,
+      "sourceUrl": "https://specialized.com/rapide-clx-ii/p/205440",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.bikeradar.com/reviews/components/wheels/wheel-sets/roval-rapide-clx-ii-wheelset-review",
+        "amount": 2800,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      }
+    },
+    {
+      "id": "dt-arc50",
+      "category": "wheels",
+      "name": "DT Swiss ARC 1100 DICUT 50",
+      "price": 88700,
+      "weight": 1465,
+      "approx": true,
+      "visual": {
+        "rimDepth": 50,
         "rimWidth": 26,
         "material": "carbon",
         "rimColor": "#161616",
         "spokes": 20,
         "hubColor": "#1E1E1E",
-        "rearDisc": true
+        "signature": [
+          "框面有 DT Swiss 的導流凹槽（rim 側面一圈細紋）",
+          "50mm 框高、圓鈍內緣",
+          "扁輻 20/24 根、DT 240 花鼓"
+        ],
+        "finish": "matte",
+        "blade": true,
+        "pattern": "trip",
+        "spokesRear": 24
+      },
+      "effect": {
+        "aero": 1,
+        "comfort": 0,
+        "climbing": 1
+      },
+      "priceRef": "建議售價 €2,499（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "DT Swiss ARC 1100 DICUT 50",
+        "priceRef": "RRP €2,499 (verified 2026-12-02, converted)"
+      },
+      "brand": "DT Swiss",
+      "model": "ARC 1100 DICUT DB 50",
+      "year": 2022,
+      "sourceUrl": "https://www.francesconibike.com/en/products/coppia-ruote-dt-swiss-arc-1100-dicut-db-50",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.francesconibike.com/en/products/coppia-ruote-dt-swiss-arc-1100-dicut-db-50",
+        "amount": 2499,
+        "currency": "EUR",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "disc",
+      "category": "wheels",
+      "name": "Zipp 858 NSW 前輪＋Super-9 碟輪後輪",
+      "price": 166100,
+      "weight": 1950,
+      "approx": true,
+      "visual": {
+        "rimDepth": 77,
+        "rimWidth": 28,
+        "material": "carbon",
+        "rimColor": "#161616",
+        "spokes": 20,
+        "hubColor": "#1E1E1E",
+        "rearDisc": true,
+        "signature": [
+          "後輪為全封閉碟輪（兩側略凸的透鏡形）",
+          "前輪 858 NSW 波浪內緣＋HexFin 凹點",
+          "碟輪側面有充氣孔小蓋"
+        ],
+        "finish": "matte",
+        "blade": true,
+        "pattern": "hexfin",
+        "wave": {
+          "amp": 5,
+          "n": 18
+        },
+        "label": "858"
       },
       "effect": {
         "aero": 4,
         "comfort": -2,
         "climbing": -3
       },
-      "priceRef": "國外售價約 US$3,000（858 前輪＋碟輪）換算估計，台灣無公開定價",
+      "priceRef": "Bike Tires Direct 858 NSW＋Super-9 套組 US$5,050（2026-12-02 查證・匯率換算）",
       "spec": "後輪全封閉碟輪：World Triathlon 跟車賽、IRONMAN Kona 等賽事禁用，請改用有輻條的深框輪",
       "en": {
-        "name": "Zipp 858 NSW front + disc rear",
+        "name": "Zipp 858 NSW front + Super-9 disc rear",
         "spec": "Fully enclosed rear disc: banned in World Triathlon draft-legal races, IRONMAN Kona and others; use spoked deep-section wheels instead",
-        "priceRef": "Converted from approx. US$3,000 overseas (858 front + disc); no public Taiwan price"
-      }
+        "priceRef": "Bike Tires Direct 858 NSW + Super-9 set US$5,050 (verified 2026-12-02, converted)"
+      },
+      "brand": "Zipp",
+      "model": "858 NSW 前輪＋Super-9 Disc 後碟輪",
+      "year": 2023,
+      "sourceUrl": "https://www.biketiresdirect.com/product/zipp-858-nsw-super-9-disc-time-trial-wheelset",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.biketiresdirect.com/product/zipp-858-nsw-super-9-disc-time-trial-wheelset",
+        "amount": 5050,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "zipp-808",
@@ -466,14 +741,22 @@
       "price": 88200,
       "weight": 1890,
       "approx": true,
-      "priceRef": "頂成（Zipp 台灣代理）碳纖維碟煞版建議售價 NT$88,200",
+      "priceRef": "頂成（Zipp 台灣代理）碳纖維碟煞版建議售價 NT$88,200（2026-12-02 查證）",
       "visual": {
         "rimDepth": 80,
-        "rimWidth": 27,
+        "rimWidth": 28,
         "material": "carbon",
         "rimColor": "#161616",
         "spokes": 20,
-        "hubColor": "#1E1E1E"
+        "hubColor": "#1E1E1E",
+        "signature": [
+          "框面有 ABLC Sawtooth 鋸齒狀凹點紋（沿圓周排列的小凹點）",
+          "80mm 深框、23mm 內寬無勾框",
+          "ZR1 花鼓"
+        ],
+        "finish": "matte",
+        "blade": true,
+        "pattern": "sawtooth"
       },
       "effect": {
         "aero": 3,
@@ -481,11 +764,23 @@
         "climbing": -2,
         "efficiency": 0
       },
-      "spec": "有輻條的 80mm 深框：禁用全封閉輪的比賽（World Triathlon 跟車賽、IRONMAN Kona）也能用；UCI 公路集團賽 2026 年起框高上限 65mm，計時賽不限",
+      "spec": "框高 80mm：2026 年起 UCI 公路集團出發賽禁用（框高上限 65mm），計時賽可用",
       "en": {
         "name": "Zipp 808 Firecrest (carbon 80mm deep)",
-        "spec": "Spoked 80mm deep rims: legal where disc wheels are banned (World Triathlon draft-legal, IRONMAN Kona); UCI road races cap rim depth at 65mm from 2026, time trials unrestricted",
-        "priceRef": "Zipp Taiwan distributor MSRP for the carbon disc-brake version: NT$88,200"
+        "spec": "80mm rim: banned in UCI mass-start road races from 2026 (65mm limit); allowed in time trials",
+        "priceRef": "Zipp Taiwan distributor RRP, carbon disc version NT$88,200 (verified 2026-12-02)"
+      },
+      "brand": "Zipp",
+      "model": "808 Firecrest Tubeless Disc（2023）",
+      "year": 2023,
+      "sourceUrl": "https://www.sram.com/en/zipp/models/wh-808-ftld-b1",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.bikeradar.com/news/2023-zipp-808-858-nsw",
+        "amount": 88200,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
@@ -495,14 +790,28 @@
       "price": 95000,
       "weight": 1550,
       "approx": true,
-      "priceRef": "YAO BIKE 標價 NT$95,000",
+      "priceRef": "YAO BIKE 標價 NT$95,000（2026-12-02 查證）",
       "visual": {
-        "rimDepth": 76,
+        "rimDepth": 71,
         "rimWidth": 28,
         "material": "carbon",
         "rimColor": "#141416",
         "spokes": 21,
-        "hubColor": "#1E1E1E"
+        "hubColor": "#1E1E1E",
+        "signature": [
+          "前 71mm／後 80mm 不同框高",
+          "框內緣有細小的「Wavy」波紋（非全封閉）",
+          "ENVE 花鼓、21/24 根輻條"
+        ],
+        "finish": "matte",
+        "blade": true,
+        "rimDepthRear": 80,
+        "rimWidthRear": 27,
+        "wave": {
+          "amp": 1.2,
+          "n": 36
+        },
+        "spokesRear": 24
       },
       "effect": {
         "aero": 3,
@@ -510,12 +819,25 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "前 71mm／後 80mm 深框輪；不是全封閉輪，禁用碟輪的三鐵賽事可用",
+      "spec": "後輪框高 80mm：2026 年起 UCI 公路集團出發賽禁用，計時賽可用",
       "en": {
         "name": "ENVE SES 7.8 (carbon 71/80mm deep)",
-        "spec": "71mm front / 80mm rear deep-section wheels; not a disc, so legal in triathlons that ban disc wheels",
-        "priceRef": "YAO BIKE list price NT$95,000"
-      }
+        "spec": "80mm rear rim: banned in UCI mass-start road races from 2026; allowed in time trials",
+        "priceRef": "YAO BIKE list price NT$95,000 (verified 2026-12-02)"
+      },
+      "brand": "ENVE",
+      "model": "SES 7.8",
+      "year": 2022,
+      "sourceUrl": "https://enve.com/product/ses-7-8",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://enve.com/product/ses-7-8",
+        "amount": 95000,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
+      },
+      "yearApprox": true
     },
     {
       "id": "zipp-858",
@@ -524,14 +846,27 @@
       "price": 129800,
       "weight": 1700,
       "approx": true,
-      "priceRef": "巡揚單車 2025 款 858 NSW TL 標價 NT$129,800",
+      "priceRef": "巡揚單車 2025 款 858 NSW TL 標價 NT$129,800（2026-12-02 查證）",
       "visual": {
-        "rimDepth": 80,
+        "rimDepth": 77,
         "rimWidth": 28,
         "material": "carbon",
         "rimColor": "#121214",
         "spokes": 20,
-        "hubColor": "#1A1A1A"
+        "hubColor": "#1A1A1A",
+        "signature": [
+          "內緣呈波浪狀起伏（框高 82↔77mm 沿圓周變化，Sawtooth Wave）",
+          "框面 HexFin 六角凹點",
+          "Cognition 花鼓"
+        ],
+        "finish": "matte",
+        "blade": true,
+        "pattern": "hexfin",
+        "wave": {
+          "amp": 5,
+          "n": 18
+        },
+        "label": "858"
       },
       "effect": {
         "aero": 3,
@@ -539,18 +874,30 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "波浪狀框緣的深框輪（側風較穩）；禁用全封閉輪時的頂級選擇",
+      "spec": "波浪框最高 82mm：2026 年起 UCI 公路集團出發賽禁用（任一點超過 65mm 即違規），計時賽可用",
       "en": {
-        "name": "Zipp 858 NSW (carbon 82/77mm wavy rim)",
-        "spec": "Deep wheels with a wavy rim profile (more stable in crosswinds); the top pick where disc wheels are banned",
-        "priceRef": "Taiwan shop list price for the 2025 858 NSW TL: NT$129,800"
+        "name": "Zipp 858 NSW (carbon 82/77mm wave rim)",
+        "spec": "Wave rim peaks at 82mm: banned in UCI mass-start road races from 2026 (any point over 65mm); allowed in time trials",
+        "priceRef": "Taiwan shop list price, 2025 858 NSW TL NT$129,800 (verified 2026-12-02)"
+      },
+      "brand": "Zipp",
+      "model": "858 NSW Tubeless Disc（2025）",
+      "year": 2025,
+      "sourceUrl": "https://www.sram.com/en/zipp/models/wh-858-ntld-d1",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.sigmasports.com/item/Zipp/858-NSW-Carbon-Wheelset-2025/158MU",
+        "amount": 129800,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
       "id": "split",
       "category": "cockpit",
-      "name": "分離式（龍頭＋彎把）",
-      "price": 6000,
+      "name": "Zipp SL-70 Aero＋Service Course SL 龍頭",
+      "price": 15900,
       "weight": 560,
       "approx": true,
       "visual": {
@@ -560,24 +907,44 @@
         "reach": 80,
         "drop": 125,
         "color": "#1C1C1C",
-        "tape": "#1A1A1A"
+        "tape": "#1A1A1A",
+        "signature": [
+          "上把為扁平翼型（中段平坦）",
+          "鋁合金龍頭、四顆螺絲面蓋",
+          "短 reach 70mm、淺 drop 128mm"
+        ]
       },
       "effect": {
         "aero": -1,
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "鋁合金龍頭＋彎把市價估算",
+      "priceRef": "SL-70 Aero US$352＋Service Course SL 龍頭 US$130 US$482（2026-12-02 查證・匯率換算）",
       "en": {
-        "name": "Separate stem + drop bar",
-        "priceRef": "Estimated market price for an alloy stem + drop bar"
-      }
+        "name": "Zipp SL-70 Aero + Service Course SL stem",
+        "priceRef": "SL-70 Aero US$352 + Service Course SL stem US$130 US$482 (verified 2026-12-02, converted)",
+        "spec": "Separate stem + carbon aero drop bar (some retailers list the SL-70 Aero as discontinued; check before buying)"
+      },
+      "brand": "Zipp",
+      "model": "SL-70 Aero 彎把＋Service Course SL 龍頭",
+      "year": 2016,
+      "sourceUrl": "https://mikesbikes.com/products/zipp-speed-weaponry-sl-70-aero-drop-handlebar",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.universalcycles.com/shopping/product_details.php?id=108928",
+        "amount": 482,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true,
+      "spec": "分離式：龍頭＋碳纖維空力彎把（有零售商標示 SL-70 Aero 已停產，購買前請確認）"
     },
     {
-      "id": "integrated",
+      "id": "pro-vibe-evo",
       "category": "cockpit",
-      "name": "一體式碳把（原廠整合走線）",
-      "price": 22000,
+      "name": "PRO Vibe Evo 一體把",
+      "price": 19700,
       "weight": 380,
       "approx": true,
       "visual": {
@@ -587,27 +954,692 @@
         "reach": 80,
         "drop": 125,
         "color": "#151515",
-        "tape": "#1A1A1A"
+        "tape": "#1A1A1A",
+        "signature": [
+          "上把兩端有一體成型的握把凸起（可不纏把帶）",
+          "上把扁平且往前 12mm",
+          "下把內收、外擴"
+        ]
       },
       "effect": {
         "aero": 2,
         "comfort": -1,
         "climbing": 0
       },
-      "priceRef": "原廠碳纖維一體把市價約 NT$18,000–25,000（估算）",
+      "priceRef": "上市建議售價 US$600（2026-12-02 查證・匯率換算）",
       "en": {
-        "name": "Integrated carbon cockpit (stock, internal routing)",
-        "priceRef": "Stock integrated carbon cockpit approx. NT$18,000–25,000 (estimate)"
-      }
+        "name": "PRO Vibe Evo integrated bar",
+        "priceRef": "Launch RRP US$600 (verified 2026-12-02, converted)",
+        "spec": "Aftermarket integrated bar (standard 1-1/8\" steerer)"
+      },
+      "brand": "PRO",
+      "model": "Vibe Evo",
+      "year": 2021,
+      "sourceUrl": "https://bikeradar.com/news/pro-vibe-evo-handlebar",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://bikeradar.com/news/pro-vibe-evo-handlebar",
+        "amount": 600,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "副廠一體把（標準 1-1/8\" 轉向管）"
+    },
+    {
+      "id": "blackinc-barstem",
+      "category": "cockpit",
+      "name": "Black Inc Integrated Aero Barstem",
+      "price": 24000,
+      "weight": 360,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "豎管很長、上緣平直延伸成上把",
+          "上把寬扁翼型",
+          "下把外擴、整體霧黑"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "RA Cycles US$729（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Black Inc Integrated Aero Barstem",
+        "priceRef": "RA Cycles US$729 (verified 2026-12-02, converted)",
+        "spec": "Aftermarket integrated bar (standard 1-1/8\" steerer)"
+      },
+      "brand": "Black Inc",
+      "model": "Integrated Aero Barstem",
+      "year": 2023,
+      "sourceUrl": "https://racycles.com/collections/black-inc/products/black-inc-integrated-aero-bar-stem",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://racycles.com/collections/black-inc/products/black-inc-integrated-aero-bar-stem",
+        "amount": 729,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true,
+      "spec": "副廠一體把（標準 1-1/8\" 轉向管）"
+    },
+    {
+      "id": "oem-vr-rcr",
+      "category": "cockpit",
+      "name": "Van Rysel RCR-R One-Piece Handlebar（原廠）",
+      "price": 16500,
+      "weight": 370,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "與 Deda 共同開發的一體把",
+          "上把翼型、豎管方正",
+          "下把外擴"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "未查到售價，以 Deda 同級一體把估算 US$500（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Van Rysel RCR-R One-Piece Handlebar (stock)",
+        "priceRef": "No price found; estimated from comparable Deda integrated bars US$500 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Van Rysel",
+      "model": "RCR-R One-Piece Handlebar",
+      "year": 2024,
+      "sourceUrl": "https://www.bicyclesquilicot.com/en/products/van-rysel-rcr-r-one-piece-handlebar",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.bicyclesquilicot.com/en/products/van-rysel-rcr-r-one-piece-handlebar",
+        "amount": 500,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-canyon-cp0018",
+      "category": "cockpit",
+      "name": "Canyon CP0018 Aerocockpit CF（原廠）",
+      "price": 13200,
+      "weight": 360,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "兩件式一體把：上把可調寬度（3 段）",
+          "上把翼型、豎管較短",
+          "下把外擴"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "未單獨販售，以 Canyon CP0030 碳纖維一體把原價 US$419.99 估算 US$400（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Canyon CP0018 Aerocockpit CF (stock)",
+        "priceRef": "Not sold separately; estimated from the Canyon CP0030 carbon cockpit list price US$419.99 US$400 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Canyon",
+      "model": "CP0018 Aerocockpit CF",
+      "year": 2021,
+      "sourceUrl": "https://www.canyon.com/en-be/road-bikes/race-bikes/ultimate/cf-sl/ultimate-cf-sl-7-axs/3853.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.canyon.com/en-be/road-bikes/race-bikes/ultimate/cf-sl/ultimate-cf-sl-7-axs/3853.html",
+        "amount": 400,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-bmc-ics",
+      "category": "cockpit",
+      "name": "BMC ICS Carbon Aero Gen2（原廠）",
+      "price": 23000,
+      "weight": 315,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "豎管下方有 ICS 走線整流蓋",
+          "上把翼型",
+          "下把外擴"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "BMC 美國官網 US$699（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "BMC ICS Carbon Aero Gen2 (stock)",
+        "priceRef": "BMC US US$699 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "BMC",
+      "model": "ICS Carbon Aero Gen2",
+      "year": 2026,
+      "sourceUrl": "https://us.bmc-switzerland.com/products/cockpit-ics-carbon-aero-gen2-components-bmc-27a-000003",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://us.bmc-switzerland.com/products/cockpit-ics-carbon-aero-gen2-components-bmc-27a-000003",
+        "amount": 699,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-systembar",
+      "category": "cockpit",
+      "name": "Cannondale SystemBar R-One（原廠）",
+      "price": 19700,
+      "weight": 415,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "上把翼型、下把 130mm 深",
+          "豎管與上把一體、只支援電子變速",
+          "下把微外擴"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "未查到售價，以同級原廠一體把 US$600 估算 US$600（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Cannondale SystemBar R-One (stock)",
+        "priceRef": "No price found; estimated at US$600 like comparable stock cockpits US$600 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Cannondale",
+      "model": "SystemBar R-One",
+      "year": 2023,
+      "sourceUrl": "https://www.cannondale.com/en-fr/gear/components/handlebars/carbon-handlebars/systembar-r-one-carbon-one-piece-handlebar",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.cannondale.com/en-fr/gear/components/handlebars/carbon-handlebars/systembar-r-one-carbon-one-piece-handlebar",
+        "amount": 600,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-syncros",
+      "category": "cockpit",
+      "name": "Syncros Creston iC SL Aero（原廠）",
+      "price": 19700,
+      "weight": 360,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "上把扁平翼型、往前方延伸",
+          "豎管側面平直（配 Foil 的方截尾管）",
+          "下把外擴"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "Scott 美國官網 US$599.99（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Syncros Creston iC SL Aero (stock)",
+        "priceRef": "Scott US US$599.99 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Syncros",
+      "model": "Creston iC SL Aero",
+      "year": 2022,
+      "sourceUrl": "https://www.scott-sports.com/us/en/product/syncros-creston-ic-sl-aero-400mm-integrated-cockpit",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.scott-sports.com/us/en/product/syncros-creston-ic-sl-aero-400mm-integrated-cockpit",
+        "amount": 599.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-ccy1",
+      "category": "cockpit",
+      "name": "Colnago CC.Y1（原廠）",
+      "price": 32900,
+      "weight": 390,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "豎管下方往下延伸、和 Y1Rs 的頭管前緣連成一體",
+          "上把寬扁翼型",
+          "下把外擴"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "Bike Tires Direct US$1,000（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Colnago CC.Y1 (stock)",
+        "priceRef": "Bike Tires Direct US$1,000 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Colnago",
+      "model": "CC.Y1",
+      "year": 2024,
+      "sourceUrl": "https://www.biketiresdirect.com/product/colnago-y1rs-ccy1-integrated-cockpit",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.biketiresdirect.com/product/colnago-y1rs-ccy1-integrated-cockpit",
+        "amount": 1000,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-cc01",
+      "category": "cockpit",
+      "name": "Colnago CC.01（原廠）",
+      "price": 31700,
+      "weight": 365,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "上把為薄翼型、與豎管平滑相接",
+          "下把外擴",
+          "適用 V4Rs 與 C68"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "Bike Tires Direct US$965（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Colnago CC.01 (stock)",
+        "priceRef": "Bike Tires Direct US$965 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Colnago",
+      "model": "CC.01",
+      "year": 2023,
+      "sourceUrl": "https://www.colnago.com/en/products/handlebar-cc01-regular",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.biketiresdirect.com/product/colnago-cc01-integrated-handlebar",
+        "amount": 965,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-cervelo-hb19",
+      "category": "cockpit",
+      "name": "Cervélo HB19 One-Piece Bar/Stem（原廠）",
+      "price": 19700,
+      "weight": 360,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "豎管從上方看呈 V 形（延續 S5 招牌 V 形龍頭）",
+          "上把翼型",
+          "一體成型、不能調角度"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "未查到單獨售價，以同級原廠一體把 US$600 估算 US$600（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Cervélo HB19 One-Piece Bar/Stem (stock)",
+        "priceRef": "No standalone price found; estimated at US$600 like comparable stock cockpits US$600 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Cervélo",
+      "model": "HB19 One-Piece Bar/Stem",
+      "year": 2025,
+      "sourceUrl": "https://www.winterparkcycles.com/products/cervelo-s5-one-piece-bar-stem",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.bikeradar.com/news/new-cervelo-s5-finally-breaks-cover",
+        "amount": 600,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-giant-slr",
+      "category": "cockpit",
+      "name": "Giant Contact SLR 0 Aero Integrated（原廠）",
+      "price": 24100,
+      "weight": 350,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "上把扁平翼型",
+          "OverDrive Aero D 形上蓋",
+          "下把微外擴"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "Giant 英國官網 £574.99（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Giant Contact SLR 0 Aero Integrated (stock)",
+        "priceRef": "Giant UK £574.99 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Giant",
+      "model": "Contact SLR 0 Aero Integrated",
+      "year": 2026,
+      "sourceUrl": "https://www.giant-bicycles.com/gb/contact-slr-0-aero-integrated-handlebar-2026",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.giant-bicycles.com/gb/contact-slr-0-aero-integrated-handlebar-2026",
+        "amount": 574.99,
+        "currency": "GBP",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-most",
+      "category": "cockpit",
+      "name": "MOST Talon Ultra Fast（原廠）",
+      "price": 31300,
+      "weight": 330,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "上把中段翼型、兩端往下彎成手把的「爪形」",
+          "豎管側面有刻面（配 Dogma F 的 Onda 造型）",
+          "下把明顯外擴"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "Competitive Cyclist US$950（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "MOST Talon Ultra Fast (stock)",
+        "priceRef": "Competitive Cyclist US$950 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "MOST",
+      "model": "Talon Ultra Fast",
+      "year": 2025,
+      "sourceUrl": "https://www.competitivecyclist.com/most-talon-ultra-fast-handlebar",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.competitivecyclist.com/most-talon-ultra-fast-handlebar",
+        "amount": 950,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-pace",
+      "category": "cockpit",
+      "name": "Canyon CP0048 PACE Bar（原廠）",
+      "price": 6600,
+      "weight": 400,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "兩件式：上把（T-Bar）可上下伸縮調寬",
+          "豎管很短、D 形轉向管上蓋",
+          "上把為翼型、下把外擴"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "Canyon 美國（T-Bar 橫把，另需 PACE 龍頭；整組價未公開） US$199.95（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Canyon CP0048 PACE Bar (stock)",
+        "priceRef": "Canyon US (T-bar only, PACE stem extra; full price not published) US$199.95 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Canyon",
+      "model": "CP0048 PACE Bar",
+      "year": 2024,
+      "sourceUrl": "https://www.canyon.com/en-il/road-bikes/aero-bikes/aeroad/pace-bar",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.canyon.com/en-us/outlet-bikes/gear/canyon-cp0048-pace-t-bar/9102266.html",
+        "amount": 199.95,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-trek-rsl",
+      "category": "cockpit",
+      "name": "Trek Aero RSL Road Integrated Handlebar/Stem（原廠）",
+      "price": 21400,
+      "weight": 340,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "上把很寬扁的翼型",
+          "下把外擴 6°",
+          "豎管與頭管上蓋形狀連成一體"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "Trek 官網 MSRP US$649.99（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Trek Aero RSL Road Integrated Handlebar/Stem (stock)",
+        "priceRef": "Trek MSRP US$649.99 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Trek",
+      "model": "Aero RSL Road Integrated Handlebar/Stem",
+      "year": 2025,
+      "sourceUrl": "https://trekbikes.com/mx/es_MX/p/W5317868",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://trekbikes.com/mx/es_MX/p/W5317868",
+        "amount": 649.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
+    },
+    {
+      "id": "oem-rapide",
+      "category": "cockpit",
+      "name": "Roval Rapide Cockpit（原廠）",
+      "price": 23000,
+      "weight": 307,
+      "approx": true,
+      "visual": {
+        "type": "integrated",
+        "stemLength": 110,
+        "barWidth": 400,
+        "reach": 80,
+        "drop": 125,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "signature": [
+          "上把為扁平翼型、往前延伸",
+          "下把彎外擴",
+          "豎管與上把一體，下方有整合的碼表座",
+          "不相容夾式休息把"
+        ]
+      },
+      "effect": {
+        "aero": 2,
+        "comfort": -1,
+        "climbing": 0
+      },
+      "priceRef": "Specialized 美國官網 US$699.99（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Roval Rapide Cockpit (stock)",
+        "priceRef": "Specialized US US$699.99 (verified 2026-12-02, converted)",
+        "spec": "Stock integrated cockpit; fits this frame only"
+      },
+      "brand": "Roval",
+      "model": "Rapide Cockpit",
+      "year": 2023,
+      "sourceUrl": "https://www.specialized.com/us/en/p/218323",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.specialized.com/us/en/p/218323",
+        "amount": 699.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "原廠一體把，只適用此車款"
     },
     {
       "id": "tt-bar",
       "category": "cockpit",
-      "name": "直管延伸把（入門款）",
-      "price": 18000,
+      "name": "Zipp Vuka Alumina 基座把＋Vuka 直管延伸把",
+      "price": 6700,
       "weight": 900,
       "approx": true,
-      "priceRef": "休息把市價估算",
+      "priceRef": "基座把 US$75（SRAM）＋碳纖維直管延伸把 US$129 US$204（2026-12-02 查證・匯率換算）",
       "visual": {
         "type": "tt",
         "stemLength": 90,
@@ -621,7 +1653,12 @@
         "riserHeight": 60,
         "extLength": 330,
         "padWidth": 160,
-        "extensionAngle": 8
+        "extensionAngle": 8,
+        "signature": [
+          "鋁合金翼型基座把、兩端牛角往前下",
+          "碳纖維直管延伸把（末端不上翹）",
+          "Vuka 臂托墊"
+        ]
       },
       "effect": {
         "aero": 2,
@@ -629,21 +1666,34 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "圓鋁管延伸把＋平板手墊（含底座與夾具）",
+      "spec": "鋁合金翼型基座把＋碳纖維直管延伸把（末端不上翹）",
       "en": {
-        "name": "Straight extensions (entry level)",
-        "spec": "Round alloy extensions + flat armrests (with base bar and clamps)",
-        "priceRef": "Estimated aerobar market price"
-      }
+        "name": "Zipp Vuka Alumina base bar + Vuka straight extensions",
+        "spec": "Alloy aero base bar + carbon straight extensions (no upturn)",
+        "priceRef": "Base bar US$75 (SRAM) + carbon straight extensions US$129 US$204 (verified 2026-12-02, converted)"
+      },
+      "brand": "Zipp",
+      "model": "Vuka Alumina 基座把＋Vuka Carbon 直管延伸把",
+      "year": 2019,
+      "sourceUrl": "https://www.sram.com/en/zipp/road/series/vuka-alumina",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://backcountry.com/zipp-vuka-extensions",
+        "amount": 204,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tt-sbend",
       "category": "cockpit",
-      "name": "S 彎延伸把",
-      "price": 26000,
+      "name": "Profile Design Sonic Ergo 52a＋Wing/10a 基座把",
+      "price": 9000,
       "weight": 850,
       "approx": true,
-      "priceRef": "休息把市價估算",
+      "priceRef": "Sonic Ergo 52a US$190＋Wing/10a US$82.50 US$272.5（2026-12-02 查證・匯率換算）",
       "visual": {
         "type": "tt",
         "stemLength": 90,
@@ -657,7 +1707,12 @@
         "riserHeight": 70,
         "extLength": 340,
         "padWidth": 160,
-        "extensionAngle": 10
+        "extensionAngle": 10,
+        "signature": [
+          "鋁合金延伸把先往前再 52° 上折（S 形）",
+          "Ergo 深 U 臂托",
+          "Wing 翼型基座把"
+        ]
       },
       "effect": {
         "aero": 3,
@@ -665,21 +1720,34 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "碳纖維扁橢圓管：先略下彎再上翹，末端水平握把",
+      "spec": "鋁合金延伸把先往前、再 52° 上折；Ergo 深 U 臂托",
       "en": {
-        "name": "S-bend extensions",
-        "spec": "Flattened oval carbon tube: dips slightly then rises, with horizontal grips at the end",
-        "priceRef": "Estimated aerobar market price"
-      }
+        "name": "Profile Design Sonic Ergo 52a + Wing/10a base bar",
+        "spec": "Alloy extensions run forward then bend up 52°; deep Ergo armrest cups",
+        "priceRef": "Sonic Ergo 52a US$190 + Wing/10a US$82.50 US$272.5 (verified 2026-12-02, converted)"
+      },
+      "brand": "Profile Design",
+      "model": "Sonic Ergo 52a 延伸把＋Wing/10a 基座把",
+      "year": 2022,
+      "sourceUrl": "https://mikesbikes.com/collections/components-2/products/profile-design-sonic-ergo-52a-aerobar",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://mikesbikes.com/collections/components-2/products/profile-design-sonic-ergo-52a-aerobar",
+        "amount": 272.5,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tt-ski",
       "category": "cockpit",
-      "name": "滑雪彎延伸把（Ski / J-bend）",
-      "price": 26000,
+      "name": "Zipp Vuka Alumina 基座把＋Vuka Ski-Tip 延伸把",
+      "price": 6700,
       "weight": 860,
       "approx": true,
-      "priceRef": "休息把市價估算",
+      "priceRef": "基座把 US$75（SRAM）＋碳纖維 Ski-Tip 延伸把 US$129 US$204（2026-12-02 查證・匯率換算）",
       "visual": {
         "type": "tt",
         "stemLength": 90,
@@ -693,7 +1761,12 @@
         "riserHeight": 70,
         "extLength": 340,
         "padWidth": 160,
-        "extensionAngle": 8
+        "extensionAngle": 8,
+        "signature": [
+          "延伸把末端像滑雪板一樣往上翹（Ski-Tip）",
+          "鋁合金翼型基座把",
+          "Vuka 臂托墊"
+        ]
       },
       "effect": {
         "aero": 3,
@@ -701,21 +1774,34 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "前段上翹約 30°，末端向內收，像滑雪杖握把",
+      "spec": "鋁合金翼型基座把＋碳纖維 Ski-Tip 延伸把（末端上翹）",
       "en": {
-        "name": "Ski-bend extensions (Ski / J-bend)",
-        "spec": "Front section rises about 30° and turns inward at the tips, like ski-pole grips",
-        "priceRef": "Estimated aerobar market price"
-      }
+        "name": "Zipp Vuka Alumina base bar + Vuka Ski-Tip extensions",
+        "spec": "Alloy aero base bar + carbon Ski-Tip extensions (upturned tips)",
+        "priceRef": "Base bar US$75 (SRAM) + carbon Ski-Tip extensions US$129 US$204 (verified 2026-12-02, converted)"
+      },
+      "brand": "Zipp",
+      "model": "Vuka Alumina 基座把＋Vuka Carbon Ski-Tip 延伸把",
+      "year": 2019,
+      "sourceUrl": "https://www.sram.com/en/zipp/road/series/vuka-alumina",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://backcountry.com/zipp-vuka-extensions",
+        "amount": 204,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tt-mantis",
       "category": "cockpit",
-      "name": "高手位延伸把（高前臂）",
-      "price": 38000,
+      "name": "TriRig Gamma 115 Carbon（高手位）＋Wing/10a 基座把",
+      "price": 9800,
       "weight": 950,
       "approx": true,
-      "priceRef": "休息把市價估算",
+      "priceRef": "TriRig 官網 US$215＋Wing/10a US$82.50 US$297.5（2026-12-02 查證・匯率換算）",
       "visual": {
         "type": "tt",
         "stemLength": 90,
@@ -729,7 +1815,12 @@
         "riserHeight": 90,
         "extensionAngle": 20,
         "extLength": 330,
-        "padWidth": 150
+        "padWidth": 150,
+        "signature": [
+          "延伸把末端往上升高 115mm（高手位／螳螂姿勢）",
+          "握把固定 30° 角",
+          "延伸把很長（500mm）"
+        ]
       },
       "effect": {
         "aero": 4,
@@ -737,21 +1828,34 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "延伸把上傾 20°、手墊墊高 90mm，雙手高於手肘（近年主流空力姿勢）",
+      "spec": "延伸把末端升高 115mm、握把固定 30°（高手位），長 500mm",
       "en": {
-        "name": "High-hands extensions (raised forearms)",
-        "spec": "Extensions angled up 20°, pads raised 90mm, hands above elbows (the current mainstream aero position)",
-        "priceRef": "Estimated aerobar market price"
-      }
+        "name": "TriRig Gamma 115 Carbon (high hands) + Wing/10a base bar",
+        "spec": "Extensions rise 115mm with a fixed 30° grip (high hands), 500mm long",
+        "priceRef": "TriRig US$215 + Wing/10a US$82.50 US$297.5 (verified 2026-12-02, converted)"
+      },
+      "brand": "TriRig",
+      "model": "Gamma 115 Carbon 延伸把＋Profile Design Wing/10a 基座把",
+      "year": 2023,
+      "sourceUrl": "https://tririg.com/products/gamma-115-carbon",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://tririg.com/products/gamma-115-carbon",
+        "amount": 297.5,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tt-mono",
       "category": "cockpit",
-      "name": "一體成型臂托延伸把",
-      "price": 48000,
+      "name": "Profile Design Aeria Ultimate II",
+      "price": 41900,
       "weight": 780,
       "approx": true,
-      "priceRef": "休息把市價估算",
+      "priceRef": "Incycle（多家零售商缺貨） US$1,274（2026-12-02 查證・匯率換算）",
       "visual": {
         "type": "tt",
         "stemLength": 90,
@@ -765,7 +1869,12 @@
         "riserHeight": 70,
         "extLength": 350,
         "padWidth": 150,
-        "extensionAngle": 10
+        "extensionAngle": 10,
+        "signature": [
+          "臂托與延伸把是同一個碳纖維件（一體成型湯匙形）",
+          "基座把為寬扁的 Aeria 翼型",
+          "前端整合碼表座"
+        ]
       },
       "effect": {
         "aero": 4,
@@ -773,21 +1882,34 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "臂托與延伸把同一個碳纖維件：深 U 臂托往前延伸成湯匙形，前端上折成握把；左右分離可調間距",
+      "spec": "臂托與延伸把為同一個碳纖維件；Aeria 寬扁翼型基座把",
       "en": {
-        "name": "One-piece armrest extensions",
-        "spec": "Armrest and extension are one carbon piece: a deep U cup flows forward into a spoon shape and folds up into the grip; left and right are separate for adjustable width",
-        "priceRef": "Estimated aerobar market price"
-      }
+        "name": "Profile Design Aeria Ultimate II",
+        "spec": "Armrest and extension are one carbon piece; wide, flat Aeria base bar",
+        "priceRef": "Incycle (out of stock at several retailers) US$1,274 (verified 2026-12-02, converted)"
+      },
+      "brand": "Profile Design",
+      "model": "Aeria Ultimate II",
+      "year": 2021,
+      "sourceUrl": "https://www.incycle.com/products/profile-design-aeria-ultimate-ii-handlebar-aerobar",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.incycle.com/products/profile-design-aeria-ultimate-ii-handlebar-aerobar",
+        "amount": 1274,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tt-integrated",
       "category": "cockpit",
-      "name": "整合式基座把＋短延伸把",
-      "price": 42000,
+      "name": "Vision Metron TFA EVO（JS Bend）",
+      "price": 42300,
       "weight": 980,
       "approx": true,
-      "priceRef": "休息把市價估算",
+      "priceRef": "基座把＋JS Bend 延伸把 US$1,285（2026-12-02 查證・匯率換算）",
       "visual": {
         "type": "tt",
         "stemLength": 90,
@@ -802,7 +1924,12 @@
         "riserHeight": 20,
         "extLength": 250,
         "padWidth": 170,
-        "extensionAngle": 10
+        "extensionAngle": 10,
+        "signature": [
+          "基座把與龍頭一體（TFA 整合式前端）",
+          "延伸把為 JS 彎（先平再小角度上翹）",
+          "臂托座直接鎖在基座把上"
+        ]
       },
       "effect": {
         "aero": 3,
@@ -810,21 +1937,34 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "寬扁翼型基座把＋牛角煞把位置，臂托直接鎖在基座把上，短滑雪彎延伸把＋碼表橋",
+      "spec": "基座把與龍頭一體（TFA 整合式前端）＋JS 彎延伸把",
       "en": {
-        "name": "Integrated base bar + short extensions",
-        "spec": "Wide flat airfoil base bar with bullhorn brake positions, armrests bolted directly to the base bar, short ski-bend extensions + computer bridge",
-        "priceRef": "Estimated aerobar market price"
-      }
+        "name": "Vision Metron TFA EVO (JS Bend)",
+        "spec": "Base bar and stem in one piece (TFA integrated front end) + JS-bend extensions",
+        "priceRef": "Base bar + JS Bend extensions US$1,285 (verified 2026-12-02, converted)"
+      },
+      "brand": "Vision",
+      "model": "Metron TFA EVO 基座把＋JS Bend 延伸把",
+      "year": 2023,
+      "sourceUrl": "https://www.220triathlon.com/?p=184872",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.220triathlon.com/?p=184872",
+        "amount": 1285,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tt-wrap",
       "category": "cockpit",
-      "name": "全包覆式臂托（3D 列印客製）",
-      "price": 90000,
+      "name": "Predator Cycling 客製 3D 列印延伸把",
+      "price": 65100,
       "weight": 900,
       "approx": true,
-      "priceRef": "休息把市價估算",
+      "priceRef": "客製延伸把 US$1,895＋Wing/10a US$82.50 US$1,977.5（2026-12-02 查證・匯率換算）",
       "visual": {
         "type": "tt",
         "stemLength": 90,
@@ -838,7 +1978,12 @@
         "riserHeight": 70,
         "extLength": 360,
         "padWidth": 140,
-        "extensionAngle": 12
+        "extensionAngle": 12,
+        "signature": [
+          "臂托完整包覆前臂（依掃描成形的長杯）",
+          "臂托與延伸把一體、表面有列印層紋",
+          "雙手在前方合掌的握把"
+        ]
       },
       "effect": {
         "aero": 5,
@@ -846,21 +1991,34 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "從手肘到手腕整段包覆前臂（側邊約 2/3 高），外殼與延伸把融合成一體，風阻最低",
+      "spec": "依騎士前臂掃描 3D 列印＋碳纖維，臂托包覆前臂",
       "en": {
-        "name": "Full-wrap armrests (custom 3D-printed)",
-        "spec": "Wraps the whole forearm from elbow to wrist (sides about 2/3 high); the shell blends into the extensions for the lowest drag",
-        "priceRef": "Estimated aerobar market price"
-      }
+        "name": "Predator Cycling custom 3D-printed extensions",
+        "spec": "3D-printed + carbon from a scan of the rider's forearms; the cups wrap the forearms",
+        "priceRef": "Custom extensions US$1,895 + Wing/10a US$82.50 US$1,977.5 (verified 2026-12-02, converted)"
+      },
+      "brand": "Predator Cycling",
+      "model": "Custom Aerobar Extensions（3D 列印客製）＋Wing/10a 基座把",
+      "year": 2024,
+      "sourceUrl": "https://reach.dog/shop/predator-cycling/products/custom-aerobar-extensions",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://reach.dog/shop/predator-cycling/products/custom-aerobar-extensions",
+        "amount": 1977.5,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tt-bar-hyd",
       "category": "cockpit",
-      "name": "整合式基座把＋前置水袋（含碼表座）",
-      "price": 45500,
+      "name": "Profile Design Wing/20c＋35C＋Aero HC 水袋",
+      "price": 19300,
       "weight": 1160,
       "approx": true,
-      "priceRef": "休息把市價估算",
+      "priceRef": "Wing/20c US$319＋35C US$192＋Aero HC US$75 US$586（2026-12-02 查證・匯率換算）",
       "visual": {
         "type": "tt",
         "stemLength": 90,
@@ -876,7 +2034,13 @@
         "extLength": 250,
         "padWidth": 170,
         "hydration": true,
-        "extensionAngle": 8
+        "extensionAngle": 8,
+        "signature": [
+          "兩支延伸把之間的扁圓水袋（Aero HC）",
+          "水袋前端整合碼表座",
+          "35° Ski 彎延伸把",
+          "碳纖維 Wing 翼型基座把"
+        ]
       },
       "effect": {
         "aero": 3,
@@ -884,21 +2048,141 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "第 6 款的基座把造型，延伸把中間裝前置水袋與碼表座",
+      "spec": "碳纖維 Wing/20c 基座把＋35° Ski 彎延伸把，延伸把之間裝 Aero HC 水袋（含碼表座）",
       "en": {
-        "name": "Integrated base bar + front hydration (with computer mount)",
-        "spec": "Same base bar as the integrated style, with a front hydration bottle and computer mount between the extensions",
-        "priceRef": "Estimated aerobar market price"
+        "name": "Profile Design Wing/20c + 35C + Aero HC bottle",
+        "spec": "Carbon Wing/20c base bar + 35° ski-bend extensions, with an Aero HC bottle (and computer mount) between them",
+        "priceRef": "Wing/20c US$319 + 35C US$192 + Aero HC US$75 US$586 (verified 2026-12-02, converted)"
+      },
+      "brand": "Profile Design",
+      "model": "Wing/20c 基座把＋35C 延伸把＋Aero HC 前置水袋",
+      "year": 2020,
+      "sourceUrl": "https://www.sigmasports.com/item/Profile-Design/Aero-HC-Drink-System/2HZZ",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.treefortbikes.com/1420/Profile-Design/TT-and-Base-Bars",
+        "amount": 586,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "oem-speedmax",
+      "category": "cockpit",
+      "name": "Canyon CP0019 Triathlon Flatbar（原廠前端）",
+      "price": 26300,
+      "weight": 980,
+      "approx": true,
+      "priceRef": "隨車原廠件，未查到單獨售價，以同級整合休息把 US$800 估算 US$800（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "reach": 0,
+        "drop": 0,
+        "extensionShape": "ski",
+        "base": "integrated",
+        "padType": "cup",
+        "riserHeight": 20,
+        "extLength": 250,
+        "padWidth": 170,
+        "extensionAngle": 10,
+        "signature": [
+          "平把式基座把（Flatbar）與頭管整合",
+          "單柱堆高（monospacer）可無段調高度",
+          "延伸把依車架尺寸分短／中／長"
+        ]
+      },
+      "effect": {
+        "aero": 3,
+        "comfort": -1,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "車款原廠整合式前端，只適用此車款",
+      "en": {
+        "name": "Canyon CP0019 Triathlon Flatbar＋GP0226 Aerobar (stock front end)",
+        "spec": "Stock integrated front end; fits this frame only",
+        "priceRef": "Stock part; no standalone price found, estimated at US$800 like comparable integrated aerobars US$800 (verified 2026-12-02, converted)"
+      },
+      "brand": "Canyon",
+      "model": "CP0019 Triathlon Flatbar＋GP0226 Aerobar",
+      "year": 2021,
+      "sourceUrl": "https://www.canyon.com/en-mx/speedmax-cfr-disc-etap/2576.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.canyon.com/en-mx/speedmax-cfr-disc-etap/2576.html",
+        "amount": 800,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      }
+    },
+    {
+      "id": "oem-p5",
+      "category": "cockpit",
+      "name": "Cervélo P5 Carbon Basebar（原廠前端）",
+      "price": 29600,
+      "weight": 950,
+      "approx": true,
+      "priceRef": "隨車原廠件，未查到單獨售價，以同級整合休息把 US$900 估算 US$900（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "type": "tt",
+        "stemLength": 90,
+        "barWidth": 400,
+        "color": "#151515",
+        "tape": "#1A1A1A",
+        "reach": 0,
+        "drop": 0,
+        "extensionShape": "mantis",
+        "padType": "cup",
+        "riserHeight": 90,
+        "extensionAngle": 20,
+        "extLength": 330,
+        "padWidth": 150,
+        "signature": [
+          "基座把低、與頭管前緣整合",
+          "EX14 塔形堆高座，可調 0–30° 延伸把角度",
+          "碳纖維延伸把，相容 22.2mm 副廠延伸把"
+        ]
+      },
+      "effect": {
+        "aero": 4,
+        "comfort": -2,
+        "climbing": -1,
+        "efficiency": 0
+      },
+      "spec": "車款原廠整合式前端，只適用此車款",
+      "en": {
+        "name": "Cervélo P5 Carbon Basebar / EX14 Riser / Carbon Extensions (stock front end)",
+        "spec": "Stock integrated front end; fits this frame only",
+        "priceRef": "Stock part; no standalone price found, estimated at US$900 like comparable integrated aerobars US$900 (verified 2026-12-02, converted)"
+      },
+      "brand": "Cervélo",
+      "model": "P5 Carbon Basebar / EX14 Riser / Carbon Extensions",
+      "year": 2024,
+      "sourceUrl": "https://www.cervelo.com/p5",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.slowtwitch.com/triathlon/the-newer-cervelo-p5/",
+        "amount": 900,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
       }
     },
     {
       "id": "clip-on",
       "category": "cockpit",
-      "name": "分離式彎把＋夾式短延伸把",
-      "price": 12500,
+      "name": "Zipp SL-70 Aero＋Profile Design Supersonic Ergo+ 夾式延伸把",
+      "price": 25700,
       "weight": 940,
       "approx": true,
-      "priceRef": "夾式延伸把市價估算",
+      "priceRef": "Supersonic Ergo+ US$299＋SL-70 Aero US$352＋龍頭 US$130 US$781（2026-12-02 查證・匯率換算）",
       "visual": {
         "type": "split",
         "stemLength": 110,
@@ -907,7 +2191,12 @@
         "drop": 125,
         "color": "#1C1C1C",
         "tape": "#1A1A1A",
-        "clip": true
+        "clip": true,
+        "signature": [
+          "碳纖維延伸把 50° 上翹",
+          "夾在彎把上方的鋁合金夾座",
+          "Ergo 臂托（較深的 U 形）"
+        ]
       },
       "effect": {
         "aero": 1,
@@ -915,12 +2204,74 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "夾在公路彎把上的短延伸把；僅限非 UCI 比賽／三鐵使用",
+      "spec": "夾在 Zipp SL-70 Aero 彎把上的 50° 碳纖維延伸把；僅限非 UCI 比賽／三鐵使用",
       "en": {
-        "name": "Drop bar + clip-on short extensions",
-        "spec": "Short extensions clamped onto a road drop bar; non-UCI events / triathlon only",
-        "priceRef": "Estimated clip-on market price"
-      }
+        "name": "Zipp SL-70 Aero + Profile Design Supersonic Ergo+ clip-ons",
+        "spec": "50° carbon extensions clamped onto a Zipp SL-70 Aero drop bar; non-UCI events / triathlon only",
+        "priceRef": "Supersonic Ergo+ US$299 + SL-70 Aero US$352 + stem US$130 US$781 (verified 2026-12-02, converted)"
+      },
+      "brand": "Profile Design",
+      "model": "Supersonic Ergo+ 50 SLC（裝在 Zipp SL-70 Aero 上）",
+      "year": 2020,
+      "sourceUrl": "https://www.competitivecyclist.com/profile-design-supersonic-ergo-50-slc-aerobar",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.competitivecyclist.com/profile-design-supersonic-ergo-50-slc-aerobar",
+        "amount": 781,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "clip-vuka",
+      "category": "cockpit",
+      "name": "Zipp SL-70 Aero＋Vuka Clip 夾式延伸把",
+      "price": 24700,
+      "weight": 940,
+      "approx": true,
+      "priceRef": "Vuka Clip US$269＋SL-70 Aero US$352＋龍頭 US$130 US$751（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "type": "split",
+        "stemLength": 110,
+        "barWidth": 420,
+        "reach": 80,
+        "drop": 125,
+        "color": "#1C1C1C",
+        "tape": "#1A1A1A",
+        "clip": true,
+        "signature": [
+          "Evo 延伸把末端上翹 70mm",
+          "延伸把下方的 Vuka 夾座",
+          "扁平臂托"
+        ]
+      },
+      "effect": {
+        "aero": 1,
+        "comfort": -1,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "夾在 Zipp SL-70 Aero 彎把上的 Vuka Evo 延伸把（末端上翹 70mm）；僅限非 UCI 比賽／三鐵使用",
+      "en": {
+        "name": "Zipp SL-70 Aero + Vuka Clip",
+        "spec": "Vuka Evo extensions (70mm rise) clamped onto a Zipp SL-70 Aero drop bar; non-UCI events / triathlon only",
+        "priceRef": "Vuka Clip US$269 + SL-70 Aero US$352 + stem US$130 US$751 (verified 2026-12-02, converted)"
+      },
+      "brand": "Zipp",
+      "model": "Vuka Clip（Carbon Evo 延伸把，裝在 SL-70 Aero 上）",
+      "year": 2019,
+      "sourceUrl": "https://www.rei.com/product/227083",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.rei.com/product/227083",
+        "amount": 751,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "gp5000",
@@ -930,7 +2281,12 @@
       "approx": true,
       "visual": {
         "tread": "fine",
-        "sidewall": "black"
+        "sidewall": "black",
+        "signature": [
+          "胎面有細緻的「魚鱗」斜紋（Lasergrip 紋路）集中在肩部",
+          "胎面中央光滑",
+          "黑色胎側"
+        ]
       },
       "sizes": [
         {
@@ -951,9 +2307,22 @@
         "comfort": 0,
         "climbing": 1
       },
-      "priceRef": "台灣售價每條約 NT$2,000–2,500，價格為前後一對",
+      "priceRef": "台灣售價每條約 NT$2,000–2,500（REI 每條 US$95.95），價格為前後一對 NT$4,800（2026-12-02 查證）",
       "en": {
-        "priceRef": "Taiwan price approx. NT$2,000–2,500 per tire; price is for a front/rear pair"
+        "priceRef": "Taiwan approx. NT$2,000–2,500 each (REI US$95.95 each); price is for a pair NT$4,800 (verified 2026-12-02)",
+        "name": "Continental GP5000 S TR"
+      },
+      "brand": "Continental",
+      "model": "Grand Prix 5000 S TR",
+      "year": 2021,
+      "sourceUrl": "https://www.rei.com/product/211662/continental-grand-prix-5000-s-tr-tire",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.rei.com/product/211662/continental-grand-prix-5000-s-tr-tire",
+        "amount": 4800,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
@@ -964,7 +2333,12 @@
       "approx": true,
       "visual": {
         "tread": "fine",
-        "sidewall": "tan"
+        "sidewall": "tan",
+        "signature": [
+          "棉質胎側（淺棕／米色 tan wall）",
+          "胎面細密人字紋",
+          "胎肩有細斜紋"
+        ]
       },
       "sizes": [
         {
@@ -985,9 +2359,22 @@
         "comfort": 1,
         "climbing": 1
       },
-      "priceRef": "PChome / 車行每條約 NT$2,480–2,800，價格為前後一對",
+      "priceRef": "PChome／車行每條約 NT$2,480–2,800（官網 US$111.99），價格為前後一對 NT$5,200（2026-12-02 查證）",
       "en": {
-        "priceRef": "Online / shop price approx. NT$2,480–2,800 per tire; price is for a pair"
+        "priceRef": "Taiwan approx. NT$2,480–2,800 each (US$111.99 official); price is for a pair NT$5,200 (verified 2026-12-02)",
+        "name": "Vittoria Corsa Pro"
+      },
+      "brand": "Vittoria",
+      "model": "Corsa PRO Tubeless-Ready",
+      "year": 2023,
+      "sourceUrl": "https://vittoria.com/products/corsa-pro-tubeless-ready",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://vittoria.com/products/corsa-pro-tubeless-ready",
+        "amount": 5200,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
@@ -998,7 +2385,12 @@
       "approx": true,
       "visual": {
         "tread": "slick",
-        "sidewall": "black"
+        "sidewall": "black",
+        "signature": [
+          "胎面幾乎是光頭（中央完全光滑）",
+          "只有胎肩有極細的小紋路",
+          "黑色胎側、Pirelli 招牌直紋"
+        ]
       },
       "sizes": [
         {
@@ -1019,10 +2411,24 @@
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "車行每條 NT$2,080–2,500，價格為前後一對",
+      "priceRef": "車行每條 NT$2,080–2,500（美國調降為 US$89.90），價格為前後一對 NT$4,800（2026-12-02 查證）",
       "en": {
-        "priceRef": "Shop price NT$2,080–2,500 per tire; price is for a pair"
-      }
+        "priceRef": "Taiwan shops NT$2,080–2,500 each (US price US$89.90); price is for a pair NT$4,800 (verified 2026-12-02)",
+        "name": "Pirelli P Zero Race TLR"
+      },
+      "brand": "Pirelli",
+      "model": "P ZERO Race TLR",
+      "year": 2021,
+      "sourceUrl": "https://www.pirelli.com/tires/en-us/bike/tires/catalogue/p-zero-race-tlr-rs",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://cyclingweekly.com/products/fastest-most-performing-yet-surprisingly-comfortable-a-first-ride-review-of-pirellis-new-flagship-tire",
+        "amount": 4800,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
+      },
+      "yearApprox": true
     },
     {
       "id": "pro-one",
@@ -1032,7 +2438,12 @@
       "approx": true,
       "visual": {
         "tread": "fine",
-        "sidewall": "black"
+        "sidewall": "black",
+        "signature": [
+          "胎面有細小的菱形顆粒紋",
+          "胎肩一圈細紋",
+          "黑色胎側"
+        ]
       },
       "sizes": [
         {
@@ -1053,20 +2464,38 @@
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "車行每條約 NT$2,380–2,410，價格為前後一對",
+      "priceRef": "車行每條約 NT$2,380–2,410（美國 US$81），價格為前後一對 NT$4,800（2026-12-02 查證）",
       "en": {
-        "priceRef": "Shop price approx. NT$2,380–2,410 per tire; price is for a pair"
+        "priceRef": "Taiwan shops approx. NT$2,380–2,410 each (US$81 in the US); price is for a pair NT$4,800 (verified 2026-12-02)",
+        "name": "Schwalbe Pro One TLE"
+      },
+      "brand": "Schwalbe",
+      "model": "Pro One TLE（Evolution）",
+      "year": 2020,
+      "sourceUrl": "https://www.schwalbetires.com/pro-one/",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://playtristore.com/collections/tires-wheel-parts/products/schwalbe-pro-one-tle-tire",
+        "amount": 4800,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
       "id": "training",
       "category": "tires",
-      "name": "入門訓練胎（鋼絲胎）",
-      "price": 1200,
+      "name": "Continental Ultra Sport III",
+      "price": 2800,
       "approx": true,
       "visual": {
         "tread": "fine",
-        "sidewall": "black"
+        "sidewall": "black",
+        "signature": [
+          "胎面中央有一條細直溝",
+          "兩側斜向排列的小方塊紋",
+          "耐磨的黑色厚胎面"
+        ]
       },
       "sizes": [
         {
@@ -1087,75 +2516,135 @@
         "comfort": -1,
         "climbing": -1
       },
-      "priceRef": "入門鋼絲胎每條約 NT$500–700（估算），價格為前後一對",
+      "priceRef": "REI 每條 US$41.95，價格為前後一對 US$83.9（2026-12-02 查證・匯率換算）",
       "en": {
-        "name": "Entry training tire (wire bead)",
-        "priceRef": "Entry wire-bead tire approx. NT$500–700 each (estimate); price is for a pair"
-      }
+        "name": "Continental Ultra Sport III",
+        "priceRef": "REI US$41.95 each; price is for a pair US$83.9 (verified 2026-12-02, converted)",
+        "spec": "Not tubeless-compatible (requires inner tubes)"
+      },
+      "brand": "Continental",
+      "model": "Ultra Sport III",
+      "year": 2018,
+      "sourceUrl": "https://www.rei.com/product/227208/continental-ultra-sport-iii-tire",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.rei.com/product/227208/continental-ultra-sport-iii-tire",
+        "amount": 83.9,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true,
+      "spec": "非無內胎相容（需搭配內胎）"
     },
     {
       "id": "standard",
       "category": "saddle",
-      "name": "一般款",
-      "price": 3500,
-      "weight": 230,
+      "name": "Specialized S-Works Romin EVO with Mirror",
+      "price": 14800,
+      "weight": 202,
       "approx": true,
       "visual": {
         "shape": "standard",
-        "length": 275,
+        "length": 273,
         "width": 143,
-        "color": "#1A1A1A",
-        "rails": "#8A8D92"
+        "color": "#202020",
+        "rails": "#8A8D92",
+        "lattice": true,
+        "signature": [
+          "一般長度（約 273mm）、鼻端細長",
+          "後半部 3D 列印蜂巢晶格坐面",
+          "中央縱向減壓凹槽",
+          "碳纖維坐弓"
+        ]
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "一般運動坐墊市價估算",
+      "priceRef": "Competitive Cyclist US$449.99（2026-12-02 查證・匯率換算）",
       "en": {
-        "name": "Standard",
-        "priceRef": "Estimated market price for a standard sport saddle"
-      }
+        "name": "Specialized S-Works Romin EVO with Mirror",
+        "priceRef": "Competitive Cyclist US$449.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Specialized",
+      "model": "S-Works Romin EVO with Mirror",
+      "year": 2021,
+      "sourceUrl": "https://www.specialized.com/tw/zh/s-works-romin-evo-with-mirror/p/205228",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.competitivecyclist.com/specialized-s-works-romin-evo-mirror-saddle",
+        "amount": 449.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "short",
       "category": "saddle",
-      "name": "短鼻款",
-      "price": 6500,
-      "weight": 200,
+      "name": "Selle Italia SLR Boost Superflow",
+      "price": 9900,
+      "weight": 157,
       "approx": true,
       "visual": {
         "shape": "short",
-        "length": 245,
+        "length": 248,
         "width": 143,
         "color": "#1A1A1A",
-        "rails": "#2A2A2A"
+        "rails": "#2A2A2A",
+        "signature": [
+          "短鼻（約 248mm）",
+          "中央一條長的 Superflow 鏤空開孔",
+          "坐墊後緣平直",
+          "非常薄的坐墊襯墊"
+        ]
       },
       "effect": {
         "aero": 0,
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "短鼻競賽坐墊市價估算",
+      "priceRef": "Backcountry 原價 US$299.99（2026-12-02 查證・匯率換算）",
       "en": {
-        "name": "Short-nose",
-        "priceRef": "Estimated market price for a short-nose race saddle"
-      }
+        "name": "Selle Italia SLR Boost Superflow",
+        "priceRef": "Backcountry list price US$299.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Selle Italia",
+      "model": "SLR Boost Superflow",
+      "year": 2019,
+      "sourceUrl": "https://www.backcountry.com/selle-italia-slr-boost-superflow-saddle",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.backcountry.com/selle-italia-slr-boost-superflow-saddle",
+        "amount": 299.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
-      "id": "3d",
+      "id": "fizik-argo",
       "category": "saddle",
-      "name": "3D 列印款（如 S-Works Power Mirror）",
-      "price": 14500,
-      "weight": 190,
+      "name": "Fizik Vento Argo R1 Adaptive",
+      "price": 11500,
+      "weight": 185,
       "approx": true,
       "visual": {
-        "shape": "3d",
-        "length": 250,
+        "shape": "short",
+        "length": 265,
         "width": 143,
-        "color": "#202020",
-        "rails": "#1A1A1A",
+        "color": "#1d1d1d",
+        "rails": "#2A2A2A",
+        "signature": [
+          "短鼻、鼻端較寬",
+          "3D 列印 Adaptive 晶格坐面（細格狀）",
+          "中央大開孔",
+          "碳纖維坐弓"
+        ],
         "lattice": true
       },
       "effect": {
@@ -1163,36 +2652,155 @@
         "comfort": 2,
         "climbing": 0
       },
-      "priceRef": "Specialized 台灣官網 NT$14,500",
+      "priceRef": "RA Cycles US$349.99（2026-12-02 查證・匯率換算）",
       "en": {
-        "name": "3D-printed (e.g. S-Works Power Mirror)",
-        "priceRef": "Specialized Taiwan website NT$14,500"
-      }
+        "name": "Fizik Vento Argo R1 Adaptive",
+        "priceRef": "RA Cycles US$349.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Fizik",
+      "model": "Vento Argo R1 Adaptive",
+      "year": 2022,
+      "sourceUrl": "https://racycles.com//products/fizik-vento-argo-r1-adaptive-saddle",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://racycles.com//products/fizik-vento-argo-r1-adaptive-saddle",
+        "amount": 349.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "3d",
+      "category": "saddle",
+      "name": "Specialized S-Works Power with Mirror",
+      "price": 14500,
+      "weight": 190,
+      "approx": false,
+      "visual": {
+        "shape": "3d",
+        "length": 250,
+        "width": 143,
+        "color": "#202020",
+        "rails": "#1A1A1A",
+        "lattice": true,
+        "signature": [
+          "短鼻、寬後緣（Power 外型）",
+          "整個坐面為 3D 列印蜂巢晶格（Mirror）",
+          "中央長形減壓開孔",
+          "碳纖維坐弓與殼"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 2,
+        "climbing": 0
+      },
+      "priceRef": "Specialized 台灣官網 NT$14,500（2026-12-02 查證）",
+      "en": {
+        "name": "Specialized S-Works Power with Mirror",
+        "priceRef": "Specialized Taiwan website NT$14,500 (verified 2026-12-02)"
+      },
+      "brand": "Specialized",
+      "model": "S-Works Power with Mirror",
+      "year": 2020,
+      "sourceUrl": "https://www.specialized.com/tw/zh/s-works-power-with-mirror/p/184353",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.specialized.com/tw/zh/s-works-power-with-mirror/p/184353",
+        "amount": 14500,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
+      },
+      "yearApprox": true
     },
     {
       "id": "tri-saddle",
       "category": "saddle",
-      "name": "三鐵分岔鼻款",
-      "price": 6000,
-      "weight": 260,
+      "name": "ISM PN 3.1（分岔鼻）",
+      "price": 7600,
+      "weight": 290,
       "approx": true,
       "visual": {
         "shape": "tri",
         "length": 250,
         "width": 140,
         "color": "#1A1A1A",
-        "rails": "#2A2A2A"
+        "rails": "#2A2A2A",
+        "signature": [
+          "沒有鼻尖：前端分成左右兩支短鼻",
+          "兩支鼻之間是開放的空隙",
+          "整體很短、後半部較窄（Performance Narrow）"
+        ]
       },
       "effect": {
         "aero": 0,
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "三鐵分岔鼻坐墊市價估算",
+      "priceRef": "ISM 官網 US$229.88（2026-12-02 查證・匯率換算）",
       "en": {
-        "name": "Triathlon split-nose",
-        "priceRef": "Estimated market price for a triathlon split-nose saddle"
-      }
+        "name": "ISM PN 3.1 (split nose)",
+        "priceRef": "ISM official US$229.88 (verified 2026-12-02, converted)"
+      },
+      "brand": "ISM",
+      "model": "PN 3.1",
+      "year": 2015,
+      "sourceUrl": "https://ismseat.com/performance-narrow/pn-3-1/",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://ismseat.com/?p=67",
+        "amount": 229.88,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "selle-watt",
+      "category": "saddle",
+      "name": "Selle Italia Watt Ti 316 Gel Superflow",
+      "price": 5900,
+      "weight": 240,
+      "approx": true,
+      "visual": {
+        "shape": "tri",
+        "length": 255,
+        "width": 133,
+        "color": "#1A1A1A",
+        "rails": "#2A2A2A",
+        "signature": [
+          "短（約 255mm）、鼻端平切",
+          "中央大 Superflow 開孔一路通到鼻端",
+          "鼻端加厚膠墊（三鐵坐前姿勢）"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 1,
+        "climbing": 0
+      },
+      "priceRef": "Modern Bike US$179.9（2026-12-02 查證・匯率換算）",
+      "en": {
+        "name": "Selle Italia Watt Ti 316 Gel Superflow",
+        "priceRef": "Modern Bike US$179.9 (verified 2026-12-02, converted)"
+      },
+      "brand": "Selle Italia",
+      "model": "Watt Ti 316 Gel Superflow",
+      "year": 2016,
+      "sourceUrl": "https://www.modernbike.com/selle-italia-watt-gel-superflow-saddle-255-x-135mm",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.modernbike.com/selle-italia-watt-gel-superflow-saddle-255-x-135mm",
+        "amount": 179.9,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "no-pedals",
@@ -1211,7 +2819,8 @@
       },
       "en": {
         "name": "No pedals"
-      }
+      },
+      "generic": "none"
     },
     {
       "id": "pd-r8000",
@@ -1224,16 +2833,35 @@
         "style": "shimano",
         "body": "#1e1f22",
         "plate": "#8a8d92",
-        "cleat": "#e8c32a"
+        "cleat": "#e8c32a",
+        "signature": [
+          "碳纖維複合材料本體、寬踏面",
+          "前端不鏽鋼護片",
+          "後扣環為金屬"
+        ],
+        "tier": "ultegra"
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "台灣比價 NT$3,300–4,900",
+      "priceRef": "台灣比價 NT$3,300–4,900（美國約 US$200） NT$4,200（2026-12-02 查證）",
       "en": {
-        "priceRef": "Taiwan price comparison NT$3,300–4,900"
+        "priceRef": "Taiwan price comparison NT$3,300–4,900 (approx. US$200) NT$4,200 (verified 2026-12-02)",
+        "name": "Shimano Ultegra PD-R8000"
+      },
+      "brand": "Shimano",
+      "model": "Ultegra PD-R8000",
+      "year": 2017,
+      "sourceUrl": "https://powermetercity.com/?p=93116",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://powermetercity.com/?p=93116",
+        "amount": 4200,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
@@ -1247,69 +2875,127 @@
         "style": "shimano",
         "body": "#2a2b2e",
         "plate": "#b9bcc0",
-        "cleat": "#e8c32a"
+        "cleat": "#e8c32a",
+        "signature": [
+          "寬踏面碳纖維本體（比 Ultegra 更低、更薄）",
+          "前端與中央有大面積不鏽鋼護片",
+          "軸心較長版可選"
+        ],
+        "tier": "dura"
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "台灣比價 NT$5,700–8,050",
+      "priceRef": "台灣比價 NT$5,700–8,050（Shimano 美國 US$300） NT$6,800（2026-12-02 查證）",
       "en": {
-        "priceRef": "Taiwan price comparison NT$5,700–8,050"
+        "priceRef": "Taiwan price comparison NT$5,700–8,050 (Shimano US US$300) NT$6,800 (verified 2026-12-02)",
+        "name": "Shimano Dura-Ace PD-R9100"
+      },
+      "brand": "Shimano",
+      "model": "Dura-Ace PD-R9100",
+      "year": 2016,
+      "sourceUrl": "https://ride.shimano.com/products/pd-r9100",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://ride.shimano.com/products/pd-r9100",
+        "amount": 6800,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
       "id": "keo-blade",
       "category": "pedals",
-      "name": "Look Keo Blade Carbon",
-      "price": 5300,
+      "name": "Look Keo Blade Ceramic",
+      "price": 6300,
       "weight": 220,
       "approx": true,
       "visual": {
         "style": "look",
         "body": "#151515",
         "plate": "#c7c9cc",
-        "cleat": "#d32f2f"
+        "cleat": "#d32f2f",
+        "signature": [
+          "踏板底部外露一片碳纖維板簧（Blade）",
+          "本體細長、不鏽鋼踏面",
+          "後端沒有彈簧張力螺絲（換板簧調張力）"
+        ],
+        "blade": true
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "台灣經銷（AA Bike）NT$5,300",
+      "priceRef": "Canyon US$189.99（2026-12-02 查證・匯率換算）",
       "en": {
-        "priceRef": "Taiwan dealer (AA Bike) NT$5,300"
-      }
+        "priceRef": "Canyon US$189.99 (verified 2026-12-02, converted)",
+        "name": "Look Keo Blade Ceramic"
+      },
+      "brand": "Look",
+      "model": "Kéo Blade Ceramic",
+      "year": 2024,
+      "sourceUrl": "https://www.canyon.com/en-tw/gear/bike-parts/pedals-and-cleats/look-keo-blade-ceramic-pedals/10014264.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.canyon.com/en-tw/gear/bike-parts/pedals-and-cleats/look-keo-blade-ceramic-pedals/10014264.html",
+        "amount": 189.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "speedplay",
       "category": "pedals",
       "name": "Wahoo Speedplay Zero",
-      "price": 8000,
+      "price": 7600,
       "weight": 222,
       "approx": true,
       "visual": {
         "style": "speedplay",
         "body": "#1a1a1a",
         "plate": "#a8abaf",
-        "cleat": "#2b2b2b"
+        "cleat": "#2b2b2b",
+        "signature": [
+          "圓形「棒棒糖」踏板本體（雙面可踩）",
+          "扣片在鞋上、踏板只是一個圓盤",
+          "細軸心、本體很薄"
+        ]
       },
       "effect": {
         "aero": 1,
         "comfort": 1,
         "climbing": 0
       },
-      "priceRef": "Wahoo 日本官網 ¥36,300（附扣片）換算，台灣無公開定價",
+      "priceRef": "建議售價 US$229.99（2026-12-02 查證・匯率換算）",
       "en": {
-        "priceRef": "Converted from Wahoo Japan's ¥36,300 (with cleats); no public Taiwan price"
-      }
+        "priceRef": "RRP US$229.99 (verified 2026-12-02, converted)",
+        "name": "Wahoo Speedplay Zero"
+      },
+      "brand": "Wahoo",
+      "model": "Speedplay Zero",
+      "year": 2020,
+      "sourceUrl": "https://www.cyclingnews.com/reviews/wahoo-speedplay-zero-pedals-review",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.bikeradar.com/reviews/components/pedals/wahoo-speedplay-zero-pedals-review",
+        "amount": 229.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "rally-pm",
       "category": "pedals",
       "name": "Garmin Rally RK200 功率計卡踏",
-      "price": 35000,
+      "price": 36200,
       "weight": 330,
       "approx": true,
       "visual": {
@@ -1317,17 +3003,35 @@
         "body": "#111111",
         "plate": "#2b2b2b",
         "cleat": "#d01f2c",
-        "pod": true
+        "pod": true,
+        "signature": [
+          "Look Keo 外型的踏板",
+          "軸心外側有圓筒形的功率感測器外殼",
+          "感測器上有小 LED"
+        ],
+        "blade": false
       },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 0
       },
-      "priceRef": "美國售價約 US$1,100 換算，台灣無公開定價",
+      "priceRef": "Gear West US$1,099.99（2026-12-02 查證・匯率換算）",
       "en": {
-        "name": "Garmin Rally RK200 power meter pedals",
-        "priceRef": "Converted from approx. US$1,100 US price; no public Taiwan price"
+        "name": "Garmin Rally RK200 power pedals",
+        "priceRef": "Gear West US$1,099.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Garmin",
+      "model": "Rally RK200（雙邊功率）",
+      "year": 2020,
+      "sourceUrl": "https://www.gearwest.com/products/garm-rally-rk200-look-dual",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.gearwest.com/products/garm-rally-rk200-look-dual",
+        "amount": 1099.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
       }
     },
     {
@@ -1347,16 +3051,17 @@
       },
       "en": {
         "name": "No computer"
-      }
+      },
+      "generic": "none"
     },
     {
       "id": "edge-1050",
       "category": "computer",
       "name": "Garmin Edge 1050",
-      "price": 22990,
+      "price": 22900,
       "weight": 160,
-      "approx": true,
-      "priceRef": "Garmin 台灣官網／momo／PChome NT$22,990",
+      "approx": false,
+      "priceRef": "Garmin 台灣上市售價 NT$22,900（2026-12-02 查證）",
       "visual": {
         "brand": "garmin",
         "w": 60,
@@ -1365,7 +3070,14 @@
         "screen": 3.5,
         "color": "#1a1a1a",
         "accent": "#2c2c2c",
-        "buttons": "side"
+        "buttons": "side",
+        "signature": [
+          "3.5 吋大型觸控螢幕、直式",
+          "側面兩顆實體按鍵、下方兩顆按鍵",
+          "機身底部有喇叭孔"
+        ],
+        "layout": "edge-touch",
+        "speaker": true
       },
       "effect": {
         "aero": 0,
@@ -1373,7 +3085,20 @@
         "climbing": 0
       },
       "en": {
-        "priceRef": "Garmin Taiwan / online retailers NT$22,990"
+        "priceRef": "Garmin Taiwan launch price NT$22,900 (verified 2026-12-02)",
+        "name": "Garmin Edge 1050"
+      },
+      "brand": "Garmin",
+      "model": "Edge 1050",
+      "year": 2024,
+      "sourceUrl": "https://www.techbang.com/posts/116739-garmin-launches-edge-1050-flagship-gps-bike-watch-in-taiwan",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.techbang.com/posts/116739-garmin-launches-edge-1050-flagship-gps-bike-watch-in-taiwan",
+        "amount": 22900,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
@@ -1383,16 +3108,22 @@
       "price": 16990,
       "weight": 120,
       "approx": true,
-      "priceRef": "PChome 單機版 NT$16,990",
+      "priceRef": "PChome 單機版 NT$16,990（2026-12-02 查證）",
       "visual": {
         "brand": "garmin",
-        "w": 52,
+        "w": 51,
         "h": 85,
         "d": 17,
         "screen": 2.7,
         "color": "#1a1a1a",
         "accent": "#2c2c2c",
-        "buttons": "side"
+        "buttons": "side",
+        "signature": [
+          "2.7 吋觸控螢幕＋側面與下方實體按鍵",
+          "機身比 1050 小、直式",
+          "下方兩顆按鍵"
+        ],
+        "layout": "edge-touch"
       },
       "effect": {
         "aero": 0,
@@ -1400,7 +3131,20 @@
         "climbing": 0
       },
       "en": {
-        "priceRef": "Online retailer, device only NT$16,990"
+        "priceRef": "PChome device only NT$16,990 (verified 2026-12-02)",
+        "name": "Garmin Edge 850"
+      },
+      "brand": "Garmin",
+      "model": "Edge 850",
+      "year": 2025,
+      "sourceUrl": "https://www.garmin.com/en-HK/blog/general/how-to-choose-a-bike-computer/",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.garmin.com/zh-TW/blog/cycling/how-to-choose-a-bike-computer/",
+        "amount": 16990,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
@@ -1410,16 +3154,22 @@
       "price": 13990,
       "weight": 100,
       "approx": true,
-      "priceRef": "台灣通路 NT$13,990",
+      "priceRef": "台灣通路 NT$13,990（2026-12-02 查證）",
       "visual": {
         "brand": "garmin",
-        "w": 52,
+        "w": 51,
         "h": 85,
         "d": 18,
         "screen": 2.7,
         "color": "#1a1a1a",
         "accent": "#2c2c2c",
-        "buttons": "front"
+        "buttons": "front",
+        "signature": [
+          "2.7 吋螢幕、以按鍵操作為主",
+          "左右側面共 5 顆實體按鍵",
+          "機身方正"
+        ],
+        "layout": "edge-buttons"
       },
       "effect": {
         "aero": 0,
@@ -1427,17 +3177,30 @@
         "climbing": 0
       },
       "en": {
-        "priceRef": "Taiwan retail NT$13,990"
+        "priceRef": "Taiwan retail NT$13,990 (verified 2026-12-02)",
+        "name": "Garmin Edge 550"
+      },
+      "brand": "Garmin",
+      "model": "Edge 550",
+      "year": 2025,
+      "sourceUrl": "https://www.garmin.com/en-HK/blog/general/how-to-choose-a-bike-computer/",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.garmin.com/zh-TW/blog/cycling/how-to-choose-a-bike-computer/",
+        "amount": 13990,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
       }
     },
     {
       "id": "karoo-3",
       "category": "computer",
-      "name": "Hammerhead Karoo 3",
-      "price": 17800,
+      "name": "Hammerhead Karoo（2024）",
+      "price": 15600,
       "weight": 132,
       "approx": true,
-      "priceRef": "台灣比較文章約 NT$15,000–17,800（取高值）",
+      "priceRef": "上市建議售價 US$474.99（2026-12-02 查證・匯率換算）",
       "visual": {
         "brand": "hammerhead",
         "w": 58,
@@ -1446,7 +3209,13 @@
         "screen": 3.2,
         "color": "#232325",
         "accent": "#e8312d",
-        "buttons": "bottom"
+        "buttons": "bottom",
+        "signature": [
+          "3.2 吋大觸控螢幕、玻璃一體前面板",
+          "螢幕下方一排 4 顆實體按鍵",
+          "機身側面紅色細節"
+        ],
+        "layout": "karoo"
       },
       "effect": {
         "aero": 0,
@@ -1454,26 +3223,47 @@
         "climbing": 0
       },
       "en": {
-        "priceRef": "Taiwan comparison articles approx. NT$15,000–17,800 (upper value used)"
-      }
+        "priceRef": "Launch MSRP US$474.99 (verified 2026-12-02, converted)",
+        "name": "Hammerhead Karoo (2024)",
+        "spec": "Officially named \"Karoo\" (commonly called Karoo 3)"
+      },
+      "brand": "Hammerhead",
+      "model": "Karoo（第三代，2024）",
+      "year": 2024,
+      "sourceUrl": "https://www.bikeradar.com/news/2024-hammerhead-karoo",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.bikeradar.com/news/2024-hammerhead-karoo",
+        "amount": 474.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "官方名稱為「Karoo」（俗稱 Karoo 3）"
     },
     {
       "id": "roam-v2",
       "category": "computer",
-      "name": "Wahoo ELEMNT ROAM V2",
-      "price": 13000,
+      "name": "Wahoo ELEMNT ROAM 3",
+      "price": 14800,
       "weight": 93,
       "approx": true,
-      "priceRef": "台灣車行 NT$12,500–13,900",
+      "priceRef": "美國售價 US$450（2026-12-02 查證・匯率換算）",
       "visual": {
         "brand": "wahoo",
-        "w": 55,
-        "h": 91,
-        "d": 20,
-        "screen": 2.7,
+        "w": 57,
+        "h": 93,
+        "d": 21,
+        "screen": 2.8,
         "color": "#151515",
         "accent": "#ffffff",
-        "buttons": "frontbottom"
+        "buttons": "frontbottom",
+        "signature": [
+          "2.8 吋觸控彩色螢幕",
+          "螢幕下方一排實體按鍵、側面按鍵",
+          "機身上緣一排 LED 燈號"
+        ],
+        "layout": "wahoo"
       },
       "effect": {
         "aero": 0,
@@ -1481,26 +3271,48 @@
         "climbing": 0
       },
       "en": {
-        "priceRef": "Taiwan shops NT$12,500–13,900"
-      }
+        "priceRef": "US price US$450 (verified 2026-12-02, converted)",
+        "name": "Wahoo ELEMNT ROAM 3",
+        "spec": "Replaces ROAM V2 (launched May 2025, adds a touchscreen)"
+      },
+      "brand": "Wahoo",
+      "model": "ELEMNT ROAM 3",
+      "year": 2025,
+      "sourceUrl": "https://www.cyclingweekly.com/reviews/computers-and-heart-rate-monitors/wahoo-elemnt-roam-3-review-way-more-than-a-touch-better",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.cyclingnews.com/news/wahoo-announces-new-roam-and-bolt-computers-as-well-as-a-new-trackr-radar-but-you-cant-buy-them-yet",
+        "amount": 450,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "spec": "取代 ROAM V2（2025 年 5 月上市，新增觸控螢幕）"
     },
     {
       "id": "bolt-v3",
       "category": "computer",
-      "name": "Wahoo ELEMNT BOLT V3",
-      "price": 14000,
+      "name": "Wahoo ELEMNT BOLT 3",
+      "price": 10900,
       "weight": 70,
       "approx": true,
-      "priceRef": "合利單車 NT$14,000",
+      "priceRef": "上市建議售價 US$329.99（2026-12-02 查證・匯率換算）",
       "visual": {
         "brand": "wahoo",
         "w": 51,
-        "h": 77,
-        "d": 19,
+        "h": 80,
+        "d": 20,
         "screen": 2.2,
         "color": "#151515",
         "accent": "#ffffff",
-        "buttons": "frontbottom"
+        "buttons": "frontbottom",
+        "signature": [
+          "機身前端呈空力流線（上窄下寬）",
+          "螢幕下方 3 顆按鍵＋側面按鍵",
+          "上緣 LED 燈號"
+        ],
+        "layout": "wahoo",
+        "aeroNose": true
       },
       "effect": {
         "aero": 0,
@@ -1508,17 +3320,30 @@
         "climbing": 0
       },
       "en": {
-        "priceRef": "Taiwan shop NT$14,000"
+        "priceRef": "Launch MSRP US$329.99 (verified 2026-12-02, converted)",
+        "name": "Wahoo ELEMNT BOLT 3"
+      },
+      "brand": "Wahoo",
+      "model": "ELEMNT BOLT 3",
+      "year": 2025,
+      "sourceUrl": "https://eu.wahoofitness.com/elemnt-bolt-buy",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://the5krunner.com/specs/wahoo/bolt-3/",
+        "amount": 329.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
       }
     },
     {
       "id": "bryton-s810",
       "category": "computer",
       "name": "Bryton Rider S810",
-      "price": 10500,
+      "price": 9900,
       "weight": 110,
       "approx": true,
-      "priceRef": "台灣品牌，未查到台幣售價；歐洲建議售價 €299.95 換算估計",
+      "priceRef": "美國建議售價 US$299.95（2026-12-02 查證・匯率換算）",
       "visual": {
         "brand": "bryton",
         "w": 60,
@@ -1527,7 +3352,13 @@
         "screen": 3.5,
         "color": "#1a1a1a",
         "accent": "#c9a227",
-        "buttons": "side"
+        "buttons": "side",
+        "signature": [
+          "3.5 吋觸控螢幕",
+          "側面實體按鍵",
+          "機身邊框較厚、方正"
+        ],
+        "layout": "bryton"
       },
       "effect": {
         "aero": 0,
@@ -1535,7 +3366,20 @@
         "climbing": 0
       },
       "en": {
-        "priceRef": "Taiwanese brand with no TWD price found; converted from the €299.95 European MSRP"
+        "priceRef": "US RRP US$299.95 (verified 2026-12-02, converted)",
+        "name": "Bryton Rider S810"
+      },
+      "brand": "Bryton",
+      "model": "Rider S810",
+      "year": 2025,
+      "sourceUrl": "https://road.cc/content/review/bryton-rider-s810-316057",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://road.cc/content/review/bryton-rider-s810-316057",
+        "amount": 299.95,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
       }
     },
     {
@@ -1558,7 +3402,8 @@
       "spec": "一般身高常用長度",
       "en": {
         "spec": "Common length for average height"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "crank-165",
@@ -1579,7 +3424,8 @@
       "spec": "較短：踩踏轉速高、髖角較開，三鐵與小尺寸常用",
       "en": {
         "spec": "Shorter: higher cadence and a more open hip angle; common for triathlon and small sizes"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "crank-1725",
@@ -1600,7 +3446,8 @@
       "spec": "較長：槓桿較大，爬坡低轉速有利",
       "en": {
         "spec": "Longer: more leverage, helps low-cadence climbing"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "cr-stock",
@@ -1621,7 +3468,8 @@
       "en": {
         "name": "Stock (per groupset)",
         "spec": "Keeps the groupset's stock gearing"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "cr-5436",
@@ -1643,11 +3491,12 @@
         "climbing": 1,
         "efficiency": 0
       },
-      "spec": "全能齒比",
+      "spec": "Shimano 12 速大盤規格（FC-R9200／R8100）",
       "en": {
-        "spec": "All-round gearing",
+        "spec": "Shimano 12-speed chainring size (FC-R9200 / R8100)",
         "priceRef": "Estimated aftermarket price"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "cr-5440",
@@ -1669,11 +3518,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "競賽重齒比，平路高速",
+      "spec": "Shimano 12 速大盤規格（FC-R9200／R8100）",
       "en": {
-        "spec": "Race gearing for high speed on the flat",
+        "spec": "Shimano 12-speed chainring size (FC-R9200 / R8100)",
         "priceRef": "Estimated aftermarket price"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "cr-5034",
@@ -1695,11 +3545,124 @@
         "climbing": 2,
         "efficiency": 0
       },
-      "spec": "Compact 輕齒比，爬坡友善",
+      "spec": "Shimano 12 速大盤規格（FC-R9200／R8100）",
       "en": {
-        "spec": "Compact gearing, climbing friendly",
+        "spec": "Shimano 12-speed chainring size (FC-R9200 / R8100)",
         "priceRef": "Estimated aftermarket price"
-      }
+      },
+      "generic": "spec"
+    },
+    {
+      "id": "cr-5037",
+      "category": "chainring",
+      "name": "50/37",
+      "price": 0,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "原廠選項",
+      "visual": {
+        "rings": [
+          50,
+          37
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1,
+        "efficiency": 0
+      },
+      "spec": "SRAM RED AXS E1 大盤規格（原廠選項）",
+      "en": {
+        "name": "50/37",
+        "spec": "SRAM RED AXS E1 chainring size (stock option)",
+        "priceRef": "Stock option"
+      },
+      "generic": "spec"
+    },
+    {
+      "id": "cr-4835",
+      "category": "chainring",
+      "name": "48/35",
+      "price": 0,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "原廠選項",
+      "visual": {
+        "rings": [
+          48,
+          35
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1,
+        "efficiency": 0
+      },
+      "spec": "SRAM RED AXS E1 大盤規格（原廠選項）",
+      "en": {
+        "name": "48/35",
+        "spec": "SRAM RED AXS E1 chainring size (stock option)",
+        "priceRef": "Stock option"
+      },
+      "generic": "spec"
+    },
+    {
+      "id": "cr-5239",
+      "category": "chainring",
+      "name": "52/39",
+      "price": 6500,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "改裝零件市價估算",
+      "visual": {
+        "rings": [
+          52,
+          39
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1,
+        "efficiency": 0
+      },
+      "spec": "SRAM RED AXS E1 大盤規格（另售）",
+      "en": {
+        "name": "52/39",
+        "spec": "SRAM RED AXS E1 chainring size (aftermarket)",
+        "priceRef": "Estimated aftermarket price"
+      },
+      "generic": "spec"
+    },
+    {
+      "id": "cr-5441",
+      "category": "chainring",
+      "name": "54/41",
+      "price": 7500,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "改裝零件市價估算",
+      "visual": {
+        "rings": [
+          54,
+          41
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1,
+        "efficiency": 0
+      },
+      "spec": "SRAM RED AXS E1 大盤規格（另售）",
+      "en": {
+        "name": "54/41",
+        "spec": "SRAM RED AXS E1 chainring size (aftermarket)",
+        "priceRef": "Estimated aftermarket price"
+      },
+      "generic": "spec"
     },
     {
       "id": "pm-none",
@@ -1722,18 +3685,24 @@
       "en": {
         "name": "None",
         "spec": "No power meter"
-      }
+      },
+      "generic": "none"
     },
     {
       "id": "pm-single",
       "category": "powermeter",
-      "name": "單邊曲柄式",
-      "price": 12000,
+      "name": "4iiii Precision 3+ 左曲柄功率計",
+      "price": 14800,
       "weight": 20,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
+      "priceRef": "Jenson USA（Ultegra R8100 版） US$449.99（2026-12-02 查證・匯率換算）",
       "visual": {
-        "type": "single"
+        "type": "single",
+        "signature": [
+          "左曲柄內側一個扁長方形感測器（約 30mm 長）",
+          "感測器表面有小 LED",
+          "外觀不影響曲柄外側"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -1741,23 +3710,41 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "左曲柄內側感測器，只量左腳再乘二",
+      "spec": "左曲柄內側感測器，量左腳再乘二（只有 Shimano 曲柄版）",
       "en": {
-        "name": "Single-sided crank",
-        "spec": "Sensor on the inside of the left crank; measures the left leg and doubles it",
-        "priceRef": "Estimated aftermarket price"
-      }
+        "name": "4iiii Precision 3+ left-crank power meter",
+        "spec": "Sensor on the inside of the left crank; measures the left leg and doubles it (Shimano cranks only)",
+        "priceRef": "Jenson USA (Ultegra R8100 version) US$449.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "4iiii",
+      "model": "PRECISION 3+ 左曲柄",
+      "year": 2023,
+      "sourceUrl": "https://shop.4iiii.com/products/left-side-precision-3-plus-powermeter-ride-ready?prompted=1",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.jensonusa.com/4iiii-precision-3-r8100-ultegra-left-power-meter",
+        "amount": 449.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "pm-dual",
       "category": "powermeter",
-      "name": "雙邊大盤式",
-      "price": 32000,
+      "name": "Shimano Dura-Ace FC-R9200-P 功率大盤",
+      "price": 52000,
       "weight": 90,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
+      "priceRef": "Competitive Cyclist 原價 US$1,580（2026-12-02 查證・匯率換算）",
       "visual": {
-        "type": "dual"
+        "type": "dual",
+        "signature": [
+          "外觀同 Dura-Ace 四爪大盤",
+          "曲柄內側與 spider 背面有感測器外殼",
+          "左曲柄內側有電池蓋"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -1765,11 +3752,105 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "整合在大盤 spider，量左右總功率（Shimano／Quarq 風格）",
+      "spec": "雙邊功率，替換原廠大盤（只適用 Dura-Ace 套件）",
       "en": {
-        "name": "Dual-sided spider",
-        "spec": "Built into the chainring spider; measures total left + right power (Shimano / Quarq style)",
-        "priceRef": "Estimated aftermarket price"
+        "name": "Shimano Dura-Ace FC-R9200-P power crankset",
+        "spec": "Dual-sided power, replaces the stock crankset (Dura-Ace groupsets only)",
+        "priceRef": "Competitive Cyclist list price US$1,580 (verified 2026-12-02, converted)"
+      },
+      "brand": "Shimano",
+      "model": "Dura-Ace FC-R9200-P",
+      "year": 2021,
+      "sourceUrl": "https://bike.shimano.com/en-US/product/component/dura-ace-r9200/FC-R9200-P.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.competitivecyclist.com/shimano-dura-ace-fc-r9200-p-power-meter-crank-arms",
+        "amount": 1580,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      }
+    },
+    {
+      "id": "pm-ultegra",
+      "category": "powermeter",
+      "name": "Shimano Ultegra FC-R8100-P 功率大盤",
+      "price": 47400,
+      "weight": 90,
+      "approx": true,
+      "priceRef": "Competitive Cyclist 原價 US$1,440（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "type": "dual",
+        "signature": [
+          "外觀同 Ultegra 四爪大盤（灰色）",
+          "spider 背面感測器外殼",
+          "左曲柄內側電池蓋"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "雙邊功率，替換原廠大盤（只適用 Ultegra 套件）",
+      "en": {
+        "name": "Shimano Ultegra FC-R8100-P power crankset",
+        "spec": "Dual-sided power, replaces the stock crankset (Ultegra groupsets only)",
+        "priceRef": "Competitive Cyclist list price US$1,440 (verified 2026-12-02, converted)"
+      },
+      "brand": "Shimano",
+      "model": "Ultegra FC-R8100-P",
+      "year": 2021,
+      "sourceUrl": "https://bike.shimano.com/en-EU/product/component/ultegra-r8100/FC-R8100-P.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.competitivecyclist.com/shimano-ultegra-fc-r8100-p-power-meter-crankset",
+        "amount": 1440,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      }
+    },
+    {
+      "id": "pm-red",
+      "category": "powermeter",
+      "name": "SRAM RED AXS E1 功率大盤",
+      "price": 43400,
+      "weight": 90,
+      "approx": true,
+      "priceRef": "Contender Bicycles US$1,320（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "type": "dual",
+        "signature": [
+          "大盤內圈有圓盤形的功率計 spider",
+          "一體式碳纖維曲柄",
+          "spider 上有 AXS 電池"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "雙邊功率（整合在大盤 spider），只適用 SRAM RED AXS 套件",
+      "en": {
+        "name": "SRAM RED AXS E1 power crankset",
+        "spec": "Dual-sided power built into the spider; SRAM RED AXS groupsets only",
+        "priceRef": "Contender Bicycles US$1,320 (verified 2026-12-02, converted)"
+      },
+      "brand": "SRAM",
+      "model": "RED AXS Power Meter Crankset（E1）",
+      "year": 2024,
+      "sourceUrl": "https://www.sram.com/en/sram/models/fc-red-p-e1",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://contenderbicycles.com/products/sram-red-axs-power-meter-crankset-e1",
+        "amount": 1320,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
       }
     },
     {
@@ -1791,7 +3872,8 @@
       "en": {
         "name": "Stock (per groupset)",
         "spec": "Keeps the groupset's stock cassette"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "cs-1130",
@@ -1813,11 +3895,12 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "齒比間距小，平路與集團騎乘",
+      "spec": "Shimano 12 速飛輪規格（CS-R9200／R8100）",
       "en": {
-        "spec": "Tight gear steps for flat roads and group riding",
+        "spec": "Shimano 12-speed cassette range (CS-R9200 / R8100)",
         "priceRef": "Estimated aftermarket price"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "cs-1134",
@@ -1839,11 +3922,12 @@
         "climbing": 2,
         "efficiency": 0
       },
-      "spec": "最輕齒比更輕，爬坡友善",
+      "spec": "Shimano 12 速飛輪規格（CS-R9200／R8100）",
       "en": {
-        "spec": "Easier lowest gear, climbing friendly",
+        "spec": "Shimano 12-speed cassette range (CS-R9200 / R8100)",
         "priceRef": "Estimated aftermarket price"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "cs-1033",
@@ -1865,11 +3949,96 @@
         "climbing": 1,
         "efficiency": 0
       },
-      "spec": "SRAM XDR 專用，10T 小齒",
+      "spec": "SRAM RED XG-1290 E1 飛輪規格",
       "en": {
-        "spec": "SRAM XDR only, 10T smallest cog",
+        "spec": "SRAM RED XG-1290 E1 cassette range",
         "priceRef": "Estimated aftermarket price"
-      }
+      },
+      "generic": "spec"
+    },
+    {
+      "id": "cs-1028",
+      "category": "cassette",
+      "name": "10-28T",
+      "price": 7500,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "改裝零件市價估算",
+      "visual": {
+        "range": [
+          10,
+          28
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1,
+        "efficiency": 0
+      },
+      "spec": "SRAM RED XG-1290 E1 飛輪規格",
+      "en": {
+        "spec": "SRAM RED XG-1290 E1 cassette range",
+        "priceRef": "Estimated aftermarket price",
+        "name": "10-28T"
+      },
+      "generic": "spec"
+    },
+    {
+      "id": "cs-1030",
+      "category": "cassette",
+      "name": "10-30T",
+      "price": 7500,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "改裝零件市價估算",
+      "visual": {
+        "range": [
+          10,
+          30
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1,
+        "efficiency": 0
+      },
+      "spec": "SRAM RED XG-1290 E1 飛輪規格",
+      "en": {
+        "spec": "SRAM RED XG-1290 E1 cassette range",
+        "priceRef": "Estimated aftermarket price",
+        "name": "10-30T"
+      },
+      "generic": "spec"
+    },
+    {
+      "id": "cs-1036",
+      "category": "cassette",
+      "name": "10-36T",
+      "price": 7500,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "改裝零件市價估算",
+      "visual": {
+        "range": [
+          10,
+          36
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1,
+        "efficiency": 0
+      },
+      "spec": "SRAM RED XG-1290 E1 飛輪規格",
+      "en": {
+        "spec": "SRAM RED XG-1290 E1 cassette range",
+        "priceRef": "Estimated aftermarket price",
+        "name": "10-36T"
+      },
+      "generic": "spec"
     },
     {
       "id": "ospw-stock",
@@ -1892,18 +4061,24 @@
       "en": {
         "name": "Stock pulleys",
         "spec": "Stock 11T pulleys"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "ospw-carbon",
       "category": "pulley",
-      "name": "碳纖維加大導輪架",
-      "price": 18000,
+      "name": "CeramicSpeed OSPW RS Alpha（Shimano）",
+      "price": 23000,
       "weight": 5,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
+      "priceRef": "RA Cycles US$699（2026-12-02 查證・匯率換算）",
       "visual": {
-        "oversized": true
+        "oversized": true,
+        "signature": [
+          "加大導輪（上 15T／下 19T）",
+          "鏤空的碳纖維 Alpha 導輪架",
+          "導輪為空心幅條造型"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -1911,12 +4086,67 @@
         "climbing": 0,
         "efficiency": 2
       },
-      "spec": "加大導輪（17T/19T）減少鏈條彎折摩擦（CeramicSpeed 風格）",
+      "spec": "適用 Dura-Ace／Ultegra Di2 後變（RD-R9250／R8150）",
       "en": {
-        "name": "Carbon oversized pulley cage",
-        "spec": "Oversized pulleys (17T/19T) reduce chain articulation friction (CeramicSpeed style)",
-        "priceRef": "Estimated aftermarket price"
-      }
+        "name": "CeramicSpeed OSPW RS Alpha (Shimano)",
+        "spec": "Fits Dura-Ace / Ultegra Di2 rear derailleurs (RD-R9250 / R8150)",
+        "priceRef": "RA Cycles US$699 (verified 2026-12-02, converted)"
+      },
+      "brand": "CeramicSpeed",
+      "model": "OSPW RS Alpha（Shimano Dura-Ace 9250／Ultegra 8150）",
+      "year": 2023,
+      "sourceUrl": "https://racycles.com/collections/bike-components/products/ceramicspeed-ospw-rs-alpha-shimano-dura-ace-9250-ultegra-8150",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://racycles.com/collections/bike-components/products/ceramicspeed-ospw-rs-alpha-shimano-dura-ace-9250-ultegra-8150",
+        "amount": 699,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "ospw-sram",
+      "category": "pulley",
+      "name": "CeramicSpeed OSPW RS Alpha（SRAM）",
+      "price": 23000,
+      "weight": 5,
+      "approx": true,
+      "priceRef": "RA Cycles US$699（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "oversized": true,
+        "signature": [
+          "加大導輪",
+          "鏤空碳纖維 Alpha 導輪架",
+          "配合 SRAM 後變的較短導輪架"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 2
+      },
+      "spec": "適用 SRAM RED AXS（D1／E1）、Force AXS D1 後變",
+      "en": {
+        "name": "CeramicSpeed OSPW RS Alpha (SRAM)",
+        "spec": "Fits SRAM RED AXS (D1 / E1) and Force AXS D1 rear derailleurs",
+        "priceRef": "RA Cycles US$699 (verified 2026-12-02, converted)"
+      },
+      "brand": "CeramicSpeed",
+      "model": "OSPW RS Alpha（SRAM RED／Force AXS）",
+      "year": 2023,
+      "sourceUrl": "https://racycles.com/products/ceramicspeed-ospw-rs-alpha-sram-red-axs-force-axs",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://racycles.com/products/ceramicspeed-ospw-rs-alpha-sram-red-axs-force-axs",
+        "amount": 699,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "bear-stock",
@@ -1937,29 +4167,90 @@
       "en": {
         "name": "Stock steel bearings",
         "spec": "Stock steel bearings in the BB and hubs"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "bear-ceramic",
       "category": "bearings",
-      "name": "陶瓷培林（BB＋花鼓）",
-      "price": 14000,
+      "name": "CeramicSpeed BB ALPHA 陶瓷 BB",
+      "price": 13300,
       "weight": -10,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
-      "visual": {},
+      "priceRef": "Competitive Cyclist US$405（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "signature": [
+          "BB 碗外側一圈 CeramicSpeed 特有的白色陶瓷珠可見",
+          "銀色鋁合金 BB 碗",
+          "橘色密封蓋"
+        ]
+      },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 0,
         "efficiency": 1
       },
-      "spec": "滾動阻力略低",
+      "spec": "五通陶瓷培林（花鼓培林依輪組另購）",
       "en": {
-        "name": "Ceramic bearings (BB + hubs)",
-        "spec": "Slightly lower rolling resistance",
-        "priceRef": "Estimated aftermarket price"
-      }
+        "name": "CeramicSpeed BB ALPHA ceramic BB",
+        "spec": "Ceramic bottom bracket bearings (hub bearings depend on the wheels)",
+        "priceRef": "Competitive Cyclist US$405 (verified 2026-12-02, converted)"
+      },
+      "brand": "CeramicSpeed",
+      "model": "BB ALPHA Road Bearing Kit",
+      "year": 2022,
+      "sourceUrl": "https://www.modernbike.com/ceramicspeed",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.competitivecyclist.com/ceramicspeed-bb-alpha-bearing-kit",
+        "amount": 405,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "bear-kogel",
+      "category": "bearings",
+      "name": "Kogel 陶瓷 BB（Road Seals）",
+      "price": 9200,
+      "weight": -10,
+      "approx": true,
+      "priceRef": "RA Cycles US$279.99（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "signature": [
+          "黑色鋁合金 BB 碗",
+          "紅色 Kogel 密封蓋",
+          "外露的陶瓷培林"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 1
+      },
+      "spec": "五通陶瓷培林，公路低阻密封",
+      "en": {
+        "name": "Kogel ceramic BB (Road Seals)",
+        "spec": "Ceramic BB bearings with low-drag road seals",
+        "priceRef": "RA Cycles US$279.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Kogel",
+      "model": "Road Bottom Bracket（Road Seals）",
+      "year": 2020,
+      "sourceUrl": "https://racycles.com/collections/bottom-brackets/products/kogel-bottom-bracket-pf30-to-30mm-road-seals",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://racycles.com/collections/bottom-brackets/products/kogel-bottom-bracket-pf30-to-30mm-road-seals",
+        "amount": 279.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "lube-oil",
@@ -1980,29 +4271,89 @@
       "en": {
         "name": "Stock chain oil",
         "spec": "Factory oil"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "lube-wax",
       "category": "chainlube",
-      "name": "打蠟鏈條",
-      "price": 1800,
+      "name": "Silca Secret Chain Blend 熱融蠟",
+      "price": 1300,
       "weight": 0,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
-      "visual": {},
+      "priceRef": "Silca 官網 US$40（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "signature": [
+          "鏈條呈霧白色蠟面（不反光）",
+          "鏈片縫隙沒有油漬",
+          "大盤與飛輪乾淨"
+        ]
+      },
       "effect": {
         "aero": 0,
         "comfort": 0,
         "climbing": 0,
         "efficiency": 1
       },
-      "spec": "乾淨、摩擦小，需定期重新上蠟",
+      "spec": "熱融浸蠟：乾淨、摩擦小，約每 500km 重新上蠟（「Super Secret」是同品牌的滴油款）",
       "en": {
-        "name": "Waxed chain",
-        "spec": "Clean and low friction; needs regular re-waxing",
-        "priceRef": "Estimated aftermarket price"
+        "name": "Silca Secret Chain Blend hot-melt wax",
+        "spec": "Hot-melt immersion wax: clean and low friction, re-wax about every 500km (\"Super Secret\" is the brand's drip lube)",
+        "priceRef": "Silca official US$40 (verified 2026-12-02, converted)"
+      },
+      "brand": "Silca",
+      "model": "Secret Chain Blend 熱融蠟（500g）",
+      "year": 2020,
+      "sourceUrl": "https://silca.cc/products/secret-chain-wax-blend",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://silca.cc/products/secret-chain-wax-blend",
+        "amount": 40,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
       }
+    },
+    {
+      "id": "lube-molten",
+      "category": "chainlube",
+      "name": "Molten Speed Wax 熱融蠟",
+      "price": 1000,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "Universal Cycles US$29.99（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "signature": [
+          "鏈條呈霧白色蠟面",
+          "鏈片縫隙沒有油漬",
+          "大盤與飛輪乾淨"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 1
+      },
+      "spec": "熱融浸蠟，含 PTFE／二硫化鎢添加物",
+      "en": {
+        "name": "Molten Speed Wax hot-melt wax",
+        "spec": "Hot-melt immersion wax with PTFE / tungsten disulfide additives",
+        "priceRef": "Universal Cycles US$29.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Molten Speed Wax",
+      "model": "Speed Wax（1 lb）",
+      "year": 2018,
+      "sourceUrl": "https://www.universalcycles.com/shopping/product_details.php?id=80317",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.universalcycles.com/shopping/product_details.php?id=80317",
+        "amount": 29.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "sp-stock",
@@ -2026,19 +4377,25 @@
       "en": {
         "name": "Stock carbon seatpost",
         "spec": "The frame's stock seatpost (seat-mast topper on ISP frames)"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "sp-suspension",
       "category": "seatpost",
-      "name": "避震座管",
-      "price": 8500,
+      "name": "Redshift ShockStop PRO 避震座管",
+      "price": 9900,
       "weight": 230,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
+      "priceRef": "Jenson USA US$299.99（2026-12-02 查證・匯率換算）",
       "visual": {
         "style": "suspension",
-        "setback": 0
+        "setback": 0,
+        "signature": [
+          "座管頂部有平行四連桿結構",
+          "連桿中間的彈性體／彈簧",
+          "鋁合金管身、黑色"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -2046,24 +4403,42 @@
         "climbing": -1,
         "efficiency": 0
       },
-      "spec": "頂部連桿＋彈簧，吸收路面震動（約 20mm 行程）",
+      "spec": "27.2mm 圓管；頂部連桿＋彈性體，約 20mm 行程",
       "en": {
-        "name": "Suspension seatpost",
-        "spec": "Linkage head + spring absorbs road vibration (about 20mm travel)",
-        "priceRef": "Estimated aftermarket price"
-      }
+        "name": "Redshift ShockStop PRO suspension seatpost",
+        "spec": "27.2mm round; linkage head + elastomer, about 20mm travel",
+        "priceRef": "Jenson USA US$299.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Redshift",
+      "model": "ShockStop PRO",
+      "year": 2023,
+      "sourceUrl": "https://www.jensonusa.com/Redshift-ShockStop-Pro-Race-Suspension-Seatpost",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.jensonusa.com/Redshift-ShockStop-Pro-Race-Suspension-Seatpost",
+        "amount": 299.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "sp-offset",
       "category": "seatpost",
-      "name": "偏移 20mm 座管",
-      "price": 6500,
+      "name": "Thomson Masterpiece Setback（偏移 16mm）",
+      "price": 5600,
       "weight": 15,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
+      "priceRef": "Performance Bike US$169.95（2026-12-02 查證・匯率換算）",
       "visual": {
         "style": "offset",
-        "setback": 20
+        "setback": 16,
+        "signature": [
+          "頂部往後彎的偏移頭（setback）",
+          "兩顆前後排列的坐弓夾螺絲",
+          "細的 CNC 鋁合金管身"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -2071,12 +4446,25 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "坐墊往後 20mm，適合腿長或喜歡後坐的騎士",
+      "spec": "27.2mm 圓管；坐墊往後 16mm（有零售商標示停產）",
       "en": {
-        "name": "20mm setback seatpost",
-        "spec": "Moves the saddle back 20mm, for long-legged riders or those who like to sit back",
-        "priceRef": "Estimated aftermarket price"
-      }
+        "name": "Thomson Masterpiece Setback (16mm offset)",
+        "spec": "27.2mm round; moves the saddle back 16mm (some retailers list it as discontinued)",
+        "priceRef": "Performance Bike US$169.95 (verified 2026-12-02, converted)"
+      },
+      "brand": "Thomson",
+      "model": "Masterpiece Setback",
+      "year": 2015,
+      "sourceUrl": "https://www.performancebike.com/thomson-masterpiece-setback-seatpost-black-27.2mm-330mm-16mm-offset-sp-m105sb-black/p1262081",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.performancebike.com/thomson-masterpiece-setback-seatpost-black-27.2mm-330mm-16mm-offset-sp-m105sb-black/p1262081",
+        "amount": 169.95,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "bw-stock",
@@ -2097,7 +4485,8 @@
       "en": {
         "name": "Stock (per cockpit)",
         "spec": "Cockpit's stock width"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "bw-36",
@@ -2118,7 +4507,8 @@
       "spec": "窄把：正面風阻小，近年競賽流行",
       "en": {
         "spec": "Narrow bar: smaller frontal area, popular in recent racing"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "bw-38",
@@ -2139,7 +4529,8 @@
       "spec": "小肩寬",
       "en": {
         "spec": "Narrow shoulders"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "bw-40",
@@ -2160,7 +4551,8 @@
       "spec": "一般肩寬",
       "en": {
         "spec": "Average shoulders"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "bw-42",
@@ -2181,7 +4573,8 @@
       "spec": "寬把：操控穩定、呼吸較開",
       "en": {
         "spec": "Wide bar: stable handling, more open chest"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "st-stock",
@@ -2202,7 +4595,8 @@
       "en": {
         "name": "Stock (per cockpit)",
         "spec": "Cockpit's stock length"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "st-90",
@@ -2223,7 +4617,8 @@
       "spec": "短龍頭：坐姿較直立、轉向靈敏",
       "en": {
         "spec": "Short stem: more upright position, quicker steering"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "st-110",
@@ -2244,7 +4639,8 @@
       "spec": "一般長度",
       "en": {
         "spec": "Standard length"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "st-130",
@@ -2265,12 +4661,13 @@
       "spec": "長龍頭：身體更前伸、更趴",
       "en": {
         "spec": "Long stem: more stretched and lower position"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "tape-black",
       "category": "bartape",
-      "name": "黑色",
+      "name": "原廠黑色把帶（隨把手）",
       "price": 0,
       "weight": 0,
       "approx": true,
@@ -2286,20 +4683,26 @@
       "default": true,
       "spec": "原廠黑色把帶",
       "en": {
-        "name": "Black",
+        "name": "Stock black bar tape (with the cockpit)",
         "spec": "Stock black bar tape"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "tape-white",
       "category": "bartape",
-      "name": "白色",
-      "price": 1200,
+      "name": "Supacaz Super Sticky Kush（白）",
+      "price": 1500,
       "weight": 0,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
+      "priceRef": "Performance Bike US$45（2026-12-02 查證・匯率換算）",
       "visual": {
-        "color": "#f1efe9"
+        "color": "#f1efe9",
+        "signature": [
+          "表面有細小的蜂巢壓紋",
+          "把帶尾端金屬銀色塞蓋",
+          "亮白色、略帶光澤"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -2307,47 +4710,41 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "經典白，耐髒度較低",
+      "spec": "只有一種厚度（約 2.5mm）",
       "en": {
-        "name": "White",
-        "spec": "Classic white, shows dirt more easily",
-        "priceRef": "Estimated aftermarket price"
-      }
+        "name": "Supacaz Super Sticky Kush (white)",
+        "spec": "One thickness only (about 2.5mm)",
+        "priceRef": "Performance Bike US$45 (verified 2026-12-02, converted)"
+      },
+      "brand": "Supacaz",
+      "model": "Super Sticky Kush Classic（White）",
+      "year": 2020,
+      "sourceUrl": "https://www.gearwest.com/products/supacaz-super-sticky-kush-classic",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.performancebike.com/supacaz-handlebar-tape/s",
+        "amount": 45,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tape-fluo",
       "category": "bartape",
-      "name": "螢光黃",
-      "price": 1200,
-      "weight": 0,
-      "approx": true,
-      "priceRef": "改裝零件市價估算",
-      "visual": {
-        "color": "#d7f216"
-      },
-      "effect": {
-        "aero": 0,
-        "comfort": 0,
-        "climbing": 0,
-        "efficiency": 0
-      },
-      "spec": "夜間與車群中更醒目",
-      "en": {
-        "name": "Fluo yellow",
-        "spec": "More visible at night and in a group",
-        "priceRef": "Estimated aftermarket price"
-      }
-    },
-    {
-      "id": "tape-frame",
-      "category": "bartape",
-      "name": "與車架同色",
+      "name": "Lizard Skins DSP V2（螢光黃）",
       "price": 1500,
       "weight": 0,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
+      "priceRef": "Competitive Cyclist US$44.99（2026-12-02 查證・匯率換算）",
       "visual": {
-        "color": "frame"
+        "color": "#d9f21a",
+        "signature": [
+          "表面細緻的顆粒止滑紋（DSP 聚合物）",
+          "螢光黃色",
+          "纏繞重疊處有細縫線條"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -2355,12 +4752,109 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "跟著目前的車架配色",
+      "spec": "2.5mm／3.2mm 兩種厚度",
       "en": {
-        "name": "Match frame color",
-        "spec": "Follows the current frame colors",
-        "priceRef": "Estimated aftermarket price"
-      }
+        "name": "Lizard Skins DSP V2 (neon yellow)",
+        "spec": "2.5mm / 3.2mm thicknesses",
+        "priceRef": "Competitive Cyclist US$44.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Lizard Skins",
+      "model": "DSP V2（Neon Yellow）",
+      "year": 2021,
+      "sourceUrl": "https://www.halfords.com/cycling/bike-parts/handlebars-ends-grips-tape/lizard-skins-dsp-v2-bar-tape-neon-yellow-3.2mm-332859.html",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.competitivecyclist.com/lizard-skins-dsp-2.5mm-bar-tape",
+        "amount": 44.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "tape-red",
+      "category": "bartape",
+      "name": "Lizard Skins DSP V2（深紅）",
+      "price": 1500,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "Walmart（DSP V2 2.5mm） US$44.99（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "color": "#a3161f",
+        "signature": [
+          "表面細顆粒止滑紋（DSP 聚合物）",
+          "深紅色（Crimson Red）",
+          "纏繞重疊處有細線條"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "2.5mm／3.2mm 兩種厚度",
+      "en": {
+        "name": "Lizard Skins DSP V2 (crimson red)",
+        "spec": "2.5mm / 3.2mm thicknesses",
+        "priceRef": "Walmart (DSP V2 2.5mm) US$44.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Lizard Skins",
+      "model": "DSP V2（Crimson Red）",
+      "year": 2021,
+      "sourceUrl": "https://varuste.net/en/p122747/lizard-skins-dsp-bar-tape",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.walmart.com/ip/733686649",
+        "amount": 44.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "tape-celeste",
+      "category": "bartape",
+      "name": "Supacaz Super Sticky Kush（Celeste 湖水綠）",
+      "price": 1500,
+      "weight": 0,
+      "approx": true,
+      "priceRef": "Performance Bike US$45（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "color": "#7fd1c4",
+        "signature": [
+          "細蜂巢壓紋",
+          "Celeste 湖水綠",
+          "尾端金屬塞蓋"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "只有一種厚度（約 2.5mm）",
+      "en": {
+        "name": "Supacaz Super Sticky Kush (celeste)",
+        "spec": "One thickness only (about 2.5mm)",
+        "priceRef": "Performance Bike US$45 (verified 2026-12-02, converted)"
+      },
+      "brand": "Supacaz",
+      "model": "Super Sticky Kush Classic（Celeste）",
+      "year": 2020,
+      "sourceUrl": "https://www.gearwest.com/products/supacaz-super-sticky-kush-classic",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.performancebike.com/supacaz-handlebar-tape/s",
+        "amount": 45,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tt-25",
@@ -2383,7 +4877,8 @@
       "en": {
         "name": "2.5mm (standard)",
         "spec": "Direct feel"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "tt-32",
@@ -2407,7 +4902,8 @@
         "name": "3.2mm (thick)",
         "spec": "Better damping, comfortable for long rides",
         "priceRef": "Estimated aftermarket price"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "rt-160",
@@ -2427,10 +4923,21 @@
         "efficiency": 0
       },
       "default": true,
-      "spec": "制動力最好、散熱佳，長下坡安心",
+      "spec": "制動力最好、散熱佳，長下坡安心（依套件：Shimano RT-CL900（Ice Technologies Freeza）／SRAM CenterLine XR）",
       "en": {
         "name": "160mm front / 160mm rear",
-        "spec": "Strongest braking and best heat dissipation, reassuring on long descents"
+        "spec": "Strongest braking and best heat dissipation, reassuring on long descents (by groupset: Shimano RT-CL900 Ice Technologies Freeza / SRAM CenterLine XR)"
+      },
+      "generic": "spec",
+      "products": {
+        "shimano": {
+          "model": "Shimano RT-CL900",
+          "url": "https://bike.shimano.com/en-US/product/component/dura-ace-r9200/RT-CL900.html"
+        },
+        "sram": {
+          "model": "SRAM CenterLine XR",
+          "url": "https://www.sram.com/en/sram/models/rt-clx-r-a1"
+        }
       }
     },
     {
@@ -2451,11 +4958,22 @@
         "climbing": 1,
         "efficiency": 0
       },
-      "spec": "後輪不需要那麼大的制動力，常見的輕量組合",
+      "spec": "後輪不需要那麼大的制動力，常見的輕量組合（依套件：Shimano RT-CL900（Ice Technologies Freeza）／SRAM CenterLine XR）",
       "en": {
         "name": "160mm front / 140mm rear",
-        "spec": "The rear needs less braking power; a common lightweight combination",
+        "spec": "The rear needs less braking power; a common lightweight combination (by groupset: Shimano RT-CL900 Ice Technologies Freeza / SRAM CenterLine XR)",
         "priceRef": "Estimated aftermarket price"
+      },
+      "generic": "spec",
+      "products": {
+        "shimano": {
+          "model": "Shimano RT-CL900",
+          "url": "https://bike.shimano.com/en-US/product/component/dura-ace-r9200/RT-CL900.html"
+        },
+        "sram": {
+          "model": "SRAM CenterLine XR",
+          "url": "https://www.sram.com/en/sram/models/rt-clx-r-a1"
+        }
       }
     },
     {
@@ -2476,21 +4994,37 @@
         "climbing": 1,
         "efficiency": 0
       },
-      "spec": "最輕、風阻略小，但長下坡較容易熱衰退",
+      "spec": "最輕、風阻略小，但長下坡較容易熱衰退（依套件：Shimano RT-CL900（Ice Technologies Freeza）／SRAM CenterLine XR）",
       "en": {
         "name": "140mm front / 140mm rear",
-        "spec": "Lightest with slightly less drag, but more prone to fade on long descents",
+        "spec": "Lightest with slightly less drag, but more prone to fade on long descents (by groupset: Shimano RT-CL900 Ice Technologies Freeza / SRAM CenterLine XR)",
         "priceRef": "Estimated aftermarket price"
+      },
+      "generic": "spec",
+      "products": {
+        "shimano": {
+          "model": "Shimano RT-CL900",
+          "url": "https://bike.shimano.com/en-US/product/component/dura-ace-r9200/RT-CL900.html"
+        },
+        "sram": {
+          "model": "SRAM CenterLine XR",
+          "url": "https://www.sram.com/en/sram/models/rt-clx-r-a1"
+        }
       }
     },
     {
       "id": "tube-butyl",
       "category": "tube",
-      "name": "丁基內胎",
+      "name": "Continental Race 28 丁基內胎",
       "price": 0,
       "weight": 200,
       "approx": true,
-      "visual": {},
+      "visual": {
+        "signature": [
+          "黑色丁基橡膠",
+          "Presta 法式氣嘴（60mm）"
+        ]
+      },
       "effect": {
         "aero": 0,
         "comfort": 0,
@@ -2500,19 +5034,40 @@
       "default": true,
       "spec": "前後一對約 200g，便宜耐用",
       "en": {
-        "name": "Butyl tubes",
-        "spec": "About 200g per pair; cheap and durable"
-      }
+        "name": "Continental Race 28 butyl tubes",
+        "spec": "About 200g per pair; cheap and durable",
+        "priceRef": "Supplied with most bikes (about £11 each separately) NT$0 (verified 2026-12-02)"
+      },
+      "brand": "Continental",
+      "model": "Race 28（丁基）",
+      "year": 2015,
+      "sourceUrl": "https://www.sigmasports.com/item/Continental/Race-28-Inner-Tube/17U1R?id=806419",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.sigmasports.com/item/Continental/Race-28-Inner-Tube/17U1R?id=806419",
+        "amount": 0,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
+      },
+      "priceRef": "多數車款原廠附（單買每條約 £11） NT$0（2026-12-02 查證）",
+      "yearApprox": true
     },
     {
       "id": "tube-tpu",
       "category": "tube",
-      "name": "TPU 內胎",
-      "price": 2400,
+      "name": "Pirelli P Zero SmarTube（TPU）",
+      "price": 1900,
       "weight": 70,
       "approx": true,
-      "priceRef": "改裝零件市價估算",
-      "visual": {},
+      "priceRef": "Contender Bicycles 每條 US$29.61，價格為前後一對 US$59.22（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "signature": [
+          "半透明黃色 TPU",
+          "黑色氣嘴",
+          "收納體積很小"
+        ]
+      },
       "effect": {
         "aero": 0,
         "comfort": 0,
@@ -2521,10 +5076,64 @@
       },
       "spec": "前後一對約 70g，滾阻低、收納體積小",
       "en": {
-        "name": "TPU tubes",
+        "name": "Pirelli P Zero SmarTube (TPU)",
         "spec": "About 70g per pair; low rolling resistance and compact to carry",
-        "priceRef": "Estimated aftermarket price"
-      }
+        "priceRef": "Contender Bicycles US$29.61 each; price is for a pair US$59.22 (verified 2026-12-02, converted)"
+      },
+      "brand": "Pirelli",
+      "model": "P ZERO SmarTUBE",
+      "year": 2021,
+      "sourceUrl": "https://contenderbicycles.com/products/pirelli-p-zero-smartube-tube",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://contenderbicycles.com/products/pirelli-p-zero-smartube-tube",
+        "amount": 59.22,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "tube-tubolito",
+      "category": "tube",
+      "name": "Tubolito Tubo Road（TPU）",
+      "price": 1800,
+      "weight": 70,
+      "approx": true,
+      "priceRef": "RA Cycles 每條 US$27.95，價格為前後一對 US$55.9（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "signature": [
+          "亮橘色半透明 TPU",
+          "黑色 Presta 氣嘴",
+          "管壁極薄、收納體積很小"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 1,
+        "efficiency": 1
+      },
+      "spec": "前後一對約 70g，滾阻低、收納體積小",
+      "en": {
+        "name": "Tubolito Tubo Road (TPU)",
+        "spec": "About 70g per pair; low rolling resistance and compact to carry",
+        "priceRef": "RA Cycles US$27.95 each; price is for a pair US$55.9 (verified 2026-12-02, converted)"
+      },
+      "brand": "Tubolito",
+      "model": "Tubo Road",
+      "year": 2019,
+      "sourceUrl": "https://racycles.com/collections/tubes-sealant-tape/products/tubolito-tubo-road-presta-tube-700x18-32",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://racycles.com/collections/tubes-sealant-tape/products/tubolito-tubo-road-presta-tube-700x18-32",
+        "amount": 55.9,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "tube-tubeless",
@@ -2541,12 +5150,13 @@
         "climbing": 0,
         "efficiency": 2
       },
-      "spec": "氣嘴＋補胎液，可低胎壓、滾阻最低，需無內胎相容輪組與外胎",
+      "spec": "無內胎：需無內胎相容的外胎＋輪組（本站的碳纖維輪組與 Shimano RS171 皆為 tubeless-ready），加補胎液",
       "en": {
         "name": "Tubeless",
-        "spec": "Valves + sealant: lower pressures and the lowest rolling resistance; needs tubeless-ready wheels and tires",
+        "spec": "Tubeless: needs a tubeless-compatible tire and wheel (all carbon wheels here and the Shimano RS171 are tubeless-ready), plus sealant",
         "priceRef": "Estimated aftermarket price"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "bt-none",
@@ -2569,19 +5179,25 @@
       "en": {
         "name": "No bottle cages",
         "spec": "Lightest for races or short rides"
-      }
+      },
+      "generic": "none"
     },
     {
       "id": "bt-1",
       "category": "bottles",
-      "name": "一般壺架＋水壺 ×1",
-      "price": 900,
+      "name": "Elite Leggero Carbon 壺架＋水壺 ×1",
+      "price": 1600,
       "weight": 95,
       "approx": true,
-      "priceRef": "配件市價估算",
+      "priceRef": "RA Cycles（壺架） US$49.99（2026-12-02 查證・匯率換算）",
       "visual": {
         "count": 1,
-        "aero": false
+        "aero": false,
+        "signature": [
+          "極細的 U 形碳纖維壺架（只有兩條細臂）",
+          "壺架下緣一個小托",
+          "標準圓形水壺"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -2591,22 +5207,40 @@
       },
       "spec": "下管一組（車架沒有下管鎖點時裝座管）",
       "en": {
-        "name": "Standard cage + bottle ×1",
+        "name": "Elite Leggero Carbon cage + bottle ×1",
         "spec": "One on the down tube (on the seat tube if the frame has no down-tube mounts)",
-        "priceRef": "Estimated accessory price"
-      }
+        "priceRef": "RA Cycles (cage) US$49.99 (verified 2026-12-02, converted)"
+      },
+      "brand": "Elite",
+      "model": "Leggero Carbon 壺架＋Fly 水壺",
+      "year": 2020,
+      "sourceUrl": "https://racycles.com/collections/water-bottles-cages/products/elite-leggero-carbon-water-bottle-cage",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://racycles.com/collections/water-bottles-cages/products/elite-leggero-carbon-water-bottle-cage",
+        "amount": 49.99,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "bt-2",
       "category": "bottles",
-      "name": "一般壺架＋水壺 ×2",
-      "price": 1800,
+      "name": "Elite Leggero Carbon 壺架＋水壺 ×2",
+      "price": 3300,
       "weight": 190,
       "approx": true,
-      "priceRef": "配件市價估算",
+      "priceRef": "RA Cycles 每個 US$49.99 US$99.98（2026-12-02 查證・匯率換算）",
       "visual": {
         "count": 2,
-        "aero": false
+        "aero": false,
+        "signature": [
+          "極細 U 形碳纖維壺架",
+          "下管與座管各一",
+          "標準圓形水壺"
+        ]
       },
       "effect": {
         "aero": -1,
@@ -2614,24 +5248,85 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "下管＋座管各一組，長途必備",
+      "spec": "下管與座管各一組",
       "en": {
-        "name": "Standard cages + bottles ×2",
-        "spec": "One each on the down tube and seat tube; essential for long rides",
-        "priceRef": "Estimated accessory price"
-      }
+        "name": "Elite Leggero Carbon cages + bottles ×2",
+        "spec": "One on the down tube and one on the seat tube",
+        "priceRef": "RA Cycles US$49.99 each US$99.98 (verified 2026-12-02, converted)"
+      },
+      "brand": "Elite",
+      "model": "Leggero Carbon 壺架＋Fly 水壺 ×2",
+      "year": 2020,
+      "sourceUrl": "https://racycles.com/collections/water-bottles-cages/products/elite-leggero-carbon-water-bottle-cage",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://racycles.com/collections/water-bottles-cages/products/elite-leggero-carbon-water-bottle-cage",
+        "amount": 99.98,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "bt-mandible",
+      "category": "bottles",
+      "name": "Arundel Mandible 碳纖維壺架 ×2",
+      "price": 6900,
+      "weight": 216,
+      "approx": true,
+      "priceRef": "Bow Cycle 每個 US$104.99 US$209.98（2026-12-02 查證・匯率換算）",
+      "visual": {
+        "count": 2,
+        "aero": false,
+        "signature": [
+          "兩側像「下顎」一樣往內扣的碳纖維臂",
+          "壺架很寬、整片碳纖維",
+          "標準圓形水壺"
+        ]
+      },
+      "effect": {
+        "aero": -1,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "下管與座管各一組，側邊夾持力強",
+      "en": {
+        "name": "Arundel Mandible carbon cages ×2",
+        "spec": "One on the down tube and one on the seat tube; strong side grip",
+        "priceRef": "Bow Cycle US$104.99 each US$209.98 (verified 2026-12-02, converted)"
+      },
+      "brand": "Arundel",
+      "model": "Mandible ×2",
+      "year": 2010,
+      "sourceUrl": "https://www.bowcycle.com/product/arundel-mandible-cage-390597-1.htm",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.bowcycle.com/product/arundel-mandible-cage-390597-1.htm",
+        "amount": 209.98,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
+      },
+      "yearApprox": true
     },
     {
       "id": "bt-2aero",
       "category": "bottles",
-      "name": "空力壺架＋扁壺 ×2",
-      "price": 4800,
+      "name": "Trek RSL Aero 空力壺架＋扁壺 ×2",
+      "price": 8900,
       "weight": 230,
       "approx": true,
-      "priceRef": "配件市價估算",
+      "priceRef": "Trek 美國 Comp. Value 每組 US$134.99 US$269.98（2026-12-02 查證・匯率換算）",
       "visual": {
         "count": 2,
-        "aero": true
+        "aero": true,
+        "signature": [
+          "扁平水壺貼合下管／座管的截尾翼型",
+          "壺架與水壺連成一體的流線外型",
+          "水壺正面窄、側面寬"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -2639,11 +5334,23 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "扁平水壺貼合管件，風阻幾乎不增加",
+      "spec": "專為 Madone Gen 8 設計的扁壺與壺架，只適用 Madone Gen 8",
       "en": {
-        "name": "Aero cages + flat bottles ×2",
-        "spec": "Flat bottles hug the tubes and add almost no drag",
-        "priceRef": "Estimated accessory price"
+        "name": "Trek RSL Aero cage + bottle ×2",
+        "spec": "Flat bottle and cage designed for the Madone Gen 8; fits only the Madone Gen 8",
+        "priceRef": "Trek US comp. value US$134.99 per set US$269.98 (verified 2026-12-02, converted)"
+      },
+      "brand": "Trek",
+      "model": "RSL Aero Water Bottle and Cage ×2",
+      "year": 2025,
+      "sourceUrl": "https://electra.trekbikes.com/us/en_US/equipment/bike-accessories/bike-water-bottles-cages/bike-water-bottles/trek-rsl-aero-water-bottle-and-cage/p/46175",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://electra.trekbikes.com/us/en_US/equipment/bike-accessories/bike-water-bottles-cages/bike-water-bottles/trek-rsl-aero-water-bottle-and-cage/p/46175",
+        "amount": 269.98,
+        "currency": "USD",
+        "date": "2026-12-02",
+        "approx": true
       }
     },
     {
@@ -2666,18 +5373,24 @@
       "spec": "",
       "en": {
         "name": "No lights"
-      }
+      },
+      "generic": "none"
     },
     {
       "id": "light-set",
       "category": "lights",
-      "name": "前燈＋尾燈",
-      "price": 4500,
+      "name": "Lezyne Lite Drive 1200+＋Garmin Varia RTL515",
+      "price": 9990,
       "weight": 160,
       "approx": true,
-      "priceRef": "配件市價估算",
+      "priceRef": "Varia RTL515 NT$6,990（捷安特台灣）＋Lite Drive 1200+ US$89.99 換算 NT$9,990（2026-12-02 查證）",
       "visual": {
-        "on": true
+        "on": true,
+        "signature": [
+          "前燈：鋁合金圓筒、散熱鰭片",
+          "尾燈：直立長方形，下半部是雷達面",
+          "尾燈紅色 LED 在上半部"
+        ]
       },
       "effect": {
         "aero": 0,
@@ -2685,12 +5398,67 @@
         "climbing": 0,
         "efficiency": 0
       },
-      "spec": "前燈裝在把手下方、尾燈在座管；可在 3D 畫面右上角開關",
+      "spec": "前燈裝在把手下方、雷達尾燈在座管；可在 3D 畫面右上角開關",
       "en": {
-        "name": "Front + rear lights",
-        "spec": "Front light under the bar, rear light on the seatpost; toggle them at the top right of the 3D view",
-        "priceRef": "Estimated accessory price"
-      }
+        "name": "Lezyne Lite Drive 1200+ + Garmin Varia RTL515",
+        "spec": "Front light under the bar, radar tail light on the seatpost; toggle them at the top right of the 3D view",
+        "priceRef": "Varia RTL515 NT$6,990 (Giant Taiwan) + Lite Drive 1200+ US$89.99 converted NT$9,990 (verified 2026-12-02)"
+      },
+      "brand": "Lezyne／Garmin",
+      "model": "Lite Drive 1200+ 前燈＋Varia RTL515 雷達尾燈",
+      "year": 2022,
+      "sourceUrl": "https://www.jensonusa.com/lezyne-lite-drive-1200-front",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.giant-bicycles.com/tw/xn--garmin-varia-rtl515--gw61bl01ev2zse4dxuyjdcmb",
+        "amount": 9990,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
+      },
+      "yearApprox": true
+    },
+    {
+      "id": "light-trek",
+      "category": "lights",
+      "name": "Trek Ion Pro RT＋Garmin Varia RTL515",
+      "price": 11090,
+      "weight": 160,
+      "approx": true,
+      "priceRef": "Varia RTL515 NT$6,990（捷安特台灣）＋Ion Pro RT US$124.99 換算 NT$11,090（2026-12-02 查證）",
+      "visual": {
+        "on": true,
+        "signature": [
+          "前燈：扁長方形、前面板寬",
+          "尾燈：直立長方形雷達面",
+          "前燈頂部有電量燈"
+        ]
+      },
+      "effect": {
+        "aero": 0,
+        "comfort": 0,
+        "climbing": 0,
+        "efficiency": 0
+      },
+      "spec": "前燈裝在把手下方、雷達尾燈在座管；可在 3D 畫面右上角開關",
+      "en": {
+        "name": "Trek Ion Pro RT + Garmin Varia RTL515",
+        "spec": "Front light under the bar, radar tail light on the seatpost; toggle them at the top right of the 3D view",
+        "priceRef": "Varia RTL515 NT$6,990 (Giant Taiwan) + Ion Pro RT US$124.99 converted NT$11,090 (verified 2026-12-02)"
+      },
+      "brand": "Trek／Garmin",
+      "model": "Ion Pro RT 前燈＋Varia RTL515 雷達尾燈",
+      "year": 2021,
+      "sourceUrl": "https://www.trekbikes.com/us/en_US/p/22466/",
+      "verifiedAt": "2026-12-02",
+      "priceSource": {
+        "url": "https://www.trekbikes.com/us/en_US/p/22466/",
+        "amount": 11090,
+        "currency": "TWD",
+        "date": "2026-12-02",
+        "approx": false
+      },
+      "yearApprox": true
     },
     {
       "id": "riser-0",
@@ -2713,7 +5481,8 @@
       "en": {
         "name": "0mm (per aerobar)",
         "spec": "Keeps the aerobar's stock stack"
-      }
+      },
+      "generic": "stock"
     },
     {
       "id": "riser-40",
@@ -2736,7 +5505,8 @@
       "en": {
         "spec": "Raises the pads another 40mm for a more relaxed position",
         "priceRef": "Estimated riser spacer price"
-      }
+      },
+      "generic": "spec"
     },
     {
       "id": "riser-80",
@@ -2759,7 +5529,8 @@
       "en": {
         "spec": "Raises 80mm; with high hands it lets you tuck your head lower",
         "priceRef": "Estimated riser spacer price"
-      }
+      },
+      "generic": "spec"
     }
   ],
   "rules": [
@@ -2781,7 +5552,10 @@
       },
       "disallow": [
         "split",
-        "clip-on"
+        "clip-on",
+        "clip-vuka",
+        "pro-vibe-evo",
+        "blackinc-barstem"
       ],
       "reason": "Aeroad CFR 的 D 形轉向管需搭配專用一體式空力把",
       "en": {
@@ -2804,7 +5578,10 @@
       },
       "disallow": [
         "split",
-        "clip-on"
+        "clip-on",
+        "clip-vuka",
+        "pro-vibe-evo",
+        "blackinc-barstem"
       ],
       "reason": "此車架為專用轉向管與內走線，只能搭配原廠一體式把手",
       "en": {
@@ -2827,7 +5604,9 @@
         "tt-mono",
         "tt-integrated",
         "tt-wrap",
-        "tt-bar-hyd"
+        "tt-bar-hyd",
+        "oem-p5",
+        "oem-speedmax"
       ],
       "reason": "休息把只適用三鐵 / 計時車架",
       "en": {
@@ -2844,8 +5623,23 @@
       },
       "disallow": [
         "split",
-        "integrated",
-        "clip-on"
+        "clip-on",
+        "clip-vuka",
+        "pro-vibe-evo",
+        "blackinc-barstem",
+        "oem-rapide",
+        "oem-trek-rsl",
+        "oem-pace",
+        "oem-most",
+        "oem-giant-slr",
+        "oem-cervelo-hb19",
+        "oem-cc01",
+        "oem-ccy1",
+        "oem-syncros",
+        "oem-systembar",
+        "oem-bmc-ics",
+        "oem-canyon-cp0018",
+        "oem-vr-rcr"
       ],
       "reason": "三鐵車架的龍頭與走線為專用設計，需搭配休息把",
       "en": {
@@ -2882,45 +5676,14 @@
         ]
       },
       "disallow": [
-        "cs-1033"
+        "cs-1028",
+        "cs-1030",
+        "cs-1033",
+        "cs-1036"
       ],
       "reason": "10-33T 需要 SRAM XDR 花鼓座，Shimano 套件不相容",
       "en": {
         "reason": "10-33T needs a SRAM XDR driver; not compatible with Shimano groupsets"
-      }
-    },
-    {
-      "id": "pm-crank",
-      "type": "disallow",
-      "soft": true,
-      "when": {
-        "part": [
-          "pm-dual"
-        ]
-      },
-      "disallow": [
-        "crank-165"
-      ],
-      "reason": "雙邊大盤式功率計沒有 165mm 曲柄版本",
-      "en": {
-        "reason": "The dual-sided spider power meter has no 165mm crank version"
-      }
-    },
-    {
-      "id": "isp-seatpost",
-      "type": "disallow",
-      "when": {
-        "shape": [
-          "isp"
-        ]
-      },
-      "disallow": [
-        "sp-suspension",
-        "sp-offset"
-      ],
-      "reason": "一體式座管（ISP）車架沒有可更換的座管，只能裁切座管帽高度",
-      "en": {
-        "reason": "Integrated seat mast (ISP) frames have no swappable seatpost; only the topper height can be cut"
       }
     },
     {
@@ -2973,7 +5736,8 @@
       },
       "disallow": [
         "bt-2",
-        "bt-2aero"
+        "bt-2aero",
+        "bt-mandible"
       ],
       "reason": "此車架只有一組水壺架鎖點（下管為整合收納盒或沒有座管）",
       "en": {
@@ -3006,8 +5770,23 @@
         ],
         "part": [
           "split",
-          "integrated",
-          "clip-on"
+          "clip-on",
+          "clip-vuka",
+          "pro-vibe-evo",
+          "blackinc-barstem",
+          "oem-rapide",
+          "oem-trek-rsl",
+          "oem-pace",
+          "oem-most",
+          "oem-giant-slr",
+          "oem-cervelo-hb19",
+          "oem-cc01",
+          "oem-ccy1",
+          "oem-syncros",
+          "oem-systembar",
+          "oem-bmc-ics",
+          "oem-canyon-cp0018",
+          "oem-vr-rcr"
         ]
       },
       "disallow": [
@@ -3017,6 +5796,454 @@
       "reason": "堆高只適用三鐵休息把",
       "en": {
         "reason": "Risers only apply to triathlon aerobars"
+      }
+    },
+    {
+      "id": "oem-rapide-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "tarmac-sl8"
+        ]
+      },
+      "disallow": [
+        "oem-rapide"
+      ],
+      "reason": "Roval Rapide Cockpit 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Roval Rapide Cockpit is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-trek-rsl-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "madone-gen8"
+        ]
+      },
+      "disallow": [
+        "oem-trek-rsl"
+      ],
+      "reason": "Trek Aero RSL Road Integrated Handlebar/Stem 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Trek Aero RSL Road Integrated Handlebar/Stem is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-pace-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "aeroad-cfr"
+        ]
+      },
+      "disallow": [
+        "oem-pace"
+      ],
+      "reason": "Canyon CP0048 PACE Bar 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Canyon CP0048 PACE Bar is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-most-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "dogma-f"
+        ]
+      },
+      "disallow": [
+        "oem-most"
+      ],
+      "reason": "MOST Talon Ultra Fast 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The MOST Talon Ultra Fast is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-giant-slr-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "giant-propel-sl",
+          "tcr-advanced-sl"
+        ]
+      },
+      "disallow": [
+        "oem-giant-slr"
+      ],
+      "reason": "Giant Contact SLR 0 Aero Integrated 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Giant Contact SLR 0 Aero Integrated is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-cervelo-hb19-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "cervelo-s5"
+        ]
+      },
+      "disallow": [
+        "oem-cervelo-hb19"
+      ],
+      "reason": "Cervélo HB19 One-Piece Bar/Stem 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Cervélo HB19 One-Piece Bar/Stem is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-cc01-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "colnago-v4rs",
+          "colnago-c68"
+        ]
+      },
+      "disallow": [
+        "oem-cc01"
+      ],
+      "reason": "Colnago CC.01 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Colnago CC.01 is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-ccy1-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "colnago-y1rs"
+        ]
+      },
+      "disallow": [
+        "oem-ccy1"
+      ],
+      "reason": "Colnago CC.Y1 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Colnago CC.Y1 is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-syncros-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "scott-foil-rc"
+        ]
+      },
+      "disallow": [
+        "oem-syncros"
+      ],
+      "reason": "Syncros Creston iC SL Aero 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Syncros Creston iC SL Aero is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-systembar-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "supersix-evo"
+        ]
+      },
+      "disallow": [
+        "oem-systembar"
+      ],
+      "reason": "Cannondale SystemBar R-One 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Cannondale SystemBar R-One is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-bmc-ics-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "teammachine-slr"
+        ]
+      },
+      "disallow": [
+        "oem-bmc-ics"
+      ],
+      "reason": "BMC ICS Carbon Aero Gen2 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The BMC ICS Carbon Aero Gen2 is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-canyon-cp0018-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "canyon-ultimate-cfr",
+          "canyon-endurace-cfr"
+        ]
+      },
+      "disallow": [
+        "oem-canyon-cp0018"
+      ],
+      "reason": "Canyon CP0018 Aerocockpit CF 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Canyon CP0018 Aerocockpit CF is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-vr-rcr-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "vanrysel-rcr-f",
+          "vanrysel-rcr-r-pro"
+        ]
+      },
+      "disallow": [
+        "oem-vr-rcr"
+      ],
+      "reason": "Van Rysel RCR-R One-Piece Handlebar 是原廠專用把手，只適用原廠車架",
+      "en": {
+        "reason": "The Van Rysel RCR-R One-Piece Handlebar is a proprietary cockpit and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-p5-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "cervelo-p5"
+        ]
+      },
+      "disallow": [
+        "oem-p5"
+      ],
+      "reason": "Cervélo P5 Carbon Basebar / EX14 Riser / Carbon Extensions 是原廠前端，只適用原廠車架",
+      "en": {
+        "reason": "The Cervélo front end is proprietary and only fits its own frame"
+      }
+    },
+    {
+      "id": "oem-speedmax-only",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "speedmax-cfr",
+          "speedmax-cfr-tt"
+        ]
+      },
+      "disallow": [
+        "oem-speedmax"
+      ],
+      "reason": "Canyon CP0019 Triathlon Flatbar 是原廠前端，只適用原廠車架",
+      "en": {
+        "reason": "The Canyon front end is proprietary and only fits its own frame"
+      }
+    },
+    {
+      "id": "round-seatpost",
+      "type": "disallow",
+      "when": {
+        "notShape": [
+          "roundSeatpost"
+        ]
+      },
+      "disallow": [
+        "sp-suspension",
+        "sp-offset"
+      ],
+      "reason": "此車架使用專用座管（空力 D 形或一體式），只有 27.2mm 圓管座管的車架能換副廠座管",
+      "en": {
+        "reason": "This frame uses a proprietary seatpost (aero D-shape or integrated); only frames with a 27.2mm round post accept aftermarket posts"
+      }
+    },
+    {
+      "id": "ospw-shimano",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "part": [
+          "red-axs",
+          "105di2"
+        ]
+      },
+      "disallow": [
+        "ospw-carbon"
+      ],
+      "reason": "CeramicSpeed 的 Shimano 版 OSPW 只適用 Dura-Ace／Ultegra Di2 後變（105 Di2 沒有對應款）",
+      "en": {
+        "reason": "The Shimano version of the CeramicSpeed OSPW only fits Dura-Ace / Ultegra Di2 derailleurs (no 105 Di2 version)"
+      }
+    },
+    {
+      "id": "ospw-sram-only",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "part": [
+          "duraace",
+          "ultegra",
+          "105di2"
+        ]
+      },
+      "disallow": [
+        "ospw-sram"
+      ],
+      "reason": "SRAM 版 OSPW 只適用 SRAM RED／Force AXS 後變",
+      "en": {
+        "reason": "The SRAM version of the OSPW only fits SRAM RED / Force AXS derailleurs"
+      }
+    },
+    {
+      "id": "pm-da-only",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "part": [
+          "ultegra",
+          "105di2",
+          "red-axs"
+        ]
+      },
+      "disallow": [
+        "pm-dual"
+      ],
+      "reason": "FC-R9200-P 是 Dura-Ace 大盤，只能配 Dura-Ace 套件",
+      "en": {
+        "reason": "The FC-R9200-P is a Dura-Ace crankset and only pairs with Dura-Ace"
+      }
+    },
+    {
+      "id": "pm-ul-only",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "part": [
+          "duraace",
+          "105di2",
+          "red-axs"
+        ]
+      },
+      "disallow": [
+        "pm-ultegra"
+      ],
+      "reason": "FC-R8100-P 是 Ultegra 大盤，只能配 Ultegra 套件",
+      "en": {
+        "reason": "The FC-R8100-P is an Ultegra crankset and only pairs with Ultegra"
+      }
+    },
+    {
+      "id": "pm-red-only",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "part": [
+          "duraace",
+          "ultegra",
+          "105di2"
+        ]
+      },
+      "disallow": [
+        "pm-red"
+      ],
+      "reason": "SRAM RED 功率大盤只能配 SRAM RED AXS 套件",
+      "en": {
+        "reason": "The SRAM RED power crankset only pairs with SRAM RED AXS"
+      }
+    },
+    {
+      "id": "pm-4iiii-shimano",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "part": [
+          "red-axs"
+        ]
+      },
+      "disallow": [
+        "pm-single"
+      ],
+      "reason": "4iiii Precision 3+ 只有 Shimano 曲柄版本",
+      "en": {
+        "reason": "The 4iiii Precision 3+ is only made for Shimano cranks"
+      }
+    },
+    {
+      "id": "tape-supacaz-thick",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "part": [
+          "tape-white",
+          "tape-celeste"
+        ]
+      },
+      "disallow": [
+        "tt-32"
+      ],
+      "reason": "Supacaz Super Sticky Kush 只有一種厚度，3.2mm 請選 Lizard Skins DSP V2",
+      "en": {
+        "reason": "Supacaz Super Sticky Kush comes in one thickness; for 3.2mm choose Lizard Skins DSP V2"
+      }
+    },
+    {
+      "id": "trek-aero-bottle",
+      "type": "disallow",
+      "when": {
+        "notBike": [
+          "madone-gen8"
+        ]
+      },
+      "disallow": [
+        "bt-2aero"
+      ],
+      "reason": "Trek RSL Aero 壺架只適用 Madone Gen 8",
+      "en": {
+        "reason": "The Trek RSL Aero bottle and cage fit only the Madone Gen 8"
+      }
+    },
+    {
+      "id": "chainring-shimano",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "part": [
+          "red-axs"
+        ]
+      },
+      "disallow": [
+        "cr-5436",
+        "cr-5440",
+        "cr-5034"
+      ],
+      "reason": "SRAM RED AXS E1 的大盤規格為 50/37、48/35、46/33（另售 52/39、54/41）",
+      "en": {
+        "reason": "SRAM RED AXS E1 chainrings come in 50/37, 48/35, 46/33 (52/39, 54/41 aftermarket)"
+      }
+    },
+    {
+      "id": "chainring-sram",
+      "type": "disallow",
+      "soft": true,
+      "when": {
+        "part": [
+          "105di2",
+          "ultegra",
+          "duraace"
+        ]
+      },
+      "disallow": [
+        "cr-5037",
+        "cr-4835",
+        "cr-5239",
+        "cr-5441"
+      ],
+      "reason": "Shimano 12 速大盤規格為 50/34、52/36、54/40",
+      "en": {
+        "reason": "Shimano 12-speed chainrings come in 50/34, 52/36, 54/40"
       }
     }
   ],
@@ -3086,5 +6313,9 @@
         "name": "Accessories"
       }
     }
-  ]
+  ],
+  "replaced": {
+    "integrated": null,
+    "tape-frame": "tape-black"
+  }
 }

@@ -1,6 +1,7 @@
 import { t, translateDom } from './i18n.js';
 import { initPrefs } from './ui/prefs.js';
-import { DATA, mainStore, getState, setState, subscribe, bikeById, partById, bikePatch, encodeHash, decodeHash, hashBikeId, indexById } from './state.js';
+import { toast, shareLink } from './ui/toast.js';
+import { DATA, mainStore, getState, setState, subscribe, bikeById, partById, bikePatch, encodeHash, decodeHash, decodeHashWithNotes, hashBikeId, indexById } from './state.js';
 import { loadCore, loadBike } from './dataLoader.js';
 import { DEFAULT_BIKE } from './config.js';
 import { showFatalError, showToastError } from './ui/loadError.js';
@@ -46,7 +47,7 @@ async function start() {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && view.focused) setFocus(null); });
   document.querySelector('.view-reset').addEventListener('click', resetView);
   // 車燈開關：裝了車燈才顯示
-  const lightBtn = document.querySelector('.light-toggle');
+  const lightBtn = document.querySelector('.light-toggle:not(.shoe-toggle)');
   lightBtn.addEventListener('click', () => setState({ lightsOn: !getState().lightsOn }));
   subscribe((s) => {
     const has = partById(s.build.lights)?.visual?.on;
@@ -54,6 +55,16 @@ async function start() {
     lightBtn.textContent = s.lightsOn ? t('車燈 開') : t('車燈 關');
     lightBtn.setAttribute('aria-pressed', String(!!s.lightsOn));
     lightBtn.classList.toggle('on', !!s.lightsOn);
+  });
+  // 卡鞋開關：有卡踏才顯示；開啟時卡鞋扣在踏板上
+  const shoeBtn = document.querySelector('.shoe-toggle');
+  shoeBtn.addEventListener('click', () => setState({ shoesOn: !getState().shoesOn }));
+  subscribe((s) => {
+    const style = partById(s.build.pedals)?.visual?.style;
+    shoeBtn.hidden = !style || style === 'none';
+    shoeBtn.textContent = s.shoesOn ? t('卡鞋 開') : t('卡鞋 關');
+    shoeBtn.setAttribute('aria-pressed', String(!!s.shoesOn));
+    shoeBtn.classList.toggle('on', !!s.shoesOn);
   });
 
   // ---- UI ----
@@ -67,42 +78,55 @@ async function start() {
   initSizePicker(document.getElementById('size-picker'));
   const panel = initPartsPanel(document.getElementById('parts-panel'));
   initPrefs(document.querySelector('.nav-links'), () => setState({})); // 換貨幣 → 所有價格重新顯示
-  /** 3D 截圖（總覽與分享圖卡用）：暫時改成固定的側面視角與尺寸，畫一張後還原 */
-  function capture() {
-    const { renderer, scene, camera, controls } = view;
+  /**
+   * 3D 截圖（總覽與分享圖卡用）：離屏改成固定側面視角、2 倍解析度算一張，再還原畫面
+   *   一律不畫卡鞋；transparent: true 時連地面陰影也不畫（只輸出車子，背景透明）
+   */
+  function capture({ scale = 2, transparent = false } = {}) {
+    const { renderer, scene, camera, controls, ground } = view;
     const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio();
-    const saved = { pos: camera.position.clone(), aspect: camera.aspect, fov: camera.fov, focus: view.current?.focus.value };
-    if (view.current) view.current.focus.value = 0;
+    const saved = { pos: camera.position.clone(), aspect: camera.aspect, fov: camera.fov, focus: view.current?.focus.value, shoes: getState().shoesOn, ground: ground.visible };
+    if (view.current) { view.current.focus.value = 0; view.current.setShoes(false); }
+    if (transparent) ground.visible = false;
+    renderer.shadowMap.needsUpdate = true;                                // 卡鞋拿掉了 → 陰影重算
     renderer.setPixelRatio(1);
-    renderer.setSize(1600, 1000, false);
+    renderer.setSize(1600 * scale, 1000 * scale, false);
     camera.aspect = 1.6; camera.fov = 26;
     camera.position.set(0.2, 0.62, 3.05); camera.lookAt(0, 0.47, 0); camera.updateProjectionMatrix();
     renderer.render(scene, camera);
     const url = renderer.domElement.toDataURL('image/png');
     renderer.setPixelRatio(pr); renderer.setSize(size.x, size.y, false);
     camera.aspect = saved.aspect; camera.fov = saved.fov; camera.position.copy(saved.pos); camera.lookAt(controls.target); camera.updateProjectionMatrix();
-    if (view.current && saved.focus !== undefined) view.current.focus.value = saved.focus;
-    view.wake(true); // 還原尺寸後重新算一張
+    ground.visible = saved.ground;
+    if (view.current) { if (saved.focus !== undefined) view.current.focus.value = saved.focus; view.current.setShoes(saved.shoes); }
+    view.wake(true); // 還原尺寸後重新算一張（含陰影）
     return url;
   }
   const overview = createOverview({ capture });
+  if (new URLSearchParams(location.search).has('ogshot')) window.__bikelab = { renderCard: (o) => overview.renderCard(o) };   // 開發用：產生 public/og-image.png
   initSummary(document.getElementById('summary'), { onOverview: () => overview.open() });
 
   // 開發用：?bike=<id>&finish=<id>&parts=<id,id>&color=<n>&cam=x,y,z[,tx,ty]&still（截圖/除錯）
   const q = new URLSearchParams(location.search);
   if (q.has('still')) controls.autoRotate = false;
   if (q.has('lightson')) setTimeout(() => setState({ lightsOn: true }), 300);
+  if (q.has('shoes')) setTimeout(() => setState({ shoesOn: true }), 300);
   if (q.get('cam')) { const [x, y, z, tx = 0, ty = 0.46, tz = 0] = q.get('cam').split(',').map(Number); controls.object.position.set(x, y, z); controls.target.set(tx, ty, tz); }
   // 網址裡的車款先載入完整資料，再解析其餘欄位（不存在的 id 會被忽略，退回預設車款）
   const hid = hashBikeId(location.hash);
   if (hid) await loadBike(hid).catch((e) => console.warn('[BikeLab] 網址中的車款無法載入，改用預設車款', e.message));
-  const fromHash = decodeHash(location.hash);
-  if (fromHash) setState(fromHash);
-  else await pickBike(indexById(q.get('bike')) ? q.get('bike') : indexById(DEFAULT_BIKE) ? DEFAULT_BIKE : DATA.index[0].id);
+  const fromHash = decodeHashWithNotes(location.hash);
+  if (fromHash) {
+    setState(fromHash.patch);
+    if (fromHash.replaced.length) toast(t('部分零件已更新：舊連結裡已下架的零件換成了目前的替代品'), 4000);
+  } else await pickBike(indexById(q.get('bike')) ? q.get('bike') : indexById(DEFAULT_BIKE) ? DEFAULT_BIKE : DATA.index[0].id);
   if (q.get('finish')) setState({ finishId: q.get('finish') });
   if (q.get('color')) setState({ colorIndex: +q.get('color'), finishId: 'paint' });
   if (q.get('click')) setTimeout(() => q.get('click').split(',').forEach((sel) => document.querySelector(sel)?.click()), +(q.get('clickdelay') ?? 1200));
   if (q.get('parts')) { const b = { ...getState().build }; q.get('parts').split(',').forEach((id) => { const pt = partById(id); if (pt) b[pt.category] = id; }); setState({ build: b }); }
+  // 開發用：照片比對模式（?match=<bike-id>&view=side|front，見 tools/match/）；正式版不會打包
+  if (import.meta.env.DEV && q.has('match')) import('./dev/match.js').then((m) => m.startMatch({ view, q, setState, getState, bikePatch, partById, loadBike }))
+    .catch((e) => console.warn('[match] 比對模式失敗', e));
 
   // ---- 網址分享：狀態 → hash（replaceState 不產生歷史紀錄）；手動貼上連結 → 套用 ----
   subscribe((s) => { const h = encodeHash(s); if (h && h !== location.hash) history.replaceState(null, '', h); });
@@ -110,8 +134,9 @@ async function start() {
   addEventListener('hashchange', async () => {
     const id = hashBikeId(location.hash);
     if (id) await loadBike(id).catch((e) => console.warn('[BikeLab] 網址中的車款無法載入', e.message));
-    const p = decodeHash(location.hash);
-    if (p) setState(p);
+    const p = decodeHashWithNotes(location.hash);
+    if (p) setState(p.patch);
+    if (p?.replaced.length) toast(t('部分零件已更新：舊連結裡已下架的零件換成了目前的替代品'), 4000);
   });
   // 右上「分享組合」：選單二選一 → 分享網頁連結／分享貼文圖卡（IG 圖卡）
   {
@@ -128,7 +153,7 @@ async function start() {
     menu.hidden = true;
     menu.innerHTML = `
       <button role="menuitem" data-share="link"><b>${t('分享網頁連結')}</b><span>${t('複製這個組合的網址，對方打開就是同一台車')}</span></button>
-      <button role="menuitem" data-share="post"><b>${t('分享貼文圖卡')}</b><span>${t('產生 1080 × 1350 圖片，可下載或分享到 IG')}</span></button>`;
+      <button role="menuitem" data-share="post"><b>${t('分享貼文圖卡')}</b><span>${t('產生 IG 貼文、限時動態或橫式圖卡（附 QR code）')}</span></button>`;
     wrap.append(menu);
     const setOpen = (on) => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) menu.querySelector('button').focus(); };
     btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(menu.hidden); });
@@ -139,14 +164,8 @@ async function start() {
       if (!item) return;
       setOpen(false);
       if (item.dataset.share === 'post') { await overview.openCard(); return; }
-      // 手機有系統分享面板就用它；否則複製到剪貼簿
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-        try { await navigator.share({ title: document.title, url: location.href }); return; }
-        catch (err) { if (err.name === 'AbortError') return; console.warn('[BikeLab] 系統分享失敗，改為複製連結', err.message); }
-      }
-      try { await navigator.clipboard.writeText(location.href); btn.textContent = t('已複製連結'); }
-      catch { prompt(t('複製這個連結分享組合：'), location.href); } // 剪貼簿被擋（非 https 或權限）→ 讓使用者手動複製
-      setTimeout(() => { btn.textContent = t('分享組合'); }, 1600);
+      // 手機有系統分享面板就用它；否則複製到剪貼簿＋提示
+      await shareLink(location.href, { title: document.title, copiedText: t('已複製組合連結'), promptText: t('複製這個連結分享組合：') });
     });
   }
 

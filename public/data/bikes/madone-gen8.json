@@ -90,7 +90,7 @@
   "defaultBuild": {
     "groupset": "ultegra",
     "wheels": "c50",
-    "cockpit": "integrated",
+    "cockpit": "oem-trek-rsl",
     "tires": "gp5000",
     "saddle": "short",
     "pedals": "pd-r8000",

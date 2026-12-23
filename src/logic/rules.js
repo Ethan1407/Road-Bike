@@ -13,12 +13,23 @@ export function blockReason(bike, build, category, candidateId) {
     const whenPart = r.when.part?.some((id) => ids.includes(id));
     const whenKind = r.when.kind?.includes(bike.kind ?? 'road'); // kind：road（預設）| tri
     const whenShape = r.when.shape?.some((k) => bike.shape?.[k]);  // 車架特徵，例如 isp、beam
-    if (!(whenBike || whenPart || whenKind || whenShape)) continue;
+    const whenNotBike = r.when.notBike && !r.when.notBike.includes(bike.id);       // 「只適用這些車款」：其他車款套用此規則
+    const whenNotShape = r.when.notShape && !r.when.notShape.some((k) => bike.shape?.[k]); // 「只適用有此特徵的車架」
+    if (!(whenBike || whenPart || whenKind || whenShape || whenNotBike || whenNotShape)) continue;
     if (r.soft && r.when.part?.includes(candidateId)) continue;    // 軟規則：選觸發零件時不擋，改由 autoFix 自動換掉受影響的零件
     const involved = r.disallow.includes(candidateId) || r.when.part?.includes(candidateId);
     if (involved && r.disallow.some((id) => ids.includes(id))) return reasonText(r);
   }
   return null;
+}
+/**
+ * 這個零件和車款「結構上」就不相容（與目前組合無關）：其他車款的原廠專用零件（notBike）、公路車的三鐵休息把（kind）…
+ * 零件清單直接隱藏這類選項，不必顯示成灰色
+ */
+export function notForBike(bike, partId) {
+  return DATA.rules.some((r) => r.type === 'disallow' && !r.when.part && r.disallow.includes(partId) && (
+    (r.when.notBike && !r.when.notBike.includes(bike.id)) ||
+    r.when.kind?.includes(bike.kind ?? 'road')));
 }
 /** 每個分類的預設零件（parts.json 標 default: true 的，否則第一個） */
 export const defaultPart = (cat) => (DATA.parts.find((x) => x.category === cat && x.default) ?? DATA.parts.find((x) => x.category === cat))?.id;

@@ -96,7 +96,7 @@
   "defaultBuild": {
     "groupset": "duraace",
     "wheels": "c50",
-    "cockpit": "integrated",
+    "cockpit": "oem-rapide",
     "tires": "corsa-pro",
     "saddle": "short",
     "pedals": "pd-r9100",

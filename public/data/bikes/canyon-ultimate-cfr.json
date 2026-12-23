@@ -90,7 +90,7 @@
   "defaultBuild": {
     "groupset": "duraace",
     "wheels": "c50",
-    "cockpit": "integrated",
+    "cockpit": "oem-canyon-cp0018",
     "tires": "gp5000",
     "saddle": "short",
     "pedals": "pd-r8000",

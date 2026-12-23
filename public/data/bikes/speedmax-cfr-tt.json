@@ -83,7 +83,7 @@
   "defaultBuild": {
     "groupset": "duraace",
     "wheels": "disc",
-    "cockpit": "tt-integrated",
+    "cockpit": "oem-speedmax",
     "tires": "gp5000",
     "saddle": "tri-saddle",
     "pedals": "pd-r9100",

@@ -32,7 +32,7 @@ export default {
   '收合左欄': 'Collapse left panel', '展開左欄': 'Expand left panel', '收合右欄': 'Collapse right panel', '展開右欄': 'Expand right panel',
   '車款卡片（階段 6）': 'Bike cards', '尺寸選擇＋推薦（階段 6）': 'Size selection', '總結卡（階段 6）': 'Summary', '零件面板（階段 6）': 'Parts panel',
   '3D 預覽': '3D preview', '重設視角': 'Reset view', '⟲ 重設視角': '⟲ Reset view',
-  '車燈 開': 'Lights on', '車燈 關': 'Lights off', '聚焦：{name}　×': 'Focus: {name}  ×',
+  '車燈 開': 'Lights on', '車燈 關': 'Lights off', '卡鞋 開': 'Shoes on', '卡鞋 關': 'Shoes off', '聚焦：{name}　×': 'Focus: {name}  ×',
   '拖曳旋轉・右鍵或 Shift＋拖曳平移・滾輪縮放・點零件可更換、點車架可換車款': 'Drag to rotate · Right-click or Shift+drag to pan · Scroll to zoom · Click a part to swap it, click the frame to change bikes',
   '零件與總結': 'Parts and summary', '零件': 'Parts', '展開 / 收合零件面板': 'Expand / collapse the parts panel',
   '價格與規格為參考值，實際以各品牌官方公告為準。本站與各品牌無任何合作關係，品牌名稱與商標屬各品牌所有。': 'Prices and specs are for reference only; official brand announcements prevail. This site is not affiliated with any brand; brand names and trademarks belong to their owners.',
@@ -66,7 +66,7 @@ export default {
   '建議身高 {h1}–{h2} cm · 跨下長 {i1}–{i2} cm': 'Rider height {h1}–{h2} cm · inseam {i1}–{i2} cm',
 
   // ---- 零件面板 ----
-  '指標不變': 'No change in ratings', '已選': 'Selected', '已改 {n} 項': '{n} changed', '{n} 類': '{n} categories',
+  '指標不變': 'No change in ratings', '已選': 'Selected', '來源': 'Source', '已改 {n} 項': '{n} changed', '{n} 類': '{n} categories',
   '輪胎寬度': 'Tire width',
   '大盤 {cr}T · 飛輪 {c0}-{c1}T · {sp} 速': 'Chainrings {cr}T · cassette {c0}-{c1}T · {sp}-speed',
   '框高 {d}mm': '{d}mm rim depth', '碳纖維': 'carbon', '鋁合金': 'alloy', '後輪全封閉碟輪': 'full disc rear', '{n} 輻條': '{n} spokes',
@@ -111,4 +111,12 @@ export default {
   '更換車款': 'Change bike', '＋ 選擇車款 {x}': '＋ Choose bike {x}', '程式推估': 'Estimated', '尚未選擇': 'Not chosen',
   '數據比較': 'Numbers', '重量 (g)': 'Weight (g)',
   '綠色＝B 較有利（較便宜、較輕、指標較高）；幾何沒有好壞，只標示差異。': 'Green = B is better (cheaper, lighter, higher rating); geometry has no better or worse, only differences are marked.',
+  // ---- 分享 ----
+  '產生 IG 貼文、限時動態或橫式圖卡（附 QR code）': 'Make an IG post, story or landscape card (with QR code)',
+  '已複製比較連結': 'Comparison link copied', '已複製組合連結': 'Build link copied',
+  '部分零件已更新：舊連結裡已下架的零件換成了目前的替代品': 'Some parts were updated: discontinued parts in this old link were replaced with current alternatives',
+  'IG 貼文': 'IG post', 'IG 限時動態': 'IG story', '橫式': 'Landscape', '透明背景 PNG': 'Transparent PNG',
+  '和原廠不同的零件': 'Upgrades from stock', '主要零件': 'Main parts', '另有 {n} 項改裝': '+{n} more upgrades',
+  '掃描開啟這個組合': 'Scan to open this build', '非官方・{host}': 'Unofficial · {host}', '非官方・價格為參考值・{host}': 'Unofficial · prices are estimates · {host}',
+  '圖卡尺寸': 'Card size', '隱藏價格': 'Hide price', '收合原廠配置': 'Hide stock parts', '其餘 {n} 項為原廠配置（展開）': '{n} more stock parts (show)', '改裝': 'Upgraded',
 };

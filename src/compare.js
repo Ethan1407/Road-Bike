@@ -8,6 +8,7 @@ import { createBikeList, fmtNT } from './ui/bikePicker.js';
 import { initPartsPanel } from './ui/partsPanel.js';
 import { t, translateDom } from './i18n.js';
 import { initPrefs } from './ui/prefs.js';
+import { shareLink } from './ui/toast.js';
 
 // 啟動：先載入核心資料，失敗顯示錯誤與「重試」
 translateDom();
@@ -164,12 +165,7 @@ async function start() {
   sides[0].el.classList.add('active');
   renderTabs();
   renderDiff();
-  document.querySelector('.share-btn').addEventListener('click', async (e) => {
-    const btn = e.currentTarget;
-    try { await navigator.clipboard.writeText(location.href); btn.textContent = t('已複製連結'); }
-    catch { prompt(t('複製這個連結分享比較：'), location.href); }
-    setTimeout(() => { btn.textContent = t('分享比較'); }, 1600);
-  });
+  document.querySelector('.share-btn').addEventListener('click', () => shareLink(location.href, { title: document.title, copiedText: t('已複製比較連結'), promptText: t('複製這個連結分享比較：') }));
 
   // 開發用：?a=<bikeId>&b=<bikeId>
   const q = new URLSearchParams(location.search);

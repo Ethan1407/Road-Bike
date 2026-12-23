@@ -487,6 +487,8 @@ body[data-model-approx] .size-approx { display: block; }
 
 /* ---------- 零件：價格來源（只在已選的那列顯示） ---------- */
 .pr-ref { font-size: 10px; color: var(--muted); line-height: 1.4; }
+.pr-src { color: var(--text); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
+.pr-src:hover { color: var(--accent, #ff5a1f); }
 .part-row:not(.active) .pr-ref { display: none; }
 
 /* ---------- 總結卡移到左欄：跟在尺寸後面，一般排版不遮擋 ---------- */
@@ -673,3 +675,29 @@ body[data-model-approx] .size-approx { display: block; }
 .share-menu button:hover, .share-menu button:focus-visible { background: var(--bg); }
 .share-menu b { font-family: var(--font-head); font-size: 13px; color: var(--text); }
 .share-menu span { font-family: var(--font-head); font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+/* ---------- 提示（toast） ---------- */
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); background: var(--text); color: var(--bg); font-size: 13px; padding: 10px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.2); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 1000; max-width: calc(100vw - 32px); text-align: center; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* ---------- 分享圖卡：尺寸／隱藏價格 ---------- */
+.ov-card-opts { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 12px; }
+.ov-fmt { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.ov-fmt button { all: unset; cursor: pointer; padding: 7px 12px; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; line-height: 1.2; border-right: 1px solid var(--line); }
+.ov-fmt button:last-child { border-right: 0; }
+.ov-fmt button small { font-family: var(--font-mono); font-weight: 400; font-size: 10px; color: var(--muted); }
+.ov-fmt button[aria-checked="true"] { background: var(--text); color: var(--bg); }
+.ov-fmt button[aria-checked="true"] small { color: inherit; opacity: .7; }
+.ov-fmt button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ov-hide-price { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; cursor: pointer; }
+.ov-hide-price[hidden] { display: none; }
+.ov-card-img.checker { background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+
+/* ---------- 價格明細：改裝標記、原廠配置展開 ---------- */
+.pl-badge { font-style: normal; font-size: 10px; font-weight: 700; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 5px; margin-left: 4px; }
+.price-list .pl-more { border-bottom: 1px dashed var(--line); }
+.pl-toggle { all: unset; cursor: pointer; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.pl-toggle:hover { color: var(--text); }
+.pl-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.price-list li[hidden] { display: none; }

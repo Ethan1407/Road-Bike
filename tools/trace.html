@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BikeLab 描圖工具</title>
+  <!-- 只在 npm run dev 時使用（不在 build 入口內，不會部署）。參考照片在 tools/refs/（已在 .gitignore） -->
+  <style>
+    :root { color-scheme: dark; --bg: #15171b; --panel: #1e2127; --line: #333842; --text: #e6e8eb; --mute: #9aa1ab; --acc: #4fb3ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; display: grid; grid-template-columns: 280px 1fr; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, "Noto Sans TC", sans-serif; }
+    aside { background: var(--panel); border-right: 1px solid var(--line); padding: 12px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+    h1 { font-size: 15px; margin: 0; }
+    h2 { font-size: 12px; color: var(--mute); margin: 0 0 6px; font-weight: 600; letter-spacing: .04em; }
+    label { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+    select, input[type=number] { background: #111317; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font: inherit; }
+    button { background: #2a2f38; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; cursor: pointer; }
+    button:hover { border-color: var(--acc); }
+    button.primary { background: var(--acc); color: #06121d; border-color: var(--acc); font-weight: 600; }
+    button.on { outline: 2px solid var(--acc); }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .row > button { flex: 1; }
+    #parts { display: flex; flex-direction: column; gap: 2px; }
+    #parts button { text-align: left; display: flex; justify-content: space-between; }
+    #parts button.sel { background: #26425c; border-color: var(--acc); }
+    #parts small { color: var(--mute); }
+    #status, .hint { color: var(--mute); font-size: 12px; }
+    #status b { color: var(--text); font-weight: 600; }
+    .warn { color: #ffb35c; }
+    main { position: relative; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+    #toast { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: #000c; padding: 6px 12px; border-radius: 6px; display: none; }
+    kbd { background: #111317; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <aside>
+    <h1>描圖工具 <small class="hint">（只在本機開發時使用）</small></h1>
+    <section>
+      <h2>1. 車款與參考照片</h2>
+      <label>車款 <select id="bike"></select></label>
+      <label>照片 <select id="photo"></select></label>
+      <label>照片中的尺寸 <select id="size"></select></label>
+      <label>照片透明度 <input id="opacity" type="range" min="0.1" max="1" step="0.05" value="0.6" /></label>
+    </section>
+    <section>
+      <h2>2. 比例（點前後輪軸心）</h2>
+      <div class="row"><button id="axles">設定軸心</button></div>
+      <p id="calib" class="hint">尚未設定。按「設定軸心」後依序點後輪、前輪軸心。</p>
+    </section>
+    <section>
+      <h2>3. 描輪廓</h2>
+      <div id="parts"></div>
+      <div class="row" style="margin-top:6px">
+        <button id="autoAll">自動描邊（全部）</button>
+        <button id="autoOne">自動描這個</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button id="reset">這個改回範本</button>
+      </div>
+      <label style="margin-top:6px">偵測方式 <select id="mode"><option value="mask">背景色差</option><option value="edge">亮度邊緣</option></select></label>
+      <label>門檻 <input id="thr" type="number" value="38" min="5" max="200" style="width:70px" /></label>
+    </section>
+    <section>
+      <h2>4. 輸出</h2>
+      <div class="row"><button id="save" class="primary">儲存到 src/data/profiles/</button></div>
+      <p class="hint">輸出為真實尺寸（mm）、BB 為原點、+x 車頭、+y 上。</p>
+    </section>
+    <section class="hint">
+      <h2>操作</h2>
+      拖曳點：移動錨點／手柄（<kbd>Alt</kbd> 拖手柄＝不共線）<br />
+      雙擊曲線：插入錨點　<kbd>Del</kbd>：刪除錨點<br />
+      滾輪：縮放　右鍵／中鍵拖曳或 <kbd>Space</kbd>＋拖曳：平移<br />
+      <kbd>Ctrl</kbd>+<kbd>Z</kbd>：復原　<kbd>G</kbd>：顯示／隱藏幾何骨架　<kbd>A</kbd>：只顯示選取零件
+    </section>
+    <p id="status"></p>
+  </aside>
+  <main>
+    <canvas id="cv"></canvas>
+    <div id="toast"></div>
+  </main>
+  <script type="module" src="./trace/trace.js"></script>
+</body>
+</html>

@@ -89,7 +89,7 @@
   "defaultBuild": {
     "groupset": "ultegra",
     "wheels": "c50",
-    "cockpit": "integrated",
+    "cockpit": "oem-giant-slr",
     "tires": "gp5000",
     "saddle": "short",
     "pedals": "pd-r8000",

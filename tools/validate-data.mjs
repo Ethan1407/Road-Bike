@@ -35,6 +35,30 @@ for (const p of parts.parts ?? []) {
 }
 for (const c of parts.categories ?? []) if (!(parts.parts ?? []).some((p) => p.category === c.id)) err('parts.json', `分類 ${c.id} 沒有任何零件`);
 
+// ---- 真實產品：除了「原廠／不裝／純規格」選項（generic: stock | none | spec），每個零件都必須是查證過的真實產品 ----
+const GENERIC = new Set(['stock', 'none', 'spec']);
+const isUrl = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
+const isDate = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+for (const p of parts.parts ?? []) {
+  if (p.generic !== undefined) { if (!GENERIC.has(p.generic)) err('parts.json', `${p.id} 的 generic 只能是 stock／none／spec`); continue; }
+  for (const k of ['brand', 'model']) if (typeof p[k] !== 'string' || !p[k].trim()) err('parts.json', `${p.id} 缺少 ${k}（真實產品必填）`);
+  if (!Number.isInteger(p.year) || p.year < 2000 || p.year > 2030) err('parts.json', `${p.id} 的 year 不合理：${p.year}`);
+  if (!isUrl(p.sourceUrl)) err('parts.json', `${p.id} 缺少 sourceUrl（官方或零售商頁面，https）`);
+  if (!isDate(p.verifiedAt)) err('parts.json', `${p.id} 缺少 verifiedAt（YYYY-MM-DD）`);
+  const ps = p.priceSource;
+  if (!ps || !isUrl(ps.url) || !isDate(ps.date) || !Number.isFinite(ps.amount) || !['TWD', 'USD', 'EUR', 'GBP'].includes(ps.currency)) err('parts.json', `${p.id} 的 priceSource 不完整（url、amount、currency、date）`);
+  else if (ps.currency !== 'TWD' && !p.approx) err('parts.json', `${p.id} 的價格由外幣換算，必須標 approx: true`);
+  const sig = p.visual?.signature;
+  if (!Array.isArray(sig) || sig.length < 2 || sig.length > 5 || !sig.every((s) => typeof s === 'string' && s.length >= 4)) err('parts.json', `${p.id} 的 visual.signature 需要 2～5 點外型特徵`);
+  if (/風格|入門款|短鼻款|一般款|style\b/i.test(p.name ?? '')) err('parts.json', `${p.id} 的名稱是泛稱：「${p.name}」`);
+}
+
+// ---- 已移除零件的替代對照（舊分享連結用）：鍵不能是現行零件，值必須存在或為 null（依車款預設）
+for (const [old, rep] of Object.entries(parts.replaced ?? {})) {
+  if (ids.has(old)) err('parts.json', `replaced 的 ${old} 仍是現行零件`);
+  if (rep !== null && !ids.has(rep)) err('parts.json', `replaced.${old} 指向不存在的零件 ${rep}`);
+}
+
 // ---- 車款 ----
 const REQUIRED = ['id', 'brand', 'model', 'type', 'basePrice', 'frameWeight', 'tireClearance', 'defaultSize', 'sizes', 'shape', 'colors', 'stats', 'defaultBuild'];
 const GEO = ['stack', 'reach', 'headAngle', 'seatAngle', 'seatTube', 'topTube', 'chainstay', 'wheelbase', 'bbDrop', 'forkRake', 'headTube'];
@@ -73,7 +97,7 @@ for (const [f, b] of bikes) {
 for (const r of parts.rules ?? []) {
   if (r.type !== 'disallow') continue;
   for (const id of [...(r.disallow ?? []), ...(r.when?.part ?? [])]) if (!ids.has(id)) err('parts.json', `規則 ${r.id} 引用的零件不存在：${id}`);
-  for (const id of r.when?.bike ?? []) if (!bikes.some(([, b]) => b.id === id)) err('parts.json', `規則 ${r.id} 引用的車款不存在：${id}`);
+  for (const id of [...(r.when?.bike ?? []), ...(r.when?.notBike ?? [])]) if (!bikes.some(([, b]) => b.id === id)) err('parts.json', `規則 ${r.id} 引用的車款不存在：${id}`);
 }
 
 // ---- 英文版：中文顯示欄位都要有 en 對照（例：{ "name": "短鼻款", "en": { "name": "Short-nose" } }）----

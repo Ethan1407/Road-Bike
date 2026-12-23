@@ -94,7 +94,7 @@
   "defaultBuild": {
     "groupset": "duraace",
     "wheels": "c65",
-    "cockpit": "integrated",
+    "cockpit": "oem-cervelo-hb19",
     "tires": "gp5000",
     "saddle": "short",
     "pedals": "pd-r9100",

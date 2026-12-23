@@ -1,0 +1,8 @@
+{
+  "_說明": "autotrace.py 的微調（比對迴圈時調這裡）：t＝沿預測中心線取樣的區段、w＝可接受的管徑範圍 mm、aOffset/bOffset＝中心線端點偏移 mm；bb／dropout 的 rmax／rmin＝放射量測半徑",
+  "parts": {
+    "headTube": { "t": [0.1, 0.92], "w": [30, 88] }
+  },
+  "bb": { "rmax": 34, "rmin": 18 },
+  "dropout": { "trace": false }
+}
