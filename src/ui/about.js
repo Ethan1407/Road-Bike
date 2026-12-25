@@ -44,9 +44,10 @@ function staticHtml() {
     <ul>
       <li>${t('身高、跨下長等尺寸資料只在你的瀏覽器內計算推薦尺寸，不會上傳或儲存。')}</li>
       <li>${t('本站使用 Vercel Web Analytics 統計瀏覽量：不使用 Cookie，以每日重置的雜湊識別訪客，只收集匿名彙總資料（頁面、來源網址、國家、裝置／瀏覽器類型）。')}${link(VERCEL_PRIVACY, t('Vercel 隱私說明'))}</li>
+      <li>${t('另使用自架的流量統計（my-analytics-azure.vercel.app，Umami 相容）：不使用 Cookie，記錄頁面網址、來源網址、頁面標題、螢幕尺寸與瀏覽器語言；網頁發生程式錯誤時會回報已去除網址參數、email 與金鑰字樣的錯誤訊息，用來修正問題。資料只用於本站統計，不出售、不分享。')}</li>
       <li>${t('瀏覽器 localStorage 只存以下偏好設定，不含個人資料：')}
         <ul class="about-keys">${STORAGE_KEYS.map(([k, d]) => `<li><code>${k}</code> ${d}</li>`).join('')}</ul></li>
-      <li>${t('會連線的第三方服務：Google Fonts（字型）、ExchangeRate-API（匯率，僅在顯示美金時）、Vercel（網站主機與流量統計）。')}</li>
+      <li>${t('會連線的第三方服務：Google Fonts（字型）、ExchangeRate-API（匯率，僅在顯示美金時）、Vercel（網站主機與流量統計）、my-analytics-azure.vercel.app（自架流量統計）。')}</li>
       <li>${t('分享連結只包含車款與零件 id，不含任何個人資料。')}</li>
     </ul>
   </section>

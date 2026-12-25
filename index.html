@@ -28,11 +28,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
-  <!-- Vercel Web Analytics（官方 HTML 寫法；只在正式網址載入，本機開發沒有 /_vercel 路徑） -->
+  <!-- 流量統計：Vercel Web Analytics＋自架統計（只在正式網址載入；本機開發、截圖與 e2e 不送資料） -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
       const s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s);
+      // 自架流量統計（Umami 相容）：等同 <script defer src="https://my-analytics-azure.vercel.app/script.js" data-website-id="…">，同樣只在正式網址載入
+      const u = document.createElement('script'); u.defer = true; u.src = 'https://my-analytics-azure.vercel.app/script.js';
+      u.setAttribute('data-website-id', '5040789d-0b48-45ea-a1db-90f1f7153b60'); document.head.appendChild(u);
     }
   </script>
 </head>
